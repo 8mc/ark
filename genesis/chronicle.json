@@ -1,0 +1,20 @@
+{
+  "epochs": [
+    {
+      "seq": 0,
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "timestamp": "2026-12-28T00:00:00+00:00",
+      "title": "GENESIS :: GENESIS",
+      "root_cid": "ark1:a0dbe544e928624d9e15fe4b87631c03a3397bce7922816191e5593b9494eb8a",
+      "metadata": {
+        "documents": 48,
+        "entities": 75,
+        "edges": 149,
+        "payload_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+        "genesis_epoch": "2026-12-28"
+      },
+      "witness": "8MC / ARK-PROMETHEUS / 2026-12-28",
+      "hash": "268923b18c4890c16f473cb49e9f9bd7507936ecb0f2ee5d82c491aec6b20058"
+    }
+  ]
+}

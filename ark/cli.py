@@ -1,0 +1,212 @@
+"""Command-line interface for the Perennial Knowledge Ark."""
+
+from __future__ import annotations
+
+import argparse
+import functools
+import json
+import sys
+import threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from ark import GENESIS_EPOCH, __version__
+from ark.core.ark import ArkBuilder, ArkReader, ArkVolume
+from ark.core.chronicle import Chronicle
+from ark.core.graph import KnowledgeGraph
+from ark.knowledge.genesis import genesis_volume
+from ark.web.export import export_html
+
+
+def _print_json(data: object) -> None:
+    print(json.dumps(data, ensure_ascii=False, indent=2))
+
+
+def cmd_init(args: argparse.Namespace) -> int:
+    root = Path(args.path)
+    root.mkdir(parents=True, exist_ok=True)
+    Chronicle().save(root / "chronicle.json")
+    print(f"已初始化方舟目录：{root.resolve()}")
+    return 0
+
+
+def cmd_seal(args: argparse.Namespace) -> int:
+    root = Path(args.path)
+    if args.genesis:
+        volume = genesis_volume()
+    else:
+        volume = ArkVolume(name=args.name, description=args.description or "自定义方舟卷")
+    manifest = ArkBuilder(args.data_shards, args.total_shards).build(volume, root)
+    report = ArkReader(root).verify()
+    result = {
+        "name": manifest["name"],
+        "genesis_seal": manifest["genesis_seal"],
+        "root_cid": manifest["root_cid"],
+        "merkle_root": manifest["merkle_root"],
+        "stats": manifest["stats"],
+        "verified": report["ok"],
+    }
+    if args.html:
+        out = export_html(root, args.html)
+        result["reader_html"] = str(Path(out).resolve())
+    _print_json(result)
+    return 0 if report["ok"] else 1
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    report = ArkReader(args.path).verify()
+    _print_json(report)
+    return 0 if report["ok"] else 1
+
+
+def cmd_search(args: argparse.Namespace) -> int:
+    reader = ArkReader(args.path)
+    hits = reader.search(" ".join(args.query), args.limit)
+    _print_json(hits)
+    return 0
+
+
+def cmd_graph(args: argparse.Namespace) -> int:
+    reader = ArkReader(args.path)
+    data = reader.restore_payload()
+    kg = KnowledgeGraph.from_dict(data["graph"])
+    if args.paths:
+        start, end = args.paths
+        routes = kg.paths(start, end, args.max_depth)
+        _print_json(routes)
+        return 0 if routes else 1
+    if args.entity:
+        if args.entity not in kg.entities:
+            print(f"未知实体：{args.entity}", file=sys.stderr)
+            return 1
+        neighbors = [
+            {"relation": e.relation, "direction": "out" if e.source == args.entity else "in",
+             "other": e.target if e.source == args.entity else e.source, "evidence": e.evidence}
+            for other, e in kg.neighbors(args.entity)
+        ]
+        _print_json({"entity": kg.entities[args.entity].to_dict(), "neighbors": neighbors})
+        return 0
+    _print_json(kg.stats())
+    return 0
+
+
+def cmd_split(args: argparse.Namespace) -> int:
+    reader = ArkReader(args.path)
+    keep = [int(x) for x in args.keep.split(",")] if args.keep else None
+    dest = Path(args.output)
+    reader.export_copy(dest, keep)
+    _print_json({"destination": str(dest.resolve()), "shards": sorted(p.name for p in (dest / "shards").glob("*.ark"))})
+    return 0
+
+
+def cmd_restore(args: argparse.Namespace) -> int:
+    reader = ArkReader(args.path)
+    keep = [int(x) for x in args.keep.split(",")] if args.keep else None
+    payload = reader.restore_payload(keep)
+    _print_json({
+        "name": payload["name"],
+        "documents": len(payload["documents"]),
+        "entities": len(payload["graph"]["entities"]),
+        "edges": len(payload["graph"]["edges"]),
+        "seal": reader.seal,
+    })
+    return 0
+
+
+def cmd_stats(args: argparse.Namespace) -> int:
+    reader = ArkReader(args.path)
+    m = reader.manifest
+    _print_json({
+        "name": m["name"], "genesis_epoch": m["genesis_epoch"],
+        "genesis_seal": m["genesis_seal"], "root_cid": m["root_cid"],
+        "stats": m["stats"], "shards": m["shards"],
+        "chronicle_epochs": len(reader.chronicle),
+    })
+    return 0
+
+
+class _QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, format: str, *args: object) -> None:  # noqa: A002
+        pass
+
+
+def cmd_serve(args: argparse.Namespace) -> int:
+    root = Path(args.path).resolve()
+    handler = functools.partial(_QuietHandler, directory=str(root))
+    server = ThreadingHTTPServer((args.host, args.port), handler)
+    print(f"ARK 离线阅览服务已启动：http://{args.host}:{args.port}  （Ctrl+C 停止）")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="ark",
+        description="ARK · 人类知识永续方舟 — 零依赖、离线优先、自验证的抗毁知识基础设施",
+    )
+    parser.add_argument("--version", action="version", version=f"ARK {__version__} · {GENESIS_EPOCH}")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("init", help="初始化方舟目录")
+    p.add_argument("path")
+    p.set_defaults(func=cmd_init)
+
+    p = sub.add_parser("seal", help="封装方舟（创世纪元或自定义卷）")
+    p.add_argument("path", help="方舟输出目录")
+    p.add_argument("--genesis", action="store_true", help="载入内置创世纪元知识典籍")
+    p.add_argument("--name", default="CUSTOM", help="自定义卷名称")
+    p.add_argument("--description", default="", help="自定义卷描述")
+    p.add_argument("--data-shards", type=int, default=10, help="重建所需分片数 k")
+    p.add_argument("--total-shards", type=int, default=16, help="总分片数 n")
+    p.add_argument("--html", help="同时导出单文件离线 HTML 阅读器")
+    p.set_defaults(func=cmd_seal)
+
+    p = sub.add_parser("verify", help="验证完整性：CAS、Merkle、时间链、封印与分片恢复")
+    p.add_argument("path")
+    p.set_defaults(func=cmd_verify)
+
+    p = sub.add_parser("search", help="离线全文与语义检索")
+    p.add_argument("path")
+    p.add_argument("query", nargs="+")
+    p.add_argument("--limit", type=int, default=5)
+    p.set_defaults(func=cmd_search)
+
+    p = sub.add_parser("graph", help="知识图谱统计、邻域与最短路径")
+    p.add_argument("path")
+    p.add_argument("--entity", help="查看指定实体的关联")
+    p.add_argument("--paths", nargs=2, metavar=("START", "END"), help="寻找两实体间最短路径")
+    p.add_argument("--max-depth", type=int, default=4)
+    p.set_defaults(func=cmd_graph)
+
+    p = sub.add_parser("split", help="导出仅含指定分片的便携副本")
+    p.add_argument("path")
+    p.add_argument("output")
+    p.add_argument("--keep", help="逗号分隔的分片编号，如 0,2,5,7")
+    p.set_defaults(func=cmd_split)
+
+    p = sub.add_parser("restore", help="从指定分片恢复并核验载荷")
+    p.add_argument("path")
+    p.add_argument("--keep", help="逗号分隔的分片编号")
+    p.set_defaults(func=cmd_restore)
+
+    p = sub.add_parser("stats", help="查看方舟统计与创世封印")
+    p.add_argument("path")
+    p.set_defaults(func=cmd_stats)
+
+    p = sub.add_parser("serve", help="启动本地离线阅览服务")
+    p.add_argument("path")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8000)
+    p.set_defaults(func=cmd_serve)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    return args.func(args)

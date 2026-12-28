@@ -1,0 +1,46 @@
+name: ARK Integrity CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Verify the sealed Genesis Ark
+        run: python -m ark verify genesis
+      - name: Check reproducible Genesis Seal
+        run: |
+          python -m ark seal /tmp/ark-repro --genesis --html /tmp/ark-repro.html > /tmp/repro.json
+          python - <<'PY'
+          import json
+          a = json.load(open("genesis/manifest.json", encoding="utf-8"))
+          b = json.load(open("/tmp/ark-repro/manifest.json", encoding="utf-8"))
+          assert a["genesis_seal"] == b["genesis_seal"], "Genesis Seal is not reproducible"
+          assert a["root_cid"] == b["root_cid"], "DAG root is not reproducible"
+          print("Genesis Seal verified:", a["genesis_seal"])
+          PY
+      - name: Verify exported offline reader
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          html = Path("reader.html").read_text(encoding="utf-8")
+          assert "window.__ARK_DATA__" in html
+          assert "/*__ARK_DATA__*/" not in html
+          assert "cdn." not in html.lower()
+          assert "https://" not in html.lower()
+          print("Offline reader is self-contained:", len(html), "bytes")
+          PY
