@@ -1,0 +1,30 @@
+{
+  "id": "math-calculus",
+  "lang": "en",
+  "title": "Calculus: The Language of Change",
+  "body": "Newton and Leibniz independently invented calculus: the derivative captures the instantaneous rate of change, while the integral restores the whole from an accumulation of infinitesimals. The fundamental theorem of calculus bridges the two. The ambiguity of early 'infinitesimals' drew Bishop Berkeley's criticism, until Cauchy and Weierstrass in the nineteenth century supplied a rigorous foundation through the epsilon-delta language of limits. Calculus made planetary orbits, ballistics, fluids, heat conduction and later field theory quantitatively describable — the decisive tool that let natural science leap from qualitative speculation to predictive engineering. Every differential equation written today is a question it poses to the universe.",
+  "category": "Mathematics and Logic",
+  "era": "17th century",
+  "tags": [
+    "calculus",
+    "limit",
+    "derivative",
+    "integral",
+    "Newton",
+    "Leibniz"
+  ],
+  "sources": [
+    "Newton, Philosophiae Naturalis Principia Mathematica",
+    "Weierstrass, lectures on analysis"
+  ],
+  "source_id": "math-calculus",
+  "source_lang": "zh",
+  "source_cid": "ark1:5054dc6628b5b4d1278f16302683d6da5cca81f53c06f093f2335df9fdeea1d6",
+  "source_era": "17世纪",
+  "source_sources": [
+    "Newton, Philosophiae Naturalis Principia Mathematica",
+    "Weierstrass, lectures on analysis"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

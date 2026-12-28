@@ -1,0 +1,434 @@
+[
+  {
+    "id": "math-axiom",
+    "title": "Axioms and Proof: The Birth of Deduction",
+    "category": "Mathematics and Logic",
+    "era": "c. 300 BCE",
+    "tags": ["axiom", "geometry", "Euclid", "deduction", "proof"],
+    "body": "In the Elements, Euclid organized scattered geometric knowledge into a deductive system proceeding from a small number of axioms, postulates and definitions. A proposition holds not because of authority or intuition, but because it can be derived from more basic premises in finitely many steps by explicit rules of logic. This paradigm turned 'why' into a public, checkable and revisitable property. Hilbert later formalized geometry, separating syntax, axioms and models with precision. Deductive proof became humanity's most reliable way of organizing knowledge: if the premises and rules of inference are sound, the conclusion cannot be shaken by time, culture or the observer. It is the shared ancestor of modern mathematics, legal systems and software verification.",
+    "sources": ["Euclid, Elements", "Hilbert, Grundlagen der Geometrie"]
+  },
+  {
+    "id": "math-zero",
+    "title": "Zero and Place Value: Making the Abstract Computable",
+    "category": "Mathematics and Logic",
+    "era": "c. 5th century CE",
+    "tags": ["zero", "place value", "Hindu-Arabic numerals", "counting", "decimal"],
+    "body": "Zero plays two roles at once: the cardinality of the empty set, and a placeholder in positional notation. The Indian mathematician Brahmagupta gave the arithmetic rules for zero, and al-Khwarizmi carried them into the Mediterranean world. Positional notation reduced the symbols needed for large numbers from indefinitely many to ten, turning multiplication, division and algebra into algorithms ordinary people could execute rather than secrets of a few specialists. Without zero there is no decimal point, no compound-interest table, no double-entry bookkeeping, and no binary arithmetic or modern computation. It was humanity's first act of turning 'nothing' into an operable entity — the quietest and most far-reaching invention in the history of abstraction.",
+    "sources": ["Brahmagupta, Brahmasphutasiddhanta", "al-Khwarizmi, On the Hindu Art of Reckoning"]
+  },
+  {
+    "id": "math-calculus",
+    "title": "Calculus: The Language of Change",
+    "category": "Mathematics and Logic",
+    "era": "17th century",
+    "tags": ["calculus", "limit", "derivative", "integral", "Newton", "Leibniz"],
+    "body": "Newton and Leibniz independently invented calculus: the derivative captures the instantaneous rate of change, while the integral restores the whole from an accumulation of infinitesimals. The fundamental theorem of calculus bridges the two. The ambiguity of early 'infinitesimals' drew Bishop Berkeley's criticism, until Cauchy and Weierstrass in the nineteenth century supplied a rigorous foundation through the epsilon-delta language of limits. Calculus made planetary orbits, ballistics, fluids, heat conduction and later field theory quantitatively describable — the decisive tool that let natural science leap from qualitative speculation to predictive engineering. Every differential equation written today is a question it poses to the universe.",
+    "sources": ["Newton, Philosophiae Naturalis Principia Mathematica", "Weierstrass, lectures on analysis"]
+  },
+  {
+    "id": "math-probability",
+    "title": "Probability Theory: Giving Law to Uncertainty",
+    "category": "Mathematics and Logic",
+    "era": "17th century",
+    "tags": ["probability", "statistics", "Bayes", "law of large numbers", "uncertainty"],
+    "body": "The correspondence between Pascal and Fermat over the division of wagers opened probability theory; Jacob Bernoulli proved the law of large numbers, showing that randomness settles into stable frequencies under repeated trials. Bayes proposed a rule for updating belief with new evidence, interpreting probability as a measure of subjective certainty. In the twentieth century Kolmogorov axiomatized probability in measure theory, giving statistics, quantum mechanics, information theory and machine learning a common language. Its greatest contribution is not the elimination of uncertainty, but teaching humanity to live with it through calibrated humility: to distinguish luck from mechanism, and correlation from causation.",
+    "sources": ["Bernoulli, Ars Conjectandi", "Kolmogorov, Foundations of the Theory of Probability"]
+  },
+  {
+    "id": "math-group",
+    "title": "Group Theory: The Algebraic Grammar of Symmetry",
+    "category": "Mathematics and Logic",
+    "era": "19th century",
+    "tags": ["group theory", "symmetry", "Galois", "algebra", "crystals"],
+    "body": "Studying why quintic equations have no solution in radicals, Galois created the concept of a group: a set of transformations closed under composition, associative, with an identity and inverses. The work of Abel and Galois showed that solvability depends on the structure of the permutation group of the roots. Sophus Lie later brought continuous symmetry into differential equations, and Noether's theorem proved that every continuous symmetry corresponds to a conservation law. Group theory unifies crystal classification, the Standard Model of particle physics, molecular orbitals in chemistry and algebraic structures in cryptography. It reveals a profound fact: many properties of the world arise not from constituents alone, but from the transformations among them that are preserved.",
+    "sources": ["Galois, Mémoire sur les conditions de résolubilité", "Noether, Invariante Variationsprobleme"]
+  },
+  {
+    "id": "math-turing",
+    "title": "Turing Machines and the Boundary of Computability",
+    "category": "Mathematics and Logic",
+    "era": "1936",
+    "tags": ["Turing machine", "computability", "halting problem", "Gödel", "computation theory"],
+    "body": "Turing made 'mechanical computation' precise as an abstract machine reading and writing symbols on an unbounded tape, and proved that a universal Turing machine can simulate any other — the theoretical prototype of the general-purpose computer. He also proved the halting problem undecidable: no algorithm can decide, for every program, whether it terminates. Church's lambda calculus is equivalent to Turing machines; together they form the Church-Turing thesis. Gödel's incompleteness theorems draw similar boundaries from within formal systems. These results are not failures: they were the first time humanity knew exactly 'what cannot be solved by computation', laying the foundation for cryptography, program verification and the security of cryptographic protocols.",
+    "sources": ["Turing, On Computable Numbers", "Gödel, Über formal unentscheidbare Sätze"]
+  },
+  {
+    "id": "phys-conservation",
+    "title": "Conservation Laws: The Ledger of the Universe",
+    "category": "Matter and Universe",
+    "era": "17th–20th centuries",
+    "tags": ["energy conservation", "momentum", "angular momentum", "Noether", "symmetry"],
+    "body": "Energy, momentum and angular momentum remain constant in isolated systems — the sturdiest pillars of physics. Joule established the conservation of energy through the mechanical equivalent of heat, generalized by Mayer and Helmholtz. In 1918 Noether supplied the ultimate explanation: time-translation symmetry yields energy conservation, space-translation symmetry yields momentum, and rotational symmetry yields angular momentum. Conservation laws write 'nothing is created from nothing' into the constitution of nature, and let engineers audit any device as input equals output plus loss. No experiment has ever overturned these ledgers; every perpetual-motion scheme necessarily omits some energy somewhere.",
+    "sources": ["Joule, On the Mechanical Equivalent of Heat", "Noether, 1918"]
+  },
+  {
+    "id": "phys-em",
+    "title": "Maxwell's Equations: Light as Electromagnetic Wave",
+    "category": "Matter and Universe",
+    "era": "1865",
+    "tags": ["electromagnetism", "Maxwell", "electromagnetic wave", "speed of light", "field"],
+    "body": "Faraday imagined the electromagnetic field through lines of force; Maxwell wrote it as four equations and boldly introduced displacement current to complete Ampère's law. The equations predict electromagnetic waves propagating at c = 1/√(ε₀μ₀), a value matching the known speed of light — and so light was identified as an electromagnetic wave. Hertz subsequently generated and detected radio waves in the laboratory. Maxwell unified electricity, magnetism and optics, and established the field as a physical reality equal to matter. It led directly to Einstein's special relativity and became the technological source of electric power, communications, radar and the entire information age.",
+    "sources": ["Maxwell, A Dynamical Theory of the Electromagnetic Field", "Hertz, 1887"]
+  },
+  {
+    "id": "phys-relativity",
+    "title": "Relativity: The Geometry of Spacetime and Gravitation",
+    "category": "Matter and Universe",
+    "era": "1905 / 1915",
+    "tags": ["relativity", "spacetime", "gravity", "general relativity", "Einstein"],
+    "body": "Special relativity rebuilt spacetime on two postulates: the laws of physics are the same in all inertial frames, and the speed of light in vacuum is the same for every observer. Time dilation, length contraction and E = mc² follow. General relativity went further, interpreting gravity as the curvature of spacetime produced by mass and energy, with freely falling bodies following geodesics. Eddington confirmed the deflection of starlight during the 1919 eclipse; gravitational waves, black holes and timing corrections in GPS satellites have testified to it ever since. Relativity reversed an ancient intuition: gravity does not bend the path of a body — spacetime itself is bent, and the body simply travels straight through curved geometry.",
+    "sources": ["Einstein, 1905 & 1915 papers", "LIGO GW150914"]
+  },
+  {
+    "id": "phys-quantum",
+    "title": "Quantum Mechanics: Reality Beneath Probability Amplitudes",
+    "category": "Matter and Universe",
+    "era": "1900–1927",
+    "tags": ["quantum", "wavefunction", "uncertainty", "Schrödinger", "Heisenberg"],
+    "body": "Planck's energy quanta resolved blackbody radiation, Einstein's light quanta explained the photoelectric effect, and Bohr introduced stationary states for atomic spectra. de Broglie proposed matter waves, Schrödinger gave the equation of wavefunction evolution, Heisenberg formulated the uncertainty principle, and Born interpreted the squared modulus of the wavefunction as probability density. The quantum world disobeys classical determinism: outcomes of observables are intrinsically probabilistic, and complementarity limits simultaneous precision for conjugate quantities. Yet it predicts semiconductor band structures, lasers, nuclear magnetic resonance and superconductivity with astonishing accuracy, forming the whole basis of modern electronics. The debate over 'what reality is' continues, but the consensus on 'how to calculate' has never wavered.",
+    "sources": ["Planck 1900", "Heisenberg 1927", "Schrödinger 1926"]
+  },
+  {
+    "id": "phys-entropy",
+    "title": "The Second Law: Entropy and the Arrow of Time",
+    "category": "Matter and Universe",
+    "era": "19th century",
+    "tags": ["entropy", "thermodynamics", "arrow of time", "Boltzmann", "irreversibility"],
+    "body": "Clausius stated that heat does not spontaneously flow from cold to hot; Kelvin stated that no process can convert heat entirely into work without leaving other changes. Boltzmann explained both statistically: entropy S = k ln W measures the number of microscopic arrangements corresponding to a macroscopic state, and high-entropy states dominate simply because overwhelmingly more ways realize them. This gives time a physical direction: cups shatter and rarely reassemble; ink disperses and rarely gathers back. Entropy increase does not deny local order — life and civilization sustain their own order by exporting still more entropy to their surroundings. Heat death projects this arrow onto the distant fate of the cosmos.",
+    "sources": ["Clausius 1865", "Boltzmann, Über die mechanische Bedeutung des zweiten Hauptsatzes"]
+  },
+  {
+    "id": "phys-cosmology",
+    "title": "Big Bang and Stellar Nucleosynthesis: We Are Made of Stardust",
+    "category": "Matter and Universe",
+    "era": "20th century",
+    "tags": ["cosmology", "Big Bang", "nucleosynthesis", "stars", "origin of elements"],
+    "body": "Hubble found that galaxies recede at speeds proportional to distance, implying a hotter, denser past; Gamow predicted relic radiation, and Penzias and Wilson accidentally measured the cosmic microwave background in 1965. Big Bang nucleosynthesis produced hydrogen, helium and traces of lithium; heavier elements were forged only in stellar fusion and supernova explosions. Carbon, oxygen, iron, gold — every atom in our bones and blood — came from stars long dead. The universe has no preordained center; it is space itself that expands. Carl Sagan's famous line is therefore not rhetoric but an astrophysical conclusion: we are literally the matter of stars, looking back at ourselves.",
+    "sources": ["Hubble 1929", "Penzias & Wilson 1965", "Burbidge et al. 1957"]
+  },
+  {
+    "id": "bio-cell",
+    "title": "Cell Theory: The Basic Unit of Life",
+    "category": "Life and Evolution",
+    "era": "1838–1855",
+    "tags": ["cell", "Schleiden", "Schwann", "Virchow", "life"],
+    "body": "Schleiden and Schwann, studying plants and animals respectively, proposed that all organisms consist of cells; Virchow added the decisive clause: every cell arises from a pre-existing cell (omnis cellula e cellula). This microscopic discovery unified botany, zoology and medicine at a single level of organization. Cell membranes, nuclei, mitochondria and ribosomes were subsequently identified, and the cell came to be understood as a self-maintaining, self-replicating ordered system driven by chemical energy. Viruses lie outside cells and depend on them to replicate, proving from the boundary the cell's status as the vessel of life.",
+    "sources": ["Schleiden 1838", "Schwann 1839", "Virchow 1855"]
+  },
+  {
+    "id": "bio-evolution",
+    "title": "Natural Selection: Design Without a Designer",
+    "category": "Life and Evolution",
+    "era": "1859",
+    "tags": ["Darwin", "natural selection", "evolution", "adaptation", "common ancestry"],
+    "body": "In On the Origin of Species Darwin argued that individuals carry heritable variations, that limited resources create a struggle for existence, and that individuals with favorable variations leave more offspring, so variation accumulates across generations. Wallace independently arrived at the same mechanism. Natural selection does not pursue perfection; it screens for 'good enough' in the present environment, leaving historical traces such as the appendix, vestigial eyes and compromise structures. Fossils, homologous organs, embryonic development and DNA sequences independently point to common ancestry. The modern synthesis incorporated Mendelian genetics, population genetics and molecular biology. Evolution explains why life is at once astonishingly fitted and everywhere marked by improvisation.",
+    "sources": ["Darwin, On the Origin of Species", "Wallace 1858", "Fisher, Wright, Haldane"]
+  },
+  {
+    "id": "bio-dna",
+    "title": "DNA and the Genetic Code: Life's Digital Archive",
+    "category": "Life and Evolution",
+    "era": "1953",
+    "tags": ["DNA", "double helix", "genetic code", "gene", "central dogma"],
+    "body": "Franklin's X-ray diffraction photograph, Chargaff's base ratios and the Watson-Crick double-helix model together revealed the molecular structure of hereditary material: two antiparallel polynucleotide strands joined by complementary A-T and G-C pairing, with the sequence itself being information. The central dogma describes the flow from DNA replication to transcription into RNA and translation into protein; the triplet code maps four bases to twenty amino acids and is shared by nearly all life. Crick named it the 'genetic code', and crucially it demands no mysterious mechanism beyond chemistry. Today sequencing, PCR, gene editing and forensic identification all rest on this four-letter archive.",
+    "sources": ["Franklin Photo 51", "Watson & Crick 1953", "Nirenberg & Matthaei 1961"]
+  },
+  {
+    "id": "bio-photosynthesis",
+    "title": "Photosynthesis: Writing Sunlight into Chemical Bonds",
+    "category": "Life and Evolution",
+    "era": "c. 3 billion years ago to present",
+    "tags": ["photosynthesis", "chloroplast", "carbon cycle", "oxygen", "solar energy"],
+    "body": "Cyanobacteria first evolved oxygenic photosynthesis, using light energy to split water, release oxygen and fix carbon dioxide into organic matter. The Great Oxidation Event around 2.4 billion years ago rewrote Earth's atmosphere, paving the way for aerobic respiration and complex multicellular life. Eukaryotes engulfed cyanobacteria to form chloroplasts, and plants and algae inherited this engine. Light reactions produce ATP and NADPH; the Calvin cycle fixes carbon. Each year roughly a hundred billion tonnes of carbon move from atmosphere to biosphere, making photosynthesis the ultimate source of nearly every food chain and fossil fuel, and Earth's oldest climate regulator.",
+    "sources": ["Calvin, The Photosynthesis of Carbon Compounds", "Holland, The Oxygenation of the Atmosphere"]
+  },
+  {
+    "id": "bio-ecosystem",
+    "title": "Ecosystems and the Cycling of Matter",
+    "category": "Life and Evolution",
+    "era": "20th century",
+    "tags": ["ecology", "food web", "carbon cycle", "nitrogen cycle", "Gaia"],
+    "body": "Tansley introduced 'ecosystem' to emphasize that communities of organisms and their non-living environment form an interacting whole. Energy flows one way through producers, consumers and decomposers, dissipating as heat, while carbon, nitrogen, water and phosphorus circulate repeatedly through the biosphere. Nitrogen fixation by rhizobia, nutrient transfer through mycorrhizal networks and population balance maintained by predators are all forms of self-regulation without central planning. Lovelock's Gaia hypothesis — contentious but influential — proposes that life actively regulates the global environment, urging humanity to see Earth as a system rather than a box of parts. Ecology's central lesson: in a web of interdependence, there is no truly isolated 'externality'.",
+    "sources": ["Tansley 1935", "Odum, Fundamentals of Ecology", "Lovelock 1979"]
+  },
+  {
+    "id": "bio-endosymbiosis",
+    "title": "Endosymbiosis: Complex Life Born of an Annexation",
+    "category": "Life and Evolution",
+    "era": "c. 2 billion years ago",
+    "tags": ["endosymbiosis", "mitochondrion", "chloroplast", "eukaryote", "Margulis"],
+    "body": "Margulis systematically articulated the endosymbiotic theory: an archaeal host engulfed aerobic bacteria and cyanobacteria which, rather than being digested, formed mutually beneficial associations and evolved into mitochondria and chloroplasts. Evidence includes double membranes, circular chromosomes, 70S ribosomes and the phylogenetic placement of their gene sequences. This merger gave cells efficient energy conversion, breaking the size and energy-flux limits of prokaryotes and opening the road to multicellularity, tissue differentiation and animal intelligence. It suggests evolution is not only competition and branching, but also cooperation and integration: major transitions often come from making another being part of oneself.",
+    "sources": ["Margulis, Origin of Eukaryotic Cells", "Gray, Archibald & Keeling"]
+  },
+  {
+    "id": "mind-circulation",
+    "title": "Blood Circulation: The Hydraulic Map of the Body",
+    "category": "Mind and Medicine",
+    "era": "1628",
+    "tags": ["Harvey", "blood circulation", "heart", "anatomy", "medicine"],
+    "body": "Galen's tidal theory of blood dominated Western medicine for over a millennium. Through vivisection, ligature experiments and quantitative estimates, Harvey proved that the heart is a pump driving blood through a closed circuit: the volume pumped per minute far exceeds the body's total blood volume, so blood must return. He did not see capillaries, but inferred and predicted them, later confirmed microscopically by Malpighi. Harvey brought quantification and experiment into physiology, turning medicine from speculation about humors toward measurable mechanisms. The circulatory account also laid every prerequisite for transfusion, blood-pressure measurement and cardiovascular surgery.",
+    "sources": ["Harvey, De Motu Cordis", "Malpighi 1661"]
+  },
+  {
+    "id": "mind-germ",
+    "title": "Germ Theory and Vaccines: The Invisible Enemy",
+    "category": "Mind and Medicine",
+    "era": "19th century",
+    "tags": ["Pasteur", "Koch", "vaccine", "microorganism", "immunity"],
+    "body": "Pasteur's swan-neck flask experiments disproved spontaneous generation and showed that fermentation and decay are caused by microorganisms; Koch established postulates rigorously linking specific pathogens to specific diseases. Jenner had earlier used cowpox inoculation against smallpox, and Pasteur generalized this into the principle of attenuated vaccines while explaining immunological memory. Vaccines against diphtheria, tetanus, polio and measles followed. In 1980 smallpox became the first infectious disease eradicated by humanity. Germ theory expelled miasmas and humoral imbalance from medicine, making prevention — not merely treatment — the cornerstone of public health.",
+    "sources": ["Pasteur 1861", "Koch 1884", "WHO Smallpox Eradication 1980"]
+  },
+  {
+    "id": "mind-antibiotic",
+    "title": "Antibiotics: A Borrowed Victory",
+    "category": "Mind and Medicine",
+    "era": "1928–1940s",
+    "tags": ["penicillin", "Fleming", "antibiotic", "resistance", "evolution"],
+    "body": "In 1928 Fleming observed staphylococci lysed in a mold-contaminated culture dish; streptomycin, tetracycline and others followed. Florey and Chain achieved purification and mass production, so penicillin saved countless wounded soldiers in the Second World War and mortality from infectious disease plunged. Yet antibiotics exerted intense selection pressure, and resistant strains emerged by evolution itself. Today multidrug-resistant organisms are a global threat. The story of antibiotics is both a triumph of science and a parable about evolution's exemption for no one: every act of killing bacteria casts a vote in the next round of selection.",
+    "sources": ["Fleming 1929", "Florey & Chain 1940", "WHO AMR reports"]
+  },
+  {
+    "id": "mind-neuron",
+    "title": "Neurons and Synapses: The Electrochemical Circuit of Mind",
+    "category": "Mind and Medicine",
+    "era": "19th–20th centuries",
+    "tags": ["neuron", "synapse", "neuroscience", "action potential", "plasticity"],
+    "body": "Cajal's silver staining revealed that the nervous system consists of discrete neurons rather than a continuous net; Golgi argued for continuity, and the two views were reconciled by the concept of the synapse. Hodgkin and Huxley resolved the ionic mechanism of the action potential in the squid giant axon, showing that neural signals are regenerative pulses of membrane potential. Synapses transmit information via neurotransmitters, and their strength can increase or decrease with experience — Hebbian plasticity. The human brain holds roughly eighty-six billion neurons and trillions of synapses, one of the most complex self-organizing structures known in the universe. How consciousness emerges from electrochemical activity remains science's deepest open question.",
+    "sources": ["Cajal, Histologie du système nerveux", "Hodgkin & Huxley 1952", "Hebb 1949"]
+  },
+  {
+    "id": "mind-hygiene",
+    "title": "Handwashing and Public Health: The Cheapest Life-Saving Technology",
+    "category": "Mind and Medicine",
+    "era": "1847–1850s",
+    "tags": ["Semmelweis", "handwashing", "disinfection", "public health", "puerperal fever"],
+    "body": "In a Vienna maternity clinic Semmelweis found that puerperal fever mortality was far higher in wards attended by physicians than by midwives; when he required washing hands with chlorinated lime before deliveries, mortality collapsed. He was ostracized by colleagues and died young. Lister later promoted antiseptic surgery with carbolic acid, and industrializing cities built water and sewer systems. Snow traced a London cholera outbreak to a public pump by mapping deaths. Most of these measures preceded germ theory and won their victories through empirical statistics: perhaps no intervention in history has saved more lives than clean water and washed hands.",
+    "sources": ["Semmelweis 1861", "Lister 1867", "John Snow 1855"]
+  },
+  {
+    "id": "mind-evidence",
+    "title": "Evidence-Based Medicine: Fighting Our Own Biases",
+    "category": "Mind and Medicine",
+    "era": "Second half of the 20th century",
+    "tags": ["randomized controlled trial", "evidence-based medicine", "statistics", "placebo", "scientific method"],
+    "body": "Early trials of streptomycin for tuberculosis introduced random allocation, freeing comparisons of efficacy from selection bias. Placebo effects, regression to the mean and publication bias repeatedly demonstrate how easily anecdotal experience and expert intuition deceive us. Evidence-based medicine places randomized controlled trials, systematic reviews and meta-analyses at the center of clinical decisions, grading recommendations by the strength of supporting evidence. It does not deny clinical experience; it asks that experience withstand reproducible testing. Its broader wisdom applies everywhere: to judge whether something works, first arrange for the world to run a fair comparison for you.",
+    "sources": ["MRC Streptomycin Trial 1948", "Cochrane, Effectiveness and Efficiency"]
+  },
+  {
+    "id": "cs-information",
+    "title": "Information Theory: Measuring Bits and Uncertainty",
+    "category": "Computation and Information",
+    "era": "1948",
+    "tags": ["information theory", "Shannon", "bit", "entropy", "channel capacity"],
+    "body": "Shannon defined information as the reduction of uncertainty and introduced entropy H = -Σ p log₂ p, whose unit, the bit, is the minimum number of binary choices needed to distinguish equally likely states. He further proved that whenever the information rate stays below channel capacity, codes exist that drive the error rate arbitrarily close to zero; above capacity, reliable communication is impossible. These twin theorems set the limits of every communication system, from telephone lines to deep-space probes. Information entropy shares its mathematical form with thermodynamic entropy while serving a different human enterprise: preserving meaning faithfully through noise and loss.",
+    "sources": ["Shannon, A Mathematical Theory of Communication"]
+  },
+  {
+    "id": "cs-vonneumann",
+    "title": "The Stored-Program Computer: Universality Made Physical",
+    "category": "Computation and Information",
+    "era": "1945",
+    "tags": ["von Neumann", "computer", "stored program", "binary", "ENIAC"],
+    "body": "In the First Draft of a Report on the EDVAC, von Neumann proposed that instructions and data be stored in the same form in one memory, with the machine divided into arithmetic unit, control unit, memory, input and output. This stored-program idea freed general-purpose computers from rewiring for each new problem: one need only replace the sequence of instructions in memory. Turing supplied theoretical possibility, von Neumann the engineering blueprint, and binary electronic switches made it real. From room-sized mainframes to pocket devices, architectures have evolved while the core contract holds: all information processing reduces to mechanical transformation of finite symbols.",
+    "sources": ["von Neumann, First Draft of a Report on the EDVAC"]
+  },
+  {
+    "id": "cs-internet",
+    "title": "Packet Switching and the Internet: A Network Without a King",
+    "category": "Computation and Information",
+    "era": "From 1969",
+    "tags": ["Internet", "packet switching", "TCP/IP", "decentralization", "ARPANET"],
+    "body": "Paul Baran, Leonard Kleinrock and Donald Davies independently developed packet switching: split messages into small blocks, route them independently, and reassemble them at arrival, so the network stays connected even when parts of it are destroyed. ARPANET first linked nodes in 1969, and Cerf and Kahn designed TCP/IP in the 1970s to interconnect heterogeneous networks. The Internet's strength comes from one minimalist architectural principle: intelligence at the edges, simplicity in the core, so anyone can attach and innovate without permission from a center. It amplifies human collaboration — and also rumor and attack, the price decentralization must carry.",
+    "sources": ["Baran 1964", "Cerf & Kahn 1974", "RFC 791"]
+  },
+  {
+    "id": "cs-cryptography",
+    "title": "Cryptography: Turning Trust into Mathematics",
+    "category": "Computation and Information",
+    "era": "From 1976",
+    "tags": ["cryptography", "public key", "RSA", "hash", "zero knowledge"],
+    "body": "From Caesar's cipher to Enigma, cryptography was long a cat-and-mouse game of concealment and cryptanalysis. In 1976 Diffie and Hellman introduced public-key exchange; in 1978 Rivest, Shamir and Adleman published RSA, where encryption and decryption use different keys and revealing the former does not expose the latter. Elliptic-curve cryptography later gave equal security with shorter keys, while hash functions such as BLAKE2 and SHA-3 fingerprint content and digital signatures verify identity and integrity. Cryptography converts 'I trust you' into 'I can verify independently', becoming the foundation of e-commerce, private communication and decentralized systems.",
+    "sources": ["Diffie & Hellman 1976", "Rivest, Shamir & Adleman 1978"]
+  },
+  {
+    "id": "cs-algorithms",
+    "title": "Algorithms and Complexity: The Science of Efficiency",
+    "category": "Computation and Information",
+    "era": "20th century",
+    "tags": ["algorithm", "complexity", "Big O", "NP-complete", "graph search"],
+    "body": "Euclid had already given an efficient algorithm for the greatest common divisor, but algorithms became a discipline only through Knuth, Hopcroft and others. Big-O notation abstracts resource consumption relative to input size, making 'fast' and 'slow' independent of any particular machine. Cook and Karp defined NP-complete problems: a polynomial algorithm for one would yield one for all, while most mathematicians believe P ≠ NP. Behind this open question lies a deep asymmetry: verifying an answer is often far easier than finding it. Algorithmic complexity is the new physics of what is reachable in the computational era.",
+    "sources": ["Knuth, The Art of Computer Programming", "Cook 1971", "Karp 1972"]
+  },
+  {
+    "id": "cs-errorcorrection",
+    "title": "Error-Correcting Codes: Preserving Truth Through Noise",
+    "category": "Computation and Information",
+    "era": "1948–1960",
+    "tags": ["error correction", "Reed-Solomon", "Hamming code", "redundancy", "reliability"],
+    "body": "Shannon proved reliable communication possible, but constructive schemes came afterward: Hamming codes locate and correct single-bit errors, while Reed-Solomon codes built over finite fields tolerate bursts of lost symbols and are used in CDs, DVDs, QR codes and deep-space links. Their core idea is to buy resilience with controlled redundancy: rather than copying the same data, information is dispersed into pieces from which one another can be mathematically derived, so any sufficient subset of survivors reconstructs the whole. The same principle applies to civilizational archives — to shatter knowledge is not to destroy it, but to make it harder to destroy completely.",
+    "sources": ["Hamming 1950", "Reed & Solomon 1960"]
+  },
+  {
+    "id": "civ-agriculture",
+    "title": "The Agricultural Revolution: Settlement, Surplus and Division of Labor",
+    "category": "Earth and Civilization",
+    "era": "c. 10,000 BCE",
+    "tags": ["agriculture", "Neolithic", "sedentism", "food surplus", "origins of civilization"],
+    "body": "In the Fertile Crescent, the Yangtze and Yellow River basins, Mesoamerica and the Andes, humanity domesticated wheat, barley, rice, millet, maize and potatoes. Farming turned uncertain foraging into storable surplus, raising population density, creating permanent villages and freeing some people from food production for pottery, metallurgy, priesthood, writing and governance. It was no sudden gift: early farmers worked harder, ate a narrower diet and suffered easier spread of disease — yet once surplus crossed a threshold, social structure changed irreversibly. Cities, states and writing all grew out of the shadow of the granary.",
+    "sources": ["Braudel, Civilization and Capitalism", "Harari, Sapiens"]
+  },
+  {
+    "id": "civ-writing",
+    "title": "Writing: Memory Released from the Skull",
+    "category": "Earth and Civilization",
+    "era": "c. 3400 BCE",
+    "tags": ["writing", "cuneiform", "oracle bones", "memory", "archive"],
+    "body": "Sumerian clay tablets, Egyptian hieroglyphs, Chinese oracle-bone script and Mesoamerican writing arose independently, initially for ledgers, divination and royal annals. Writing turned fragile oral memory into an external object that could cross generations and be checked, making law, contract, history, astronomical records and the cumulative progress of science possible. It transformed the economics of knowledge: each generation need not reinvent everything, nor depend on the lifespan of a single elder. How much verifiable record a civilization preserves almost determines how high a cognitive edifice it can build. The Ark is the contemporary continuation of this ancient craft.",
+    "sources": ["Schmandt-Besserat, Before Writing", "《甲骨文合集》"]
+  },
+  {
+    "id": "civ-cities",
+    "title": "Cities and Waterworks: The Material Skeleton of Civilization",
+    "category": "Earth and Civilization",
+    "era": "From c. 3500 BCE",
+    "tags": ["city", "hydraulics", "irrigation", "infrastructure", "public works"],
+    "body": "Early cities such as Uruk, Mohenjo-daro, Erlitou and Liangzhu organized the cooperation of thousands through walls, canals, roads, drainage and storage. Waterworks in particular demanded cross-seasonal planning and collective maintenance, giving rise to surveying, calendars, labor levies and administrative records. A city compresses people, goods, information and power: it greatly increases the density of exchange and innovation, while concentrating pollution, congestion and inequality. Humanity is still answering the same question: how to live densely without consuming one another. Infrastructure is never merely engineering — it is a social contract set into stone and earth.",
+    "sources": ["Mumford, The City in History", "Wittfogel, Oriental Despotism", "Liangzhu Ancient City"]
+  },
+  {
+    "id": "civ-silkroad",
+    "title": "The Silk Roads: An Exchange Network Across Eurasia",
+    "category": "Earth and Civilization",
+    "era": "2nd century BCE – 15th century",
+    "tags": ["Silk Road", "trade", "cultural exchange", "papermaking", "diffusion of species"],
+    "body": "After Zhang Qian's missions to the Western Regions, oasis towns, steppe corridors and sea lanes formed an exchange network spanning Eurasia. Silk, porcelain and tea traveled west; glass, spices and fine horses traveled east. More important still were intangible cargoes: Buddhism spread eastward, Zoroastrianism and Manichaeism migrated, papermaking, printing, gunpowder and the compass changed the world, wheat and grapes changed diets, and epidemics moved with caravans. The Silk Roads were never a single road but a decentralized system of countless local relays. They show that civilizational progress rarely comes from sealed purity, but from sustained mixing at the frontiers.",
+    "sources": ["《史记·大宛列传》", "Frank, Silk Road"]
+  },
+  {
+    "id": "civ-printing",
+    "title": "Printing: The Mass Reproduction of Knowledge",
+    "category": "Earth and Civilization",
+    "era": "8th / 15th century",
+    "tags": ["printing", "Bi Sheng", "Gutenberg", "books", "diffusion of knowledge"],
+    "body": "Woodblock printing of scriptures in Tang China and Bi Sheng's movable type in Northern Song freed text replication from the speed and error of hand copying; in the fifteenth century Gutenberg combined metal type, ink and the screw press to unleash book production in Europe. When the cost of a book fell from months of labor to days, knowledge ceased to be monopolized by a few monasteries and libraries. The Reformation, the Scientific Revolution and mass literacy reinforced one another, while errors could be systematically corrected by cross-comparing editions. Printing was the first industrialization of information copying: it made 'edition' and 'erratum' daily civic vocabulary and foreshadowed today's digital archiving.",
+    "sources": ["Shen Kuo, Dream Pool Essays", "Eisenstein, The Printing Press as an Agent of Change"]
+  },
+  {
+    "id": "civ-science",
+    "title": "The Scientific Revolution: Experiment, Instruments and Community",
+    "category": "Earth and Civilization",
+    "era": "16th–18th centuries",
+    "tags": ["scientific revolution", "experimental method", "Galileo", "Royal Society", "reproducibility"],
+    "body": "Copernicus displaced Earth from the center; Galileo joined mathematics to measurement through the telescope and inclined plane; Newton brought celestial and terrestrial motion under one system of three laws and universal gravitation. More durable than any single discovery was an institution: reproducible experiments, public papers, peer review, societies and journals, and a collective norm of allowing nature to refute us. Instruments extended the senses, statistics constrained subjectivity, and the community corrected individual bias. Science is not a list of final truths but a continuously self-correcting machine — and that machine itself may be humanity's greatest invention.",
+    "sources": ["Galileo, Two New Sciences", "Newton, Principia", "Shapin, A Social History of Truth"]
+  },
+  {
+    "id": "phi-axial",
+    "title": "The Axial Age: Humanity Begins Asking About Meaning Together",
+    "category": "Thought and Ethics",
+    "era": "c. 800–200 BCE",
+    "tags": ["Axial Age", "Jaspers", "philosophy", "Socrates", "Buddha"],
+    "body": "Jaspers observed that across civilizations almost cut off from one another, a single few centuries produced reflection on transcendence and order: the Upanishads and the Buddha in India; Confucius, Laozi, Mozi and Zhuangzi in China; Socrates, Plato and Aristotle in Greece; the Hebrew prophets; Zoroaster in Persia. Mythic explanation began yielding to argument, introspection and normative inquiry: What is the good? How should one live? Where do the limits of knowledge lie? These questions found no single answer, yet they established the shared grammar of two millennia of philosophy, religion and ethics. Humanity shifted from passively enduring fate to actively examining it.",
+    "sources": ["Jaspers, Vom Ursprung und Ziel der Geschichte"]
+  },
+  {
+    "id": "phi-confucian",
+    "title": "The Hundred Schools and Confucianism: Benevolence Within Order",
+    "category": "Thought and Ethics",
+    "era": "Spring and Autumn and Warring States periods",
+    "tags": ["Confucianism", "Confucius", "ren", "li", "Hundred Schools"],
+    "body": "The ritual breakdown of the Spring and Autumn and Warring States eras gave rise to the Hundred Schools, all preoccupied with restoring and rebuilding order. Confucius set benevolence (ren) at the core and ritual propriety (li) as its measure, advocating government by virtue and 'do not impose on others what you do not desire'; Mencius extended human goodness and concern for the people, while Xunzi stressed ritual, law and education; Mohists championed universal love and non-aggression, Daoists returned to nature, and Legalists emphasized institutions and rewards and punishments. Confucianism's deepest achievement was freeing ethics from sacrifice and bloodline, grounding it in cultivable virtue and human relations, and shaping East Asian society for a millennium through education and civil service. It reminds later ages: institutions without a humane heart are empty shells.",
+    "sources": ["Analects", "Mencius", "Xunzi"]
+  },
+  {
+    "id": "phi-enlightenment",
+    "title": "The Enlightenment and Human Rights: Discovering Individual Dignity",
+    "category": "Thought and Ethics",
+    "era": "17th–18th centuries",
+    "tags": ["Enlightenment", "human rights", "Locke", "Kant", "social contract"],
+    "body": "Locke argued that governmental authority derives from the consent of the governed and that life, liberty and property may not be arbitrarily taken; Montesquieu proposed separation of powers to constrain power; Rousseau examined the tension between the general will and freedom; Kant legislated morality in the formula 'treat humanity always as an end, never merely as a means', and defined enlightenment as the courage to use one's own understanding. These ideas were written into the Declaration of Independence, the Declaration of the Rights of Man and later the Universal Declaration of Human Rights, becoming the shared vocabulary of modern political legitimacy. Human rights are not a pre-existing natural fact; they are a consensus won inch by inch through institutions and texts after repeated blood and fire, and must be guarded anew by every generation.",
+    "sources": ["Locke, Two Treatises of Government", "Kant, Groundwork of the Metaphysic of Morals", "UDHR 1948"]
+  },
+  {
+    "id": "phi-ethics",
+    "title": "Utility and Duty: Two Paths of Ethics",
+    "category": "Thought and Ethics",
+    "era": "18th–20th centuries",
+    "tags": ["utilitarianism", "deontology", "Bentham", "Kant", "virtue ethics"],
+    "body": "Bentham and Mill judged actions by the greatest happiness of the greatest number, bringing consequences into moral calculation; Kant established unconditional duties through universalizable maxims and respect for reason, holding that some acts cannot be justified by benefit alone. Aristotelian virtue ethics adds a third dimension: not only 'what should I do', but 'what kind of person should I become'. The three paths still balance one another in medical ethics, AI governance and public policy. Mature moral judgment requires continual weighing of consequences, principles and character, while admitting that the weighing itself cannot be fully algorithmic.",
+    "sources": ["Bentham, Introduction to the Principles of Morals and Legislation", "Kant, 1785", "Aristotle, Nicomachean Ethics"]
+  },
+  {
+    "id": "phi-falsifiability",
+    "title": "Falsifiability and the Humility of Knowledge",
+    "category": "Thought and Ethics",
+    "era": "20th century",
+    "tags": ["Popper", "falsifiability", "skepticism", "scientific method", "Kuhn"],
+    "body": "Hume observed that no number of sunrises logically guarantees tomorrow's sunrise; induction never receives deductive confirmation. Popper drew the consequence: the mark of a scientific theory is not verifiability but falsifiability — only a claim willing to state 'if such-and-such is observed, I am wrong' enters empirical science. Kuhn added that actual science is also governed by paradigms and community conventions, so transitions are not purely logical. Together they strip away the illusion of absolute correctness: reliable knowledge comes not from never erring, but from mechanisms that permit correction and earnestly carry it out.",
+    "sources": ["Popper, Logik der Forschung", "Kuhn, The Structure of Scientific Revolutions"]
+  },
+  {
+    "id": "phi-goldenrule",
+    "title": "The Golden Rule: A Minimal Ethical Consensus Across Civilizations",
+    "category": "Thought and Ethics",
+    "era": "Axial Age to present",
+    "tags": ["Golden Rule", "ethics", "reciprocity", "empathy", "shared human floor"],
+    "body": "'Do not impose on others what you do not desire' appears in the Analects; around the same era, closely related formulations arose in Indian, Greek, Jewish and Islamic scriptures. Its power lies not in answering concrete dilemmas, but in requiring one to exchange one's own position for another's, breaking through the blind spot of egocentrism. Kant elevated it into the test of universalizability; modern human-rights frameworks institutionalize it as protection of the vulnerable. That different civilizations arrived at the same floor in different vocabularies is itself empirical evidence that humanity can share a future: we may not agree on every value, yet we can meet on refusing to inflict harm we could not ourselves bear.",
+    "sources": ["Analects", "Gospel of Matthew", "Mahabharata"]
+  },
+  {
+    "id": "eng-structures",
+    "title": "Arches, Beams and Structures: Making Force Visible",
+    "category": "Engineering and Craft",
+    "era": "Ancient Rome to present",
+    "tags": ["structural engineering", "arch", "mechanics", "architecture", "materials"],
+    "body": "A beam carries load through bending; an arch converts vertical load into compression along a curve and delivers it to supports; a dome distributes compression around a ring. Romans built the Pantheon and aqueducts with concrete and vaults; medieval Gothic masters pushed stone to its limit with pointed arches, ribbed vaults and flying buttresses; steel and reinforced concrete multiplied spans and heights. Structural engineering consists of placing material predominantly in the stress it handles best while absorbing the unknown through redundancy and safety factors. Every bridge still standing after a century is a mathematical defense against gravity and a solidified form of collective labor and public trust.",
+    "sources": ["Vitruvius, De Architectura", "Heyman, The Stone Skeleton"]
+  },
+  {
+    "id": "eng-steam",
+    "title": "The Steam Engine: Heart of the Industrial Age",
+    "category": "Engineering and Craft",
+    "era": "1712–19th century",
+    "tags": ["steam engine", "Watt", "Industrial Revolution", "thermodynamics", "mechanization"],
+    "body": "Newcomen built an atmospheric engine to pump water from mines; Watt's separate condenser, crank and governor sharply raised efficiency, carrying steam power into textiles, mining, metallurgy and railways. A steam engine is fundamentally a heat engine converting the chemical energy of fuel into mechanical work, whose efficiency ceiling was later defined by Carnot and Clausius. For the first time humanity escaped the geographic bounds of muscle, water and wind — and inherited the factory system, urbanization, coal consumption and labor conflict. All the glory and all the scars of industrial civilization begin with that rising and falling piston.",
+    "sources": ["Watt patents 1769–1784", "Carnot, Réflexions sur la puissance motrice du feu"]
+  },
+  {
+    "id": "eng-grid",
+    "title": "The Power Grid: Instant Energy and a Synchronized Society",
+    "category": "Engineering and Craft",
+    "era": "From the 1880s",
+    "tags": ["power grid", "alternating current", "Tesla", "Edison", "infrastructure"],
+    "body": "Faraday's electromagnetic induction and the generators of Siemens and Gramme turned mechanical work into current; the contest between direct and alternating current was settled by AC's ease of stepping voltage up for long-distance transmission. Transformers, high-voltage lines and distribution networks decoupled generation from consumption, delivering energy to a distant socket at nearly the speed of light. The grid requires generation and load to balance every second, making it one of the largest real-time cooperative machines ever built. Electric light lengthened the waking night, motors reshaped factories, and telecommunications and computing turned electricity from motive force into medium. Modern civilization's dependence on uninterrupted power is simultaneously the source of its fragility and its resilience.",
+    "sources": ["Faraday 1831", "Tesla & Westinghouse AC systems"]
+  },
+  {
+    "id": "eng-semiconductor",
+    "title": "Semiconductors and Transistors: Writing Logic onto Sand",
+    "category": "Engineering and Craft",
+    "era": "From 1947",
+    "tags": ["transistor", "silicon", "Moore's Law", "integrated circuit", "lithography"],
+    "body": "The point-contact transistor at Bell Labs replaced fragile, power-hungry vacuum tubes, using semiconductor band structure and PN junctions to switch and amplify current. Kilby and Noyce integrated multiple components on a single silicon die, and Moore observed integration roughly doubling every two years — a trend that held for half a century. Lithography, etching and thin-film deposition inscribe microscopic structures into ultra-pure silicon, allowing billions of transistors to execute logic together. From sand to thought, this chain turned scarce computation into an almost free resource. It also brings new burdens of resource extraction, electronic waste and concentrated compute, reminding us that every technological leap needs matching ethics and institutions.",
+    "sources": ["Bardeen, Brattain & Shockley 1947", "Kilby 1958", "Moore 1965"]
+  },
+  {
+    "id": "eng-space",
+    "title": "Orbital Mechanics and Spaceflight: Leaving the Cradle",
+    "category": "Engineering and Craft",
+    "era": "From 1957",
+    "tags": ["spaceflight", "orbit", "Tsiolkovsky", "Apollo", "rocket"],
+    "body": "Tsiolkovsky's rocket equation shows that velocity increment depends on exhaust velocity and mass ratio, making multistage rockets the unavoidable path to orbit. Keplerian and Newtonian orbital theory teach that reaching orbit is not 'going high enough' but 'going sideways fast enough', so that continual falling misses the ground. Sputnik rose in 1957, Apollo 11 landed on the Moon in 1969, and probes have since visited every planet and crossed the heliopause. Spaceflight turned Earth into a blue planet that can be gazed at from outside, and pushed telemetry, materials, computing and life support to their limits. Looking back at home is the most precious portrait the space age has given humanity.",
+    "sources": ["Tsiolkovsky 1903", "NASA Apollo 11", "Voyager Program"]
+  },
+  {
+    "id": "eng-archive",
+    "title": "Archiving and Preservation: The Craft of Resisting Time",
+    "category": "Engineering and Craft",
+    "era": "Antiquity to present",
+    "tags": ["archive", "preservation", "library", "digital decay", "content addressing"],
+    "body": "Clay tablets, papyrus, bamboo slips, parchment, paper and microfilm: humanity has continually changed media to resist decay, fire and forgetting. The loss of the Library of Alexandria and the survival of the Dunhuang cave library together record the contingency and fragility of preservation. The digital age has not ended the problem: obsolete formats, broken links, degrading media and shuttered platforms constitute the risk of a 'digital dark age'. Modern countermeasures are open formats, multiple off-site copies, content addressing, integrity hashes and erasure coding, with verification that depends on no single institution. Preservation is not locking the past in a glass case; it is ensuring the future still has the power to read and independently check every word we leave behind.",
+    "sources": ["Umberto Eco, The Name of the Rose", "UNESCO Memory of the World", "Digital Preservation Coalition"]
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "id": "cs-algorithms",
+  "lang": "en",
+  "title": "Algorithms and Complexity: The Science of Efficiency",
+  "body": "Euclid had already given an efficient algorithm for the greatest common divisor, but algorithms became a discipline only through Knuth, Hopcroft and others. Big-O notation abstracts resource consumption relative to input size, making 'fast' and 'slow' independent of any particular machine. Cook and Karp defined NP-complete problems: a polynomial algorithm for one would yield one for all, while most mathematicians believe P ≠ NP. Behind this open question lies a deep asymmetry: verifying an answer is often far easier than finding it. Algorithmic complexity is the new physics of what is reachable in the computational era.",
+  "category": "Computation and Information",
+  "era": "20th century",
+  "tags": [
+    "algorithm",
+    "complexity",
+    "Big O",
+    "NP-complete",
+    "graph search"
+  ],
+  "sources": [
+    "Knuth, The Art of Computer Programming",
+    "Cook 1971",
+    "Karp 1972"
+  ],
+  "source_id": "cs-algorithms",
+  "source_lang": "zh",
+  "source_cid": "ark1:99a7f6214905988b6dac2859f83a1b141a762e4b74982d62cfe1b22a9fe264a7",
+  "source_era": "20世纪",
+  "source_sources": [
+    "Knuth, The Art of Computer Programming",
+    "Cook 1971",
+    "Karp 1972"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

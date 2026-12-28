@@ -1,0 +1,31 @@
+{
+  "id": "eng-space",
+  "lang": "en",
+  "title": "Orbital Mechanics and Spaceflight: Leaving the Cradle",
+  "body": "Tsiolkovsky's rocket equation shows that velocity increment depends on exhaust velocity and mass ratio, making multistage rockets the unavoidable path to orbit. Keplerian and Newtonian orbital theory teach that reaching orbit is not 'going high enough' but 'going sideways fast enough', so that continual falling misses the ground. Sputnik rose in 1957, Apollo 11 landed on the Moon in 1969, and probes have since visited every planet and crossed the heliopause. Spaceflight turned Earth into a blue planet that can be gazed at from outside, and pushed telemetry, materials, computing and life support to their limits. Looking back at home is the most precious portrait the space age has given humanity.",
+  "category": "Engineering and Craft",
+  "era": "From 1957",
+  "tags": [
+    "spaceflight",
+    "orbit",
+    "Tsiolkovsky",
+    "Apollo",
+    "rocket"
+  ],
+  "sources": [
+    "Tsiolkovsky 1903",
+    "NASA Apollo 11",
+    "Voyager Program"
+  ],
+  "source_id": "eng-space",
+  "source_lang": "zh",
+  "source_cid": "ark1:49acfa2fab2d4e6f6a67f760b00ec414c058980a3bdbc9157a02c92ec666000e",
+  "source_era": "1957年起",
+  "source_sources": [
+    "Tsiolkovsky 1903",
+    "NASA Apollo 11",
+    "Voyager Program"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

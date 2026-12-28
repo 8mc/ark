@@ -23,14 +23,33 @@ python3 -m ark verify genesis
 
 > 注意：创世封印会随语料变化而改变。修改语料属于铸造**新纪元**，请在提交说明中记录新旧封印，并同步更新 `README.md` 中的封印值。
 
+## 添加或修订译文
+
+译文位于 `ark/knowledge/data/documents-en.json`（与 `documents-*.json` 同 ID、同数量）。修订后重新挂接语料：
+
+```bash
+python3 -m ark corpus verify genesis
+python3 - <<'PY'
+from ark.knowledge.multilingual import attach_english_corpus
+print(attach_english_corpus("genesis").seal)
+PY
+python3 -m ark verify genesis
+```
+
+> 语料封印会变化，但**创世封印不会**。请同时更新 README 顶部的并行语料封印值。
+
 ## 提交前检查
 
 ```bash
 python3 -m unittest discover -s tests -v
 python3 -m ark verify genesis
+python3 -m ark corpus verify genesis
 python3 -m ark witness verify witness/genesis-attestation.json
 python3 -m ark search genesis 熵
-gcc -O2 -std=c99 -Wall -Wextra -o /tmp/ark_bootstrap bootstrap/ark_bootstrap.c
+python3 -m ark search genesis entropy --lang en
+gcc -O2 -std=c99 -Wall -Wextra -Werror -o /tmp/ark_bootstrap bootstrap/ark_bootstrap.c
+rustc -O -D warnings -o /tmp/ark_bootstrap_rs bootstrap/ark_bootstrap.rs
+python3 -m ark etch plates genesis /tmp/ark-etch && python3 -m ark etch verify /tmp/ark-etch
 git status --short
 ```
 

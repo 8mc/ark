@@ -1,0 +1,31 @@
+{
+  "id": "bio-dna",
+  "lang": "en",
+  "title": "DNA and the Genetic Code: Life's Digital Archive",
+  "body": "Franklin's X-ray diffraction photograph, Chargaff's base ratios and the Watson-Crick double-helix model together revealed the molecular structure of hereditary material: two antiparallel polynucleotide strands joined by complementary A-T and G-C pairing, with the sequence itself being information. The central dogma describes the flow from DNA replication to transcription into RNA and translation into protein; the triplet code maps four bases to twenty amino acids and is shared by nearly all life. Crick named it the 'genetic code', and crucially it demands no mysterious mechanism beyond chemistry. Today sequencing, PCR, gene editing and forensic identification all rest on this four-letter archive.",
+  "category": "Life and Evolution",
+  "era": "1953",
+  "tags": [
+    "DNA",
+    "double helix",
+    "genetic code",
+    "gene",
+    "central dogma"
+  ],
+  "sources": [
+    "Franklin Photo 51",
+    "Watson & Crick 1953",
+    "Nirenberg & Matthaei 1961"
+  ],
+  "source_id": "bio-dna",
+  "source_lang": "zh",
+  "source_cid": "ark1:2656e40d52d79c5ec4622874bdc38a0287d1ce6370718a6a718ce299c18fcd56",
+  "source_era": "1953年",
+  "source_sources": [
+    "Franklin Photo 51",
+    "Watson & Crick 1953",
+    "Nirenberg & Matthaei 1961"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

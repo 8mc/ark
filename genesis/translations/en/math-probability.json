@@ -1,0 +1,29 @@
+{
+  "id": "math-probability",
+  "lang": "en",
+  "title": "Probability Theory: Giving Law to Uncertainty",
+  "body": "The correspondence between Pascal and Fermat over the division of wagers opened probability theory; Jacob Bernoulli proved the law of large numbers, showing that randomness settles into stable frequencies under repeated trials. Bayes proposed a rule for updating belief with new evidence, interpreting probability as a measure of subjective certainty. In the twentieth century Kolmogorov axiomatized probability in measure theory, giving statistics, quantum mechanics, information theory and machine learning a common language. Its greatest contribution is not the elimination of uncertainty, but teaching humanity to live with it through calibrated humility: to distinguish luck from mechanism, and correlation from causation.",
+  "category": "Mathematics and Logic",
+  "era": "17th century",
+  "tags": [
+    "probability",
+    "statistics",
+    "Bayes",
+    "law of large numbers",
+    "uncertainty"
+  ],
+  "sources": [
+    "Bernoulli, Ars Conjectandi",
+    "Kolmogorov, Foundations of the Theory of Probability"
+  ],
+  "source_id": "math-probability",
+  "source_lang": "zh",
+  "source_cid": "ark1:b533c972d063617ef1da94b77c6bd4b9e5b514d29a57fa90d9f27de1050b75b5",
+  "source_era": "17世纪",
+  "source_sources": [
+    "Bernoulli, Ars Conjectandi",
+    "Kolmogorov, Foundations of the Theory of Probability"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

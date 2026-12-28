@@ -22,6 +22,12 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Verify the sealed Genesis Ark
         run: python -m ark verify genesis
+      - name: Verify the parallel English corpus anchors
+        run: python -m ark corpus verify genesis
+      - name: Round-trip etching plates from geometry
+        run: |
+          python -m ark etch plates genesis /tmp/ark-etch
+          python -m ark etch verify /tmp/ark-etch
       - name: Verify the witness attestation
         run: python -m ark witness verify witness/genesis-attestation.json
       - name: Check reproducible Genesis Seal
@@ -64,3 +70,30 @@ jobs:
                 *[f"genesis/shards/shard-{i:02d}.ark" for i in keep])
           PY
           /tmp/ark_bootstrap $(cat /tmp/bootstrap_args.txt)
+
+  rust-bootstrap:
+    name: Rust bootstrap cross-verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile zero-crate Rust verifier
+        run: rustc -O -D warnings -o /tmp/ark_bootstrap_rs bootstrap/ark_bootstrap.rs
+      - name: Recover Genesis from 10 parity/mixed shards and verify BLAKE2b seal
+        run: |
+          python - <<'PY' > /tmp/rust_args.txt
+          import json
+          m = json.load(open("genesis/manifest.json", encoding="utf-8"))
+          keep = [2, 3, 5, 7, 8, 9, 11, 12, 14, 15]
+          print(m["payload_digest"], m["shards"]["original_size"],
+                *[f"genesis/shards/shard-{i:02d}.ark" for i in keep])
+          PY
+          /tmp/ark_bootstrap_rs $(cat /tmp/rust_args.txt)
+      - name: Parity-only recovery (zero data shards, 10 parity shards)
+        run: |
+          python - <<'PY' > /tmp/rust_parity_args.txt
+          import json
+          m = json.load(open("genesis/manifest.json", encoding="utf-8"))
+          print(m["payload_digest"], m["shards"]["original_size"],
+                *[f"genesis/shards/shard-{i:02d}.ark" for i in range(6, 16)])
+          PY
+          /tmp/ark_bootstrap_rs $(cat /tmp/rust_parity_args.txt)

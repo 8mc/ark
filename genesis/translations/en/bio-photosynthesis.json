@@ -1,0 +1,29 @@
+{
+  "id": "bio-photosynthesis",
+  "lang": "en",
+  "title": "Photosynthesis: Writing Sunlight into Chemical Bonds",
+  "body": "Cyanobacteria first evolved oxygenic photosynthesis, using light energy to split water, release oxygen and fix carbon dioxide into organic matter. The Great Oxidation Event around 2.4 billion years ago rewrote Earth's atmosphere, paving the way for aerobic respiration and complex multicellular life. Eukaryotes engulfed cyanobacteria to form chloroplasts, and plants and algae inherited this engine. Light reactions produce ATP and NADPH; the Calvin cycle fixes carbon. Each year roughly a hundred billion tonnes of carbon move from atmosphere to biosphere, making photosynthesis the ultimate source of nearly every food chain and fossil fuel, and Earth's oldest climate regulator.",
+  "category": "Life and Evolution",
+  "era": "c. 3 billion years ago to present",
+  "tags": [
+    "photosynthesis",
+    "chloroplast",
+    "carbon cycle",
+    "oxygen",
+    "solar energy"
+  ],
+  "sources": [
+    "Calvin, The Photosynthesis of Carbon Compounds",
+    "Holland, The Oxygenation of the Atmosphere"
+  ],
+  "source_id": "bio-photosynthesis",
+  "source_lang": "zh",
+  "source_cid": "ark1:e954165bbc5bdb278da6ba5d917edd7bd6d12e1936006f02d94fe7370a012b78",
+  "source_era": "约30亿年前至今",
+  "source_sources": [
+    "Calvin, The Photosynthesis of Carbon Compounds",
+    "Holland, The Oxygenation of the Atmosphere"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

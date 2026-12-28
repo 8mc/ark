@@ -1,0 +1,169 @@
+{
+  "format": "ARK/1",
+  "version": "1.0.0",
+  "name": "ECHO",
+  "description": "第二纪元 · 回声：关于保存、见证、介质、自举、翻译与未来的六篇元典",
+  "genesis_epoch": "2026-12-28",
+  "genesis_seal": "ark1:51877d2241b0169041e2590727b60599605cfa0e68db6f5741513e5b75c90af7",
+  "root_cid": "ark1:25376031fdd08a7bddb8e2ea8c6d63c03e3d2a9ce510963ffca9b6d7c5ef73d7",
+  "payload_digest": "bca50c8870199b8f0fcb822930f128f20fe07ebacdd004be255fcfe1d1414142",
+  "merkle_root": "e571ed780e3c602807061bd3d809e1d7159c20d7c994c7763253a6dea74cc568",
+  "merkle_leaves": [
+    "533467247467e65583aaf4e9781479c6b7372b5df03c4075110b7ed61c2dd6ff",
+    "cb078aae20a2f8b347c6849c1b657a616d744dcc532111be8b7cc9e3a9829442",
+    "054dd96194be477623ea9a541a98b22a5a3342086a0c4719479aeca9022835e4",
+    "1135a1e55fb95c7bdd20a6dae28e8c75c2237b2198d495569d9650eaf19a8712",
+    "b70e60c420da2a6f954965de3d717e36f4263f9b9b3c415ea2a4d253271fd248",
+    "de202c245cd10a2af413cd38be9d312ee6205b29bb078a08936acf25da53d494"
+  ],
+  "merkle_proofs": [
+    {
+      "leaf": "533467247467e65583aaf4e9781479c6b7372b5df03c4075110b7ed61c2dd6ff",
+      "index": 0,
+      "total": 6,
+      "siblings": [
+        [
+          "R",
+          "cb078aae20a2f8b347c6849c1b657a616d744dcc532111be8b7cc9e3a9829442"
+        ],
+        [
+          "R",
+          "68977f2eece45fbacfa8d888ae507ad5860b839efdfcffd6f0624d0a56229755"
+        ],
+        [
+          "R",
+          "2198d359821b71f713896c83f69b00f02c211f19648f97091e14c10ab842082a"
+        ]
+      ],
+      "root": "e571ed780e3c602807061bd3d809e1d7159c20d7c994c7763253a6dea74cc568"
+    },
+    {
+      "leaf": "cb078aae20a2f8b347c6849c1b657a616d744dcc532111be8b7cc9e3a9829442",
+      "index": 1,
+      "total": 6,
+      "siblings": [
+        [
+          "L",
+          "533467247467e65583aaf4e9781479c6b7372b5df03c4075110b7ed61c2dd6ff"
+        ],
+        [
+          "R",
+          "68977f2eece45fbacfa8d888ae507ad5860b839efdfcffd6f0624d0a56229755"
+        ],
+        [
+          "R",
+          "2198d359821b71f713896c83f69b00f02c211f19648f97091e14c10ab842082a"
+        ]
+      ],
+      "root": "e571ed780e3c602807061bd3d809e1d7159c20d7c994c7763253a6dea74cc568"
+    },
+    {
+      "leaf": "054dd96194be477623ea9a541a98b22a5a3342086a0c4719479aeca9022835e4",
+      "index": 2,
+      "total": 6,
+      "siblings": [
+        [
+          "R",
+          "1135a1e55fb95c7bdd20a6dae28e8c75c2237b2198d495569d9650eaf19a8712"
+        ],
+        [
+          "L",
+          "d94a10df0088212e2911074842fd05a7334aab15b03a82c656f44f118e6f6f69"
+        ],
+        [
+          "R",
+          "2198d359821b71f713896c83f69b00f02c211f19648f97091e14c10ab842082a"
+        ]
+      ],
+      "root": "e571ed780e3c602807061bd3d809e1d7159c20d7c994c7763253a6dea74cc568"
+    },
+    {
+      "leaf": "1135a1e55fb95c7bdd20a6dae28e8c75c2237b2198d495569d9650eaf19a8712",
+      "index": 3,
+      "total": 6,
+      "siblings": [
+        [
+          "L",
+          "054dd96194be477623ea9a541a98b22a5a3342086a0c4719479aeca9022835e4"
+        ],
+        [
+          "L",
+          "d94a10df0088212e2911074842fd05a7334aab15b03a82c656f44f118e6f6f69"
+        ],
+        [
+          "R",
+          "2198d359821b71f713896c83f69b00f02c211f19648f97091e14c10ab842082a"
+        ]
+      ],
+      "root": "e571ed780e3c602807061bd3d809e1d7159c20d7c994c7763253a6dea74cc568"
+    },
+    {
+      "leaf": "b70e60c420da2a6f954965de3d717e36f4263f9b9b3c415ea2a4d253271fd248",
+      "index": 4,
+      "total": 6,
+      "siblings": [
+        [
+          "R",
+          "de202c245cd10a2af413cd38be9d312ee6205b29bb078a08936acf25da53d494"
+        ],
+        [
+          "R",
+          "5d6034b7afee099d772dc3c417606a416fc8ec2e5381e16bb277e337c55c3b99"
+        ],
+        [
+          "L",
+          "c5dae3dcc3297e6bb655ed460674d2604d51b76dbdf852964b10029b04fcffdc"
+        ]
+      ],
+      "root": "e571ed780e3c602807061bd3d809e1d7159c20d7c994c7763253a6dea74cc568"
+    },
+    {
+      "leaf": "de202c245cd10a2af413cd38be9d312ee6205b29bb078a08936acf25da53d494",
+      "index": 5,
+      "total": 6,
+      "siblings": [
+        [
+          "L",
+          "b70e60c420da2a6f954965de3d717e36f4263f9b9b3c415ea2a4d253271fd248"
+        ],
+        [
+          "R",
+          "5d6034b7afee099d772dc3c417606a416fc8ec2e5381e16bb277e337c55c3b99"
+        ],
+        [
+          "L",
+          "c5dae3dcc3297e6bb655ed460674d2604d51b76dbdf852964b10029b04fcffdc"
+        ]
+      ],
+      "root": "e571ed780e3c602807061bd3d809e1d7159c20d7c994c7763253a6dea74cc568"
+    }
+  ],
+  "chronicle_tip": "083c38d89f82dab3305a22eae85e2c1fdb4a4238f95fdd9dd5290389af63399f",
+  "shards": {
+    "data_shards": 6,
+    "total_shards": 10,
+    "original_size": 7784,
+    "digest": "bca50c8870199b8f0fcb822930f128f20fe07ebacdd004be255fcfe1d1414142",
+    "files": [
+      "shards/shard-00.ark",
+      "shards/shard-01.ark",
+      "shards/shard-02.ark",
+      "shards/shard-03.ark",
+      "shards/shard-04.ark",
+      "shards/shard-05.ark",
+      "shards/shard-06.ark",
+      "shards/shard-07.ark",
+      "shards/shard-08.ark",
+      "shards/shard-09.ark"
+    ]
+  },
+  "stats": {
+    "documents": 6,
+    "entities": 6,
+    "edges": 7,
+    "cas": {
+      "objects": 9,
+      "bytes": 12150
+    }
+  }
+}

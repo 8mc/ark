@@ -1,0 +1,31 @@
+{
+  "id": "phys-cosmology",
+  "lang": "en",
+  "title": "Big Bang and Stellar Nucleosynthesis: We Are Made of Stardust",
+  "body": "Hubble found that galaxies recede at speeds proportional to distance, implying a hotter, denser past; Gamow predicted relic radiation, and Penzias and Wilson accidentally measured the cosmic microwave background in 1965. Big Bang nucleosynthesis produced hydrogen, helium and traces of lithium; heavier elements were forged only in stellar fusion and supernova explosions. Carbon, oxygen, iron, gold — every atom in our bones and blood — came from stars long dead. The universe has no preordained center; it is space itself that expands. Carl Sagan's famous line is therefore not rhetoric but an astrophysical conclusion: we are literally the matter of stars, looking back at ourselves.",
+  "category": "Matter and Universe",
+  "era": "20th century",
+  "tags": [
+    "cosmology",
+    "Big Bang",
+    "nucleosynthesis",
+    "stars",
+    "origin of elements"
+  ],
+  "sources": [
+    "Hubble 1929",
+    "Penzias & Wilson 1965",
+    "Burbidge et al. 1957"
+  ],
+  "source_id": "phys-cosmology",
+  "source_lang": "zh",
+  "source_cid": "ark1:0ee92e5c2e132d3e33f5ec4a25612e163da17d2a6ed39e1311b566d976c843a9",
+  "source_era": "20世纪",
+  "source_sources": [
+    "Hubble 1929",
+    "Penzias & Wilson 1965",
+    "Burbidge et al. 1957"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "cs-information",
+  "lang": "en",
+  "title": "Information Theory: Measuring Bits and Uncertainty",
+  "body": "Shannon defined information as the reduction of uncertainty and introduced entropy H = -Σ p log₂ p, whose unit, the bit, is the minimum number of binary choices needed to distinguish equally likely states. He further proved that whenever the information rate stays below channel capacity, codes exist that drive the error rate arbitrarily close to zero; above capacity, reliable communication is impossible. These twin theorems set the limits of every communication system, from telephone lines to deep-space probes. Information entropy shares its mathematical form with thermodynamic entropy while serving a different human enterprise: preserving meaning faithfully through noise and loss.",
+  "category": "Computation and Information",
+  "era": "1948",
+  "tags": [
+    "information theory",
+    "Shannon",
+    "bit",
+    "entropy",
+    "channel capacity"
+  ],
+  "sources": [
+    "Shannon, A Mathematical Theory of Communication"
+  ],
+  "source_id": "cs-information",
+  "source_lang": "zh",
+  "source_cid": "ark1:e907521ef0449581f9f7ab524bf4a044c38eba4904cdd9a7b889db305a2b8472",
+  "source_era": "1948年",
+  "source_sources": [
+    "Shannon, A Mathematical Theory of Communication"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

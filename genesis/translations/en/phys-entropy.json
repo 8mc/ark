@@ -1,0 +1,29 @@
+{
+  "id": "phys-entropy",
+  "lang": "en",
+  "title": "The Second Law: Entropy and the Arrow of Time",
+  "body": "Clausius stated that heat does not spontaneously flow from cold to hot; Kelvin stated that no process can convert heat entirely into work without leaving other changes. Boltzmann explained both statistically: entropy S = k ln W measures the number of microscopic arrangements corresponding to a macroscopic state, and high-entropy states dominate simply because overwhelmingly more ways realize them. This gives time a physical direction: cups shatter and rarely reassemble; ink disperses and rarely gathers back. Entropy increase does not deny local order — life and civilization sustain their own order by exporting still more entropy to their surroundings. Heat death projects this arrow onto the distant fate of the cosmos.",
+  "category": "Matter and Universe",
+  "era": "19th century",
+  "tags": [
+    "entropy",
+    "thermodynamics",
+    "arrow of time",
+    "Boltzmann",
+    "irreversibility"
+  ],
+  "sources": [
+    "Clausius 1865",
+    "Boltzmann, Über die mechanische Bedeutung des zweiten Hauptsatzes"
+  ],
+  "source_id": "phys-entropy",
+  "source_lang": "zh",
+  "source_cid": "ark1:b618f699e3f3c9926cd802ae58f8be18f60e0819d8ffda7d6e13f32aff77dcde",
+  "source_era": "19世纪",
+  "source_sources": [
+    "Clausius 1865",
+    "Boltzmann, Über die mechanische Bedeutung des zweiten Hauptsatzes"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

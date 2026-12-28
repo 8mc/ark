@@ -1,0 +1,31 @@
+{
+  "id": "mind-germ",
+  "lang": "en",
+  "title": "Germ Theory and Vaccines: The Invisible Enemy",
+  "body": "Pasteur's swan-neck flask experiments disproved spontaneous generation and showed that fermentation and decay are caused by microorganisms; Koch established postulates rigorously linking specific pathogens to specific diseases. Jenner had earlier used cowpox inoculation against smallpox, and Pasteur generalized this into the principle of attenuated vaccines while explaining immunological memory. Vaccines against diphtheria, tetanus, polio and measles followed. In 1980 smallpox became the first infectious disease eradicated by humanity. Germ theory expelled miasmas and humoral imbalance from medicine, making prevention — not merely treatment — the cornerstone of public health.",
+  "category": "Mind and Medicine",
+  "era": "19th century",
+  "tags": [
+    "Pasteur",
+    "Koch",
+    "vaccine",
+    "microorganism",
+    "immunity"
+  ],
+  "sources": [
+    "Pasteur 1861",
+    "Koch 1884",
+    "WHO Smallpox Eradication 1980"
+  ],
+  "source_id": "mind-germ",
+  "source_lang": "zh",
+  "source_cid": "ark1:28c41ca66f3e19b6de40995c7c42a3bb240a093f8900e2c43012ccb80b7eca8d",
+  "source_era": "19世纪",
+  "source_sources": [
+    "Pasteur 1861",
+    "Koch 1884",
+    "WHO Smallpox Eradication 1980"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

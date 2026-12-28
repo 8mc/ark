@@ -1,0 +1,27 @@
+{
+  "id": "cs-vonneumann",
+  "lang": "en",
+  "title": "The Stored-Program Computer: Universality Made Physical",
+  "body": "In the First Draft of a Report on the EDVAC, von Neumann proposed that instructions and data be stored in the same form in one memory, with the machine divided into arithmetic unit, control unit, memory, input and output. This stored-program idea freed general-purpose computers from rewiring for each new problem: one need only replace the sequence of instructions in memory. Turing supplied theoretical possibility, von Neumann the engineering blueprint, and binary electronic switches made it real. From room-sized mainframes to pocket devices, architectures have evolved while the core contract holds: all information processing reduces to mechanical transformation of finite symbols.",
+  "category": "Computation and Information",
+  "era": "1945",
+  "tags": [
+    "von Neumann",
+    "computer",
+    "stored program",
+    "binary",
+    "ENIAC"
+  ],
+  "sources": [
+    "von Neumann, First Draft of a Report on the EDVAC"
+  ],
+  "source_id": "cs-vonneumann",
+  "source_lang": "zh",
+  "source_cid": "ark1:67a249c2ef49477008c3afc3947ccc76b875e2cd2ef24e1d4ccfe6aca7cfcc4d",
+  "source_era": "1945年",
+  "source_sources": [
+    "von Neumann, First Draft of a Report on the EDVAC"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

@@ -1,0 +1,29 @@
+{
+  "id": "eng-structures",
+  "lang": "en",
+  "title": "Arches, Beams and Structures: Making Force Visible",
+  "body": "A beam carries load through bending; an arch converts vertical load into compression along a curve and delivers it to supports; a dome distributes compression around a ring. Romans built the Pantheon and aqueducts with concrete and vaults; medieval Gothic masters pushed stone to its limit with pointed arches, ribbed vaults and flying buttresses; steel and reinforced concrete multiplied spans and heights. Structural engineering consists of placing material predominantly in the stress it handles best while absorbing the unknown through redundancy and safety factors. Every bridge still standing after a century is a mathematical defense against gravity and a solidified form of collective labor and public trust.",
+  "category": "Engineering and Craft",
+  "era": "Ancient Rome to present",
+  "tags": [
+    "structural engineering",
+    "arch",
+    "mechanics",
+    "architecture",
+    "materials"
+  ],
+  "sources": [
+    "Vitruvius, De Architectura",
+    "Heyman, The Stone Skeleton"
+  ],
+  "source_id": "eng-structures",
+  "source_lang": "zh",
+  "source_cid": "ark1:78addd1bb36d36f71edc993a1a38d6c4e7bb97343d714d8fc1f11d46eacd0185",
+  "source_era": "古罗马至今",
+  "source_sources": [
+    "Vitruvius, De Architectura",
+    "Heyman, The Stone Skeleton"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

@@ -1,0 +1,29 @@
+{
+  "id": "phys-conservation",
+  "lang": "en",
+  "title": "Conservation Laws: The Ledger of the Universe",
+  "body": "Energy, momentum and angular momentum remain constant in isolated systems — the sturdiest pillars of physics. Joule established the conservation of energy through the mechanical equivalent of heat, generalized by Mayer and Helmholtz. In 1918 Noether supplied the ultimate explanation: time-translation symmetry yields energy conservation, space-translation symmetry yields momentum, and rotational symmetry yields angular momentum. Conservation laws write 'nothing is created from nothing' into the constitution of nature, and let engineers audit any device as input equals output plus loss. No experiment has ever overturned these ledgers; every perpetual-motion scheme necessarily omits some energy somewhere.",
+  "category": "Matter and Universe",
+  "era": "17th–20th centuries",
+  "tags": [
+    "energy conservation",
+    "momentum",
+    "angular momentum",
+    "Noether",
+    "symmetry"
+  ],
+  "sources": [
+    "Joule, On the Mechanical Equivalent of Heat",
+    "Noether, 1918"
+  ],
+  "source_id": "phys-conservation",
+  "source_lang": "zh",
+  "source_cid": "ark1:7975ffe6c967f9a6c0ce93a166a733f6bdb439285d330c7646d3d28e9fcf7b63",
+  "source_era": "17—20世纪",
+  "source_sources": [
+    "Joule, On the Mechanical Equivalent of Heat",
+    "Noether, 1918"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

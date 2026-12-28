@@ -1,0 +1,31 @@
+{
+  "id": "bio-cell",
+  "lang": "en",
+  "title": "Cell Theory: The Basic Unit of Life",
+  "body": "Schleiden and Schwann, studying plants and animals respectively, proposed that all organisms consist of cells; Virchow added the decisive clause: every cell arises from a pre-existing cell (omnis cellula e cellula). This microscopic discovery unified botany, zoology and medicine at a single level of organization. Cell membranes, nuclei, mitochondria and ribosomes were subsequently identified, and the cell came to be understood as a self-maintaining, self-replicating ordered system driven by chemical energy. Viruses lie outside cells and depend on them to replicate, proving from the boundary the cell's status as the vessel of life.",
+  "category": "Life and Evolution",
+  "era": "1838–1855",
+  "tags": [
+    "cell",
+    "Schleiden",
+    "Schwann",
+    "Virchow",
+    "life"
+  ],
+  "sources": [
+    "Schleiden 1838",
+    "Schwann 1839",
+    "Virchow 1855"
+  ],
+  "source_id": "bio-cell",
+  "source_lang": "zh",
+  "source_cid": "ark1:9ceeea309c59d04166276a5c9aeef3688c234ed1ad3752c072cb862b24a1a46e",
+  "source_era": "1838—1855年",
+  "source_sources": [
+    "Schleiden 1838",
+    "Schwann 1839",
+    "Virchow 1855"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

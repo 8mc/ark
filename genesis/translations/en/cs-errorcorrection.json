@@ -1,0 +1,29 @@
+{
+  "id": "cs-errorcorrection",
+  "lang": "en",
+  "title": "Error-Correcting Codes: Preserving Truth Through Noise",
+  "body": "Shannon proved reliable communication possible, but constructive schemes came afterward: Hamming codes locate and correct single-bit errors, while Reed-Solomon codes built over finite fields tolerate bursts of lost symbols and are used in CDs, DVDs, QR codes and deep-space links. Their core idea is to buy resilience with controlled redundancy: rather than copying the same data, information is dispersed into pieces from which one another can be mathematically derived, so any sufficient subset of survivors reconstructs the whole. The same principle applies to civilizational archives — to shatter knowledge is not to destroy it, but to make it harder to destroy completely.",
+  "category": "Computation and Information",
+  "era": "1948–1960",
+  "tags": [
+    "error correction",
+    "Reed-Solomon",
+    "Hamming code",
+    "redundancy",
+    "reliability"
+  ],
+  "sources": [
+    "Hamming 1950",
+    "Reed & Solomon 1960"
+  ],
+  "source_id": "cs-errorcorrection",
+  "source_lang": "zh",
+  "source_cid": "ark1:e55c1d1788cdd9f0e097269c29e96a495740613e71d73de75f5eacfe94e45440",
+  "source_era": "1948—1960年",
+  "source_sources": [
+    "Hamming 1950",
+    "Reed & Solomon 1960"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

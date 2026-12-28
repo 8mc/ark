@@ -1,0 +1,29 @@
+{
+  "id": "eng-steam",
+  "lang": "en",
+  "title": "The Steam Engine: Heart of the Industrial Age",
+  "body": "Newcomen built an atmospheric engine to pump water from mines; Watt's separate condenser, crank and governor sharply raised efficiency, carrying steam power into textiles, mining, metallurgy and railways. A steam engine is fundamentally a heat engine converting the chemical energy of fuel into mechanical work, whose efficiency ceiling was later defined by Carnot and Clausius. For the first time humanity escaped the geographic bounds of muscle, water and wind — and inherited the factory system, urbanization, coal consumption and labor conflict. All the glory and all the scars of industrial civilization begin with that rising and falling piston.",
+  "category": "Engineering and Craft",
+  "era": "1712–19th century",
+  "tags": [
+    "steam engine",
+    "Watt",
+    "Industrial Revolution",
+    "thermodynamics",
+    "mechanization"
+  ],
+  "sources": [
+    "Watt patents 1769–1784",
+    "Carnot, Réflexions sur la puissance motrice du feu"
+  ],
+  "source_id": "eng-steam",
+  "source_lang": "zh",
+  "source_cid": "ark1:675d4a343711f942458957b882320885f981d454cf172d66e0a54109378d1db9",
+  "source_era": "1712—19世纪",
+  "source_sources": [
+    "Watt patents 1769—1784",
+    "Carnot, Réflexions sur la puissance motrice du feu"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

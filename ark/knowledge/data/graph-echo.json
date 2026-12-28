@@ -1,0 +1,19 @@
+{
+  "entities": [
+    {"id": "echo-redundancy", "label": "冗余与自证", "kind": "concept", "doc": "echo-redundancy", "summary": "以受控冗余换取抗毁，以内容寻址实现无守护者的自证"},
+    {"id": "echo-witness", "label": "见证与时间", "kind": "concept", "doc": "echo-witness", "summary": "用阈值签名把存在性锚定到时间，同时拒绝成为单点依赖"},
+    {"id": "echo-medium", "label": "耐久介质", "kind": "concept", "doc": "echo-medium", "summary": "纸、金属与胶片承载同一份分片，编码须可由人眼与简单工具读出"},
+    {"id": "echo-bootstrap", "label": "跨语言自举", "kind": "concept", "doc": "echo-bootstrap", "summary": "格式简单到 Python、C 与 Rust 都能从零重建并逐字节一致"},
+    {"id": "echo-translation", "label": "多语互锚", "kind": "concept", "doc": "echo-translation", "summary": "译本以 CID 锚定原文，让意义在语言之间可追溯地复制"},
+    {"id": "echo-ark", "label": "交给未来", "kind": "concept", "doc": "echo-ark", "summary": "遗产不是结论，而是可被继承的验证能力"}
+  ],
+  "edges": [
+    {"source": "echo-redundancy", "target": "echo-witness", "relation": "相互补足", "evidence": "冗余证明未改，见证证明曾在", "weight": 1.2},
+    {"source": "echo-redundancy", "target": "echo-medium", "relation": "物质化", "evidence": "分片化为纸页与金属孔阵", "weight": 1.2},
+    {"source": "echo-witness", "target": "echo-ark", "relation": "服务", "evidence": "时间锚定使遗产可跨越世代", "weight": 1.1},
+    {"source": "echo-medium", "target": "echo-bootstrap", "relation": "可读性前提", "evidence": "介质可读依赖格式可独立实现", "weight": 1.1},
+    {"source": "echo-bootstrap", "target": "echo-ark", "relation": "保障", "evidence": "不依赖原作者的再实现", "weight": 1.3},
+    {"source": "echo-translation", "target": "echo-ark", "relation": "扩展共同体", "evidence": "多语并行让方舟不属于单一语言", "weight": 1.2},
+    {"source": "echo-translation", "target": "echo-redundancy", "relation": "同构", "evidence": "以指纹锚定实现意义层面的内容寻址", "weight": 1.0}
+  ]
+}

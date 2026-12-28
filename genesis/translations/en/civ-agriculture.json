@@ -1,0 +1,29 @@
+{
+  "id": "civ-agriculture",
+  "lang": "en",
+  "title": "The Agricultural Revolution: Settlement, Surplus and Division of Labor",
+  "body": "In the Fertile Crescent, the Yangtze and Yellow River basins, Mesoamerica and the Andes, humanity domesticated wheat, barley, rice, millet, maize and potatoes. Farming turned uncertain foraging into storable surplus, raising population density, creating permanent villages and freeing some people from food production for pottery, metallurgy, priesthood, writing and governance. It was no sudden gift: early farmers worked harder, ate a narrower diet and suffered easier spread of disease — yet once surplus crossed a threshold, social structure changed irreversibly. Cities, states and writing all grew out of the shadow of the granary.",
+  "category": "Earth and Civilization",
+  "era": "c. 10,000 BCE",
+  "tags": [
+    "agriculture",
+    "Neolithic",
+    "sedentism",
+    "food surplus",
+    "origins of civilization"
+  ],
+  "sources": [
+    "Braudel, Civilization and Capitalism",
+    "Harari, Sapiens"
+  ],
+  "source_id": "civ-agriculture",
+  "source_lang": "zh",
+  "source_cid": "ark1:ec5c029b9aabb8890a314a95e98190b15e3bec9cb56e46e6524f9d69477f8e96",
+  "source_era": "约公元前10000年",
+  "source_sources": [
+    "Braudel, Civilization and Capitalism",
+    "Harari, Sapiens"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

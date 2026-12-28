@@ -44,14 +44,23 @@ def main() -> None:
         recovered = reader.restore_payload(keep=list(range(10)))
         print("  恢复典籍数:", len(recovered["documents"]))
 
-        print("\n=== 6. 导出单文件离线阅读器 ===")
+        print("\n=== 6. 挂接英文全译语料并校验 CID 互锚 ===")
+        from ark.knowledge.multilingual import attach_english_corpus
+
+        corpus = attach_english_corpus(root)
+        print("  语料封印:", corpus.seal)
+        print("  英文检索 entropy:", reader.search_multilingual("entropy", limit=1, lang="en")[0]["title"])
+        print("  含语料的校验:", reader.verify()["checks"]["corpus"])
+
+        print("\n=== 7. 导出单文件离线阅读器（含双语与纪元）===")
         out = export_html(root, Path(tmp) / "reader.html")
         print("  大小:", round(out.stat().st_size / 1024), "KiB")
 
-    print("\n=== 7. 直接验证仓库中已封印的创世方舟 ===")
+    print("\n=== 8. 直接验证仓库中已封印的创世方舟 ===")
     sealed = ArkReader("genesis")
     print("封印:", sealed.seal)
     print("校验:", sealed.verify()["ok"])
+    print("追加纪元:", [e.manifest["name"] for e in sealed.epochs()])
 
 
 if __name__ == "__main__":

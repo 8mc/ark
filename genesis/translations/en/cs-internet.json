@@ -1,0 +1,31 @@
+{
+  "id": "cs-internet",
+  "lang": "en",
+  "title": "Packet Switching and the Internet: A Network Without a King",
+  "body": "Paul Baran, Leonard Kleinrock and Donald Davies independently developed packet switching: split messages into small blocks, route them independently, and reassemble them at arrival, so the network stays connected even when parts of it are destroyed. ARPANET first linked nodes in 1969, and Cerf and Kahn designed TCP/IP in the 1970s to interconnect heterogeneous networks. The Internet's strength comes from one minimalist architectural principle: intelligence at the edges, simplicity in the core, so anyone can attach and innovate without permission from a center. It amplifies human collaboration — and also rumor and attack, the price decentralization must carry.",
+  "category": "Computation and Information",
+  "era": "From 1969",
+  "tags": [
+    "Internet",
+    "packet switching",
+    "TCP/IP",
+    "decentralization",
+    "ARPANET"
+  ],
+  "sources": [
+    "Baran 1964",
+    "Cerf & Kahn 1974",
+    "RFC 791"
+  ],
+  "source_id": "cs-internet",
+  "source_lang": "zh",
+  "source_cid": "ark1:baaf444e1be263cf9a78c68be061d1f76f2625a7a68feb1433ae0609a906d3fe",
+  "source_era": "1969年起",
+  "source_sources": [
+    "Baran 1964",
+    "Cerfn & Kahn 1974",
+    "RFC 791"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

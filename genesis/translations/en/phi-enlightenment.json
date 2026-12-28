@@ -1,0 +1,31 @@
+{
+  "id": "phi-enlightenment",
+  "lang": "en",
+  "title": "The Enlightenment and Human Rights: Discovering Individual Dignity",
+  "body": "Locke argued that governmental authority derives from the consent of the governed and that life, liberty and property may not be arbitrarily taken; Montesquieu proposed separation of powers to constrain power; Rousseau examined the tension between the general will and freedom; Kant legislated morality in the formula 'treat humanity always as an end, never merely as a means', and defined enlightenment as the courage to use one's own understanding. These ideas were written into the Declaration of Independence, the Declaration of the Rights of Man and later the Universal Declaration of Human Rights, becoming the shared vocabulary of modern political legitimacy. Human rights are not a pre-existing natural fact; they are a consensus won inch by inch through institutions and texts after repeated blood and fire, and must be guarded anew by every generation.",
+  "category": "Thought and Ethics",
+  "era": "17th–18th centuries",
+  "tags": [
+    "Enlightenment",
+    "human rights",
+    "Locke",
+    "Kant",
+    "social contract"
+  ],
+  "sources": [
+    "Locke, Two Treatises of Government",
+    "Kant, Groundwork of the Metaphysic of Morals",
+    "UDHR 1948"
+  ],
+  "source_id": "phi-enlightenment",
+  "source_lang": "zh",
+  "source_cid": "ark1:d3b5d62b012248a136aa7fd6e00ad540f318cf6a54beaf11c5cc0362c176efa5",
+  "source_era": "17—18世纪",
+  "source_sources": [
+    "Locke, Two Treatises of Government",
+    "Kant, Grundlegung zur Metaphysik der Sitten",
+    "UDHR 1948"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

@@ -61,8 +61,75 @@ def cmd_verify(args: argparse.Namespace) -> int:
 
 def cmd_search(args: argparse.Namespace) -> int:
     reader = ArkReader(args.path)
-    hits = reader.search(" ".join(args.query), args.limit)
+    query = " ".join(args.query)
+    if args.lang or args.all:
+        hits = reader.search_multilingual(query, args.limit, lang=args.lang)
+    else:
+        hits = reader.search(query, args.limit)
     _print_json(hits)
+    return 0
+
+
+def cmd_corpus_attach(args: argparse.Namespace) -> int:
+    from ark.knowledge.multilingual import attach_english_corpus
+
+    corpus = attach_english_corpus(args.path)
+    catalog = corpus.catalog()
+    _print_json({
+        "corpus_seal": catalog["corpus_seal"],
+        "languages": catalog["languages"],
+        "counts": catalog["counts"],
+        "aligned_documents": catalog["aligned_documents"],
+    })
+    return 0
+
+
+def cmd_corpus_verify(args: argparse.Namespace) -> int:
+    from ark.core.multilingual import ParallelCorpus
+
+    reader = ArkReader(args.path)
+    payload = reader.restore_payload()
+    from ark.core.index import Document
+
+    docs = [
+        Document(id=d["id"], title=d["title"], body=d["body"],
+                 tags=tuple(d.get("tags", [])), metadata=d.get("metadata", {}))
+        for d in payload["documents"]
+    ]
+    report = ParallelCorpus.load(args.path).verify(
+        source_docs=docs, volume_digest=reader.manifest["payload_digest"]
+    )
+    _print_json(report)
+    return 0 if report["ok"] else 1
+
+
+def cmd_etch_plates(args: argparse.Namespace) -> int:
+    from ark.etch import make_etching_set
+
+    manifest = make_etching_set(
+        args.path, args.output, cols=args.cols, rows=args.rows, cell_mm=args.cell
+    )
+    summary = {k: v for k, v in manifest.items() if k != "plates"}
+    summary["output"] = str(Path(args.output).resolve())
+    _print_json(summary)
+    return 0
+
+
+def cmd_etch_verify(args: argparse.Namespace) -> int:
+    from ark.etch import restore_from_plate_svgs
+
+    plate_dir = Path(args.path)
+    if args.plates:
+        files = [Path(x) for x in args.plates.split(",")]
+    else:
+        files = sorted(plate_dir.glob("*.svg"))
+    result = restore_from_plate_svgs(files)
+    _print_json({
+        "plates_read": len(files),
+        "shards_used": result["shards_used"],
+        "payload_digest": result["payload_digest"],
+        "payload_bytes": len(result["payload"]),
+    })
     return 0
 
 
@@ -151,7 +218,7 @@ def cmd_epoch_append(args: argparse.Namespace) -> int:
         graph = KG.from_dict(json.loads(Path(args.graph).read_text(encoding="utf-8")))
     volume = ArkVolume(
         name=args.name, description=args.description or f"追加纪元 · {args.name}",
-        documents=documents, graph=graph,
+        documents=documents, graph=graph, fixed_timestamp=args.timestamp,
     )
     receipt = EpochArchivist(args.path).append(
         volume, data_shards=args.data_shards, total_shards=args.total_shards,
@@ -249,6 +316,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("path")
     p.add_argument("query", nargs="+")
     p.add_argument("--limit", type=int, default=5)
+    p.add_argument("--all", action="store_true", help="同时检索附加纪元与并行语料")
+    p.add_argument("--lang", choices=["zh", "en"], help="按语种检索并行语料（隐含 --all）")
     p.set_defaults(func=cmd_search)
 
     p = sub.add_parser("graph", help="知识图谱统计、邻域与最短路径")
@@ -289,7 +358,31 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--graph", help="图谱 JSON 文件（entities/edges）")
     p.add_argument("--data-shards", type=int, default=10)
     p.add_argument("--total-shards", type=int, default=16)
+    p.add_argument("--timestamp", help="固定纪元时间戳（用于可复现封印）")
     p.set_defaults(func=cmd_epoch_append)
+
+    p = sub.add_parser("corpus", help="多语并行典籍：挂接、校验与检索")
+    cp = p.add_subparsers(dest="corpus_cmd", required=True)
+    p = cp.add_parser("attach", help="将英文全译语料挂接到方舟（不改写创世封印）")
+    p.add_argument("path")
+    p.set_defaults(func=cmd_corpus_attach)
+    p = cp.add_parser("verify", help="校验译本与原文的 CID 锚定关系")
+    p.add_argument("path")
+    p.set_defaults(func=cmd_corpus_verify)
+
+    p = sub.add_parser("etch", help="金属/胶片蚀刻蓝图（ARK-ETCH/1 点阵）")
+    ep = p.add_subparsers(dest="etch_cmd", required=True)
+    p = ep.add_parser("plates", help="生成全部蚀刻板 SVG（毫米单位）")
+    p.add_argument("path")
+    p.add_argument("output")
+    p.add_argument("--cols", type=int, default=160)
+    p.add_argument("--rows", type=int, default=160)
+    p.add_argument("--cell", type=float, default=3.0, help="单元格边长（毫米）")
+    p.set_defaults(func=cmd_etch_plates)
+    p = ep.add_parser("verify", help="从蚀刻板几何回读并重建载荷")
+    p.add_argument("path", help="蚀刻板目录")
+    p.add_argument("--plates", help="逗号分隔的指定 SVG 文件（默认读取目录下全部）")
+    p.set_defaults(func=cmd_etch_verify)
 
     p = sub.add_parser("witness", help="Ed25519 见证与阈值签名")
     wp = p.add_subparsers(dest="witness_cmd", required=True)

@@ -15,6 +15,22 @@
       },
       "witness": "8MC / ARK-PROMETHEUS / 2026-12-28",
       "hash": "268923b18c4890c16f473cb49e9f9bd7507936ecb0f2ee5d82c491aec6b20058"
+    },
+    {
+      "seq": 1,
+      "prev_hash": "268923b18c4890c16f473cb49e9f9bd7507936ecb0f2ee5d82c491aec6b20058",
+      "timestamp": "2026-12-28T11:37:31.460584+00:00",
+      "title": "ECHO :: EPOCH 1",
+      "root_cid": "ark1:25376031fdd08a7bddb8e2ea8c6d63c03e3d2a9ce510963ffca9b6d7c5ef73d7",
+      "metadata": {
+        "epoch_seal": "ark1:51877d2241b0169041e2590727b60599605cfa0e68db6f5741513e5b75c90af7",
+        "path": "epochs/epoch-01",
+        "documents": 6,
+        "entities": 6,
+        "edges": 7
+      },
+      "witness": "8MC / ARK-ECHO / 2026-12-28",
+      "hash": "27fbe745530b14115dd89e71047489e41504620d95857f7d8d9662b827f00607"
     }
   ]
 }

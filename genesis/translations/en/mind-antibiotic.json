@@ -1,0 +1,31 @@
+{
+  "id": "mind-antibiotic",
+  "lang": "en",
+  "title": "Antibiotics: A Borrowed Victory",
+  "body": "In 1928 Fleming observed staphylococci lysed in a mold-contaminated culture dish; streptomycin, tetracycline and others followed. Florey and Chain achieved purification and mass production, so penicillin saved countless wounded soldiers in the Second World War and mortality from infectious disease plunged. Yet antibiotics exerted intense selection pressure, and resistant strains emerged by evolution itself. Today multidrug-resistant organisms are a global threat. The story of antibiotics is both a triumph of science and a parable about evolution's exemption for no one: every act of killing bacteria casts a vote in the next round of selection.",
+  "category": "Mind and Medicine",
+  "era": "1928–1940s",
+  "tags": [
+    "penicillin",
+    "Fleming",
+    "antibiotic",
+    "resistance",
+    "evolution"
+  ],
+  "sources": [
+    "Fleming 1929",
+    "Florey & Chain 1940",
+    "WHO AMR reports"
+  ],
+  "source_id": "mind-antibiotic",
+  "source_lang": "zh",
+  "source_cid": "ark1:a6c1c1efb4117de08c7ff86c32568da731e1487b670734eac19673bf332cfa80",
+  "source_era": "1928—1940年代",
+  "source_sources": [
+    "Fleming 1929",
+    "Florey & Chain 1940",
+    "WHO AMR reports"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

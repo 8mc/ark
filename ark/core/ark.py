@@ -267,6 +267,7 @@ class ArkReader:
         errors.extend(epoch_errors)
 
         # Erasure-coded recovery
+        payload = None
         if check_shards:
             try:
                 payload = self.restore_payload()
@@ -274,6 +275,37 @@ class ArkReader:
             except Exception as exc:  # noqa: BLE001
                 checks["shard_recovery"] = False
                 errors.append(f"Shard recovery failed: {exc}")
+
+        # Optional parallel multilingual corpus, CID-anchored to this volume
+        corpus_catalog = self.root / "translations" / "catalog.json"
+        if corpus_catalog.exists():
+            try:
+                from ark.core.multilingual import ParallelCorpus
+
+                corpus = ParallelCorpus.load(self.root)
+                source_docs = None
+                if payload is not None:
+                    source_docs = [
+                        Document(
+                            id=d["id"],
+                            title=d["title"],
+                            body=d["body"],
+                            tags=tuple(d.get("tags", [])),
+                            metadata=d.get("metadata", {}),
+                        )
+                        for d in payload["documents"]
+                    ]
+                stored_seal = json.loads(
+                    corpus_catalog.read_text(encoding="utf-8")
+                )["corpus_seal"]
+                report = corpus.verify(source_docs=source_docs,
+                                       volume_digest=self.manifest["payload_digest"],
+                                       expected_seal=stored_seal)
+                checks["corpus"] = report["ok"]
+                errors.extend(report["errors"])
+            except Exception as exc:  # noqa: BLE001
+                checks["corpus"] = False
+                errors.append(f"Parallel corpus verification failed: {exc}")
 
         return {"ok": not errors, "seal": self.seal, "checks": checks, "errors": errors}
 
@@ -295,6 +327,17 @@ class ArkReader:
         hits.sort(key=lambda h: (-h["score"], h["doc_id"]))
         return hits[:limit]
 
+    def search_multilingual(self, query: str, limit: int = 10,
+                            lang: str | None = None) -> list[dict]:
+        """Search the founding volume, attached epochs and any parallel corpus."""
+        hits = self.search_all(query, limit)
+        if (self.root / "translations" / "catalog.json").exists():
+            from ark.core.multilingual import ParallelCorpus
+
+            hits.extend(ParallelCorpus.load(self.root).search(query, lang=lang, limit=limit))
+        hits.sort(key=lambda h: (-h["score"], h["doc_id"]))
+        return hits[:limit]
+
     def export_copy(self, destination: Path | str, keep: Iterable[int] | None = None) -> None:
         """Create a portable copy containing only the chosen shards."""
         dest = Path(destination)
@@ -309,3 +352,7 @@ class ArkReader:
             shard = Shard.decode(path.read_bytes())
             if keep_set is None or shard.index in keep_set:
                 (shard_dir / path.name).write_bytes(path.read_bytes())
+        if (self.root / "translations" / "catalog.json").exists():
+            import shutil
+
+            shutil.copytree(self.root / "translations", dest / "translations", dirs_exist_ok=True)

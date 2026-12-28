@@ -1,0 +1,31 @@
+{
+  "id": "mind-neuron",
+  "lang": "en",
+  "title": "Neurons and Synapses: The Electrochemical Circuit of Mind",
+  "body": "Cajal's silver staining revealed that the nervous system consists of discrete neurons rather than a continuous net; Golgi argued for continuity, and the two views were reconciled by the concept of the synapse. Hodgkin and Huxley resolved the ionic mechanism of the action potential in the squid giant axon, showing that neural signals are regenerative pulses of membrane potential. Synapses transmit information via neurotransmitters, and their strength can increase or decrease with experience — Hebbian plasticity. The human brain holds roughly eighty-six billion neurons and trillions of synapses, one of the most complex self-organizing structures known in the universe. How consciousness emerges from electrochemical activity remains science's deepest open question.",
+  "category": "Mind and Medicine",
+  "era": "19th–20th centuries",
+  "tags": [
+    "neuron",
+    "synapse",
+    "neuroscience",
+    "action potential",
+    "plasticity"
+  ],
+  "sources": [
+    "Cajal, Histologie du système nerveux",
+    "Hodgkin & Huxley 1952",
+    "Hebb 1949"
+  ],
+  "source_id": "mind-neuron",
+  "source_lang": "zh",
+  "source_cid": "ark1:7be94070611991c195a8bd404b74df7f36623edfec20104d206d1f5e44330c5c",
+  "source_era": "19—20世纪",
+  "source_sources": [
+    "Cajal, Histologie du système nerveux",
+    "Hodgkin & Huxley 1952",
+    "Hebb 1949"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

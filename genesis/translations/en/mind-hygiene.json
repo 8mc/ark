@@ -1,0 +1,31 @@
+{
+  "id": "mind-hygiene",
+  "lang": "en",
+  "title": "Handwashing and Public Health: The Cheapest Life-Saving Technology",
+  "body": "In a Vienna maternity clinic Semmelweis found that puerperal fever mortality was far higher in wards attended by physicians than by midwives; when he required washing hands with chlorinated lime before deliveries, mortality collapsed. He was ostracized by colleagues and died young. Lister later promoted antiseptic surgery with carbolic acid, and industrializing cities built water and sewer systems. Snow traced a London cholera outbreak to a public pump by mapping deaths. Most of these measures preceded germ theory and won their victories through empirical statistics: perhaps no intervention in history has saved more lives than clean water and washed hands.",
+  "category": "Mind and Medicine",
+  "era": "1847–1850s",
+  "tags": [
+    "Semmelweis",
+    "handwashing",
+    "disinfection",
+    "public health",
+    "puerperal fever"
+  ],
+  "sources": [
+    "Semmelweis 1861",
+    "Lister 1867",
+    "John Snow 1855"
+  ],
+  "source_id": "mind-hygiene",
+  "source_lang": "zh",
+  "source_cid": "ark1:b55364c92f42d0cbc1555bc37091a8c8244179b02221512bb1565f6c0174b528",
+  "source_era": "1847—1850年代",
+  "source_sources": [
+    "Semmelweis 1861",
+    "Lister 1867",
+    "John Snow 1855"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

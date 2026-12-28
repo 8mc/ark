@@ -1,0 +1,29 @@
+{
+  "id": "phys-em",
+  "lang": "en",
+  "title": "Maxwell's Equations: Light as Electromagnetic Wave",
+  "body": "Faraday imagined the electromagnetic field through lines of force; Maxwell wrote it as four equations and boldly introduced displacement current to complete Ampère's law. The equations predict electromagnetic waves propagating at c = 1/√(ε₀μ₀), a value matching the known speed of light — and so light was identified as an electromagnetic wave. Hertz subsequently generated and detected radio waves in the laboratory. Maxwell unified electricity, magnetism and optics, and established the field as a physical reality equal to matter. It led directly to Einstein's special relativity and became the technological source of electric power, communications, radar and the entire information age.",
+  "category": "Matter and Universe",
+  "era": "1865",
+  "tags": [
+    "electromagnetism",
+    "Maxwell",
+    "electromagnetic wave",
+    "speed of light",
+    "field"
+  ],
+  "sources": [
+    "Maxwell, A Dynamical Theory of the Electromagnetic Field",
+    "Hertz, 1887"
+  ],
+  "source_id": "phys-em",
+  "source_lang": "zh",
+  "source_cid": "ark1:76d8c1825bab375f58061e101accd1f5b84f93edc0d25347cbd733587534d260",
+  "source_era": "1865年",
+  "source_sources": [
+    "Maxwell, A Dynamical Theory of the Electromagnetic Field",
+    "Hertz, 1887"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

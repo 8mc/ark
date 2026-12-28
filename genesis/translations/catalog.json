@@ -1,0 +1,448 @@
+{
+  "format": "ARK-CORPUS/1",
+  "source_lang": "zh",
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "corpus_seal": "ark1:0e6ee6ebf53bc23927d1020ec504382c16e4e934c981f37a5bbfd148d6c11b0f",
+  "languages": [
+    "en"
+  ],
+  "counts": {
+    "en": 48
+  },
+  "aligned_documents": 48,
+  "records": [
+    {
+      "id": "bio-cell",
+      "lang": "en",
+      "cid": "ark1:830ce1844da6c7bba6ed04109e60d499ef3668d51b986a865d5ba518385364f6",
+      "source_id": "bio-cell",
+      "source_lang": "zh",
+      "source_cid": "ark1:9ceeea309c59d04166276a5c9aeef3688c234ed1ad3752c072cb862b24a1a46e",
+      "title": "Cell Theory: The Basic Unit of Life"
+    },
+    {
+      "id": "bio-dna",
+      "lang": "en",
+      "cid": "ark1:76aa4615b75adcbea2ed241c7a3a4ca570ab61d2efd3477761871a8379d7e880",
+      "source_id": "bio-dna",
+      "source_lang": "zh",
+      "source_cid": "ark1:2656e40d52d79c5ec4622874bdc38a0287d1ce6370718a6a718ce299c18fcd56",
+      "title": "DNA and the Genetic Code: Life's Digital Archive"
+    },
+    {
+      "id": "bio-ecosystem",
+      "lang": "en",
+      "cid": "ark1:80c571c79142d7352f8e3b7180f671de30a58aa6b136955909131b69257930cd",
+      "source_id": "bio-ecosystem",
+      "source_lang": "zh",
+      "source_cid": "ark1:59d18860a8cb174797f4939b9a180ecad506ba46df84d080d2f4f06a5d28470d",
+      "title": "Ecosystems and the Cycling of Matter"
+    },
+    {
+      "id": "bio-endosymbiosis",
+      "lang": "en",
+      "cid": "ark1:e154e844ff108b98d792246a7f205247c3f421e92527d0926559129d90774111",
+      "source_id": "bio-endosymbiosis",
+      "source_lang": "zh",
+      "source_cid": "ark1:52544ab4aa1b517fcf868b398e78fdf9e9cca7f87cabe2bfa2ce32c9a7955ec4",
+      "title": "Endosymbiosis: Complex Life Born of an Annexation"
+    },
+    {
+      "id": "bio-evolution",
+      "lang": "en",
+      "cid": "ark1:bd05e43735ff508b778e0a7d67954cc8e07463edc030aca810aab3a5f240809f",
+      "source_id": "bio-evolution",
+      "source_lang": "zh",
+      "source_cid": "ark1:560977d2103a339d40abd91800ac9156b27c6045b71fbf01dcea6567ba229277",
+      "title": "Natural Selection: Design Without a Designer"
+    },
+    {
+      "id": "bio-photosynthesis",
+      "lang": "en",
+      "cid": "ark1:c7f47b84291da9a50d2cd632a6d81af3ce38628776b03dc8cec9f1df97916c1b",
+      "source_id": "bio-photosynthesis",
+      "source_lang": "zh",
+      "source_cid": "ark1:e954165bbc5bdb278da6ba5d917edd7bd6d12e1936006f02d94fe7370a012b78",
+      "title": "Photosynthesis: Writing Sunlight into Chemical Bonds"
+    },
+    {
+      "id": "civ-agriculture",
+      "lang": "en",
+      "cid": "ark1:349750bee2a0eba0fc4c97ba71188a31af87a36a9027afc1a130ec292ed66927",
+      "source_id": "civ-agriculture",
+      "source_lang": "zh",
+      "source_cid": "ark1:ec5c029b9aabb8890a314a95e98190b15e3bec9cb56e46e6524f9d69477f8e96",
+      "title": "The Agricultural Revolution: Settlement, Surplus and Division of Labor"
+    },
+    {
+      "id": "civ-cities",
+      "lang": "en",
+      "cid": "ark1:34352beb60960952e23b9b774c22581bd2875744346e4bfd188a348e2f9a18dc",
+      "source_id": "civ-cities",
+      "source_lang": "zh",
+      "source_cid": "ark1:eae2f5e95a3aaf923ee23ea7e646282803c57f7e8315cdf4d3456c3ac723d7b6",
+      "title": "Cities and Waterworks: The Material Skeleton of Civilization"
+    },
+    {
+      "id": "civ-printing",
+      "lang": "en",
+      "cid": "ark1:708fb233c503e27abe21bee9b081a30deec9181e5f9977844021c1798b85cf13",
+      "source_id": "civ-printing",
+      "source_lang": "zh",
+      "source_cid": "ark1:7fc0f975e23c177bc2ac2864be3673d8fe4d002961fe6c4fa40bc63143d27f7d",
+      "title": "Printing: The Mass Reproduction of Knowledge"
+    },
+    {
+      "id": "civ-science",
+      "lang": "en",
+      "cid": "ark1:b4595e5a79b5019d9b7b9348baedb493303458fa142c8ca40ed433029abe627c",
+      "source_id": "civ-science",
+      "source_lang": "zh",
+      "source_cid": "ark1:20d95d97041551f3e76332fb5819c0d959bea6095b01d9502048bf3c19c1b0d4",
+      "title": "The Scientific Revolution: Experiment, Instruments and Community"
+    },
+    {
+      "id": "civ-silkroad",
+      "lang": "en",
+      "cid": "ark1:37dc964491ff9348ba5ebeacbd139456ffc9d43ba2e344feef11656b5c20cf72",
+      "source_id": "civ-silkroad",
+      "source_lang": "zh",
+      "source_cid": "ark1:77ea64f54e3235108852aef154b62cebc3e35565210fbe05571382329001d8ca",
+      "title": "The Silk Roads: An Exchange Network Across Eurasia"
+    },
+    {
+      "id": "civ-writing",
+      "lang": "en",
+      "cid": "ark1:60d01c7c1476447356bf69d6ca423800435d66c45ef8b440518bae7e1086f323",
+      "source_id": "civ-writing",
+      "source_lang": "zh",
+      "source_cid": "ark1:fdb9668e7b7d5455c1b1d86fda8f2ea57ac9cfc80512c012b1417c36a2c5c88b",
+      "title": "Writing: Memory Released from the Skull"
+    },
+    {
+      "id": "cs-algorithms",
+      "lang": "en",
+      "cid": "ark1:28b5d82f6b74fb70356b71ed29d47de6220a6cc9e1659f1bdcce0176ee78f0e6",
+      "source_id": "cs-algorithms",
+      "source_lang": "zh",
+      "source_cid": "ark1:99a7f6214905988b6dac2859f83a1b141a762e4b74982d62cfe1b22a9fe264a7",
+      "title": "Algorithms and Complexity: The Science of Efficiency"
+    },
+    {
+      "id": "cs-cryptography",
+      "lang": "en",
+      "cid": "ark1:90da50674dc7382b86a2d070aee8f8b4c46223e7d49814c741cf0b6af4384324",
+      "source_id": "cs-cryptography",
+      "source_lang": "zh",
+      "source_cid": "ark1:d32bec0240b84f032fc1a94e22a5dc2a32672850dfc7591cfcafd0f5d3897466",
+      "title": "Cryptography: Turning Trust into Mathematics"
+    },
+    {
+      "id": "cs-errorcorrection",
+      "lang": "en",
+      "cid": "ark1:04ee6a1f6cfb54281b74a48fd97fdcb965238e2d32bb79defaeb2cf4b4e350f2",
+      "source_id": "cs-errorcorrection",
+      "source_lang": "zh",
+      "source_cid": "ark1:e55c1d1788cdd9f0e097269c29e96a495740613e71d73de75f5eacfe94e45440",
+      "title": "Error-Correcting Codes: Preserving Truth Through Noise"
+    },
+    {
+      "id": "cs-information",
+      "lang": "en",
+      "cid": "ark1:cdd6d51a72f7b3c3b7904e2db8cc3ea946dc806de9d91ff728b76c890d5a2e53",
+      "source_id": "cs-information",
+      "source_lang": "zh",
+      "source_cid": "ark1:e907521ef0449581f9f7ab524bf4a044c38eba4904cdd9a7b889db305a2b8472",
+      "title": "Information Theory: Measuring Bits and Uncertainty"
+    },
+    {
+      "id": "cs-internet",
+      "lang": "en",
+      "cid": "ark1:b55524938bce7e66ae485185194d13f7f3e70fda677a972581b4672034e48130",
+      "source_id": "cs-internet",
+      "source_lang": "zh",
+      "source_cid": "ark1:baaf444e1be263cf9a78c68be061d1f76f2625a7a68feb1433ae0609a906d3fe",
+      "title": "Packet Switching and the Internet: A Network Without a King"
+    },
+    {
+      "id": "cs-vonneumann",
+      "lang": "en",
+      "cid": "ark1:d3f86cadd4fcc9af17b3eefc3468b11f156ecc46ad21778c51be8269360a9a75",
+      "source_id": "cs-vonneumann",
+      "source_lang": "zh",
+      "source_cid": "ark1:67a249c2ef49477008c3afc3947ccc76b875e2cd2ef24e1d4ccfe6aca7cfcc4d",
+      "title": "The Stored-Program Computer: Universality Made Physical"
+    },
+    {
+      "id": "eng-archive",
+      "lang": "en",
+      "cid": "ark1:dbe53097aaef5c47ae48d65d28b63ccde97c5a06fd46c43287858886ffa1735e",
+      "source_id": "eng-archive",
+      "source_lang": "zh",
+      "source_cid": "ark1:c6ad6958ae17194991f73ebe8bf6f10221c6f24d24e33819d80bb2a2b117d3d0",
+      "title": "Archiving and Preservation: The Craft of Resisting Time"
+    },
+    {
+      "id": "eng-grid",
+      "lang": "en",
+      "cid": "ark1:17f82546244d335194ee8d248789b1c5b57b7b0aaaaf6b8a0b76313ca4460c3c",
+      "source_id": "eng-grid",
+      "source_lang": "zh",
+      "source_cid": "ark1:0d35f75eae3f62f80b754f0560b2ac03726d4a571f435f680dec2d70096620a2",
+      "title": "The Power Grid: Instant Energy and a Synchronized Society"
+    },
+    {
+      "id": "eng-semiconductor",
+      "lang": "en",
+      "cid": "ark1:9afd4b783be0f6fc5836bc7c3a828b33536bea8814391065ca02df7e06076a0a",
+      "source_id": "eng-semiconductor",
+      "source_lang": "zh",
+      "source_cid": "ark1:1b8d30ece46925ad5cd67614c5b8d5fb5e900524ad6a0c59860070b5b9c7cc9a",
+      "title": "Semiconductors and Transistors: Writing Logic onto Sand"
+    },
+    {
+      "id": "eng-space",
+      "lang": "en",
+      "cid": "ark1:780e1f56ed78570977842523902d37d11d06522791be6c642034a1cbbce7e59e",
+      "source_id": "eng-space",
+      "source_lang": "zh",
+      "source_cid": "ark1:49acfa2fab2d4e6f6a67f760b00ec414c058980a3bdbc9157a02c92ec666000e",
+      "title": "Orbital Mechanics and Spaceflight: Leaving the Cradle"
+    },
+    {
+      "id": "eng-steam",
+      "lang": "en",
+      "cid": "ark1:bca57c79408beb65a517c2a2e35cdc72b1de6e180f86ad7eab16331f725f80cb",
+      "source_id": "eng-steam",
+      "source_lang": "zh",
+      "source_cid": "ark1:675d4a343711f942458957b882320885f981d454cf172d66e0a54109378d1db9",
+      "title": "The Steam Engine: Heart of the Industrial Age"
+    },
+    {
+      "id": "eng-structures",
+      "lang": "en",
+      "cid": "ark1:8fb85a4279b06da0a8b106ce4833307e3c23306ca0b6f22214ae185c6a0cc45b",
+      "source_id": "eng-structures",
+      "source_lang": "zh",
+      "source_cid": "ark1:78addd1bb36d36f71edc993a1a38d6c4e7bb97343d714d8fc1f11d46eacd0185",
+      "title": "Arches, Beams and Structures: Making Force Visible"
+    },
+    {
+      "id": "math-axiom",
+      "lang": "en",
+      "cid": "ark1:c9c1cb2658851873ced742f6a3e1e480b9f70a627754a572dfe59c0c06265fbf",
+      "source_id": "math-axiom",
+      "source_lang": "zh",
+      "source_cid": "ark1:52fd18879e1f4320c29bf84fdc27fa78088dabf3af4ab28b21d31ac8e5b19d7b",
+      "title": "Axioms and Proof: The Birth of Deduction"
+    },
+    {
+      "id": "math-calculus",
+      "lang": "en",
+      "cid": "ark1:c044ffb500d8281eb2e750d2e4d933818d326ac9985317bff2fa854bef9bad01",
+      "source_id": "math-calculus",
+      "source_lang": "zh",
+      "source_cid": "ark1:5054dc6628b5b4d1278f16302683d6da5cca81f53c06f093f2335df9fdeea1d6",
+      "title": "Calculus: The Language of Change"
+    },
+    {
+      "id": "math-group",
+      "lang": "en",
+      "cid": "ark1:cfefaade86e42cc4a92b0b6a79458af77e7ba105a354598b73c8cbddf05fc5be",
+      "source_id": "math-group",
+      "source_lang": "zh",
+      "source_cid": "ark1:8bc4476d7f280687294150299bb6b579c827e5a2557e55dae922f7c41727ad7c",
+      "title": "Group Theory: The Algebraic Grammar of Symmetry"
+    },
+    {
+      "id": "math-probability",
+      "lang": "en",
+      "cid": "ark1:1855156b98f7974893f469560035f44d7e2d60250646d03eff94db708c538511",
+      "source_id": "math-probability",
+      "source_lang": "zh",
+      "source_cid": "ark1:b533c972d063617ef1da94b77c6bd4b9e5b514d29a57fa90d9f27de1050b75b5",
+      "title": "Probability Theory: Giving Law to Uncertainty"
+    },
+    {
+      "id": "math-turing",
+      "lang": "en",
+      "cid": "ark1:142b3e641003f993e261729c09396c2fe78c8654048481b3677b85023314125f",
+      "source_id": "math-turing",
+      "source_lang": "zh",
+      "source_cid": "ark1:aa12ee2b9d1da75bc8753627a7a4f89ae3f07adf1986c3785c0609fc868f2c00",
+      "title": "Turing Machines and the Boundary of Computability"
+    },
+    {
+      "id": "math-zero",
+      "lang": "en",
+      "cid": "ark1:58fb79ac99ccecd20b9b5f9dfc8aed8aa3e9e372b3c82836410be49fd15a17fe",
+      "source_id": "math-zero",
+      "source_lang": "zh",
+      "source_cid": "ark1:8c9025ca2922fb537fd47d17318250aaa619715a87132ca59ce192cf02f6e0b7",
+      "title": "Zero and Place Value: Making the Abstract Computable"
+    },
+    {
+      "id": "mind-antibiotic",
+      "lang": "en",
+      "cid": "ark1:3dafe969b24c49e4ec898a5fbe4f8666334984e4a46c572a80aa643c63e8110c",
+      "source_id": "mind-antibiotic",
+      "source_lang": "zh",
+      "source_cid": "ark1:a6c1c1efb4117de08c7ff86c32568da731e1487b670734eac19673bf332cfa80",
+      "title": "Antibiotics: A Borrowed Victory"
+    },
+    {
+      "id": "mind-circulation",
+      "lang": "en",
+      "cid": "ark1:bbaec1ad7785d5a3e012cc23bc5976274713012f5af6cc928f475cf3c3d8716b",
+      "source_id": "mind-circulation",
+      "source_lang": "zh",
+      "source_cid": "ark1:b109a011592da70d1b20c73a4848cbfac2fcf5e1b6d03e24a1346549b4a09c1d",
+      "title": "Blood Circulation: The Hydraulic Map of the Body"
+    },
+    {
+      "id": "mind-evidence",
+      "lang": "en",
+      "cid": "ark1:cd679f219449fd43cabc94bedc52bebbe7306abc506d090ccce6728324df09a1",
+      "source_id": "mind-evidence",
+      "source_lang": "zh",
+      "source_cid": "ark1:b17b9e971230f65cecbffd6d9316675613dcf195ba3f7b1d61dfca4e7f647a79",
+      "title": "Evidence-Based Medicine: Fighting Our Own Biases"
+    },
+    {
+      "id": "mind-germ",
+      "lang": "en",
+      "cid": "ark1:1ac8403b0ac9f29ce36399ca7a04a5ea9ad1e68c0f5c7614beee40e5ee8424ca",
+      "source_id": "mind-germ",
+      "source_lang": "zh",
+      "source_cid": "ark1:28c41ca66f3e19b6de40995c7c42a3bb240a093f8900e2c43012ccb80b7eca8d",
+      "title": "Germ Theory and Vaccines: The Invisible Enemy"
+    },
+    {
+      "id": "mind-hygiene",
+      "lang": "en",
+      "cid": "ark1:6230f8d43aa828d309c50a05a6c2a5cd31b1bd046d2803bfc7fd8c36a2a299ed",
+      "source_id": "mind-hygiene",
+      "source_lang": "zh",
+      "source_cid": "ark1:b55364c92f42d0cbc1555bc37091a8c8244179b02221512bb1565f6c0174b528",
+      "title": "Handwashing and Public Health: The Cheapest Life-Saving Technology"
+    },
+    {
+      "id": "mind-neuron",
+      "lang": "en",
+      "cid": "ark1:daeed91e718d356f48dd6c3fe1bb74bcafeddef6e0ccbf9731457ad60853c483",
+      "source_id": "mind-neuron",
+      "source_lang": "zh",
+      "source_cid": "ark1:7be94070611991c195a8bd404b74df7f36623edfec20104d206d1f5e44330c5c",
+      "title": "Neurons and Synapses: The Electrochemical Circuit of Mind"
+    },
+    {
+      "id": "phi-axial",
+      "lang": "en",
+      "cid": "ark1:59708864902baf64e84053dd9da8becc3552ae2747ca700eb983643f6e7a1fc6",
+      "source_id": "phi-axial",
+      "source_lang": "zh",
+      "source_cid": "ark1:66fc53b3ee5325ffea5efeb726003fd9cc11dd20a3432f83afe23fd0bf5a25df",
+      "title": "The Axial Age: Humanity Begins Asking About Meaning Together"
+    },
+    {
+      "id": "phi-confucian",
+      "lang": "en",
+      "cid": "ark1:04830e28218b716377504c28fa6117be6986bb924fb96f77a06a6862425d7abd",
+      "source_id": "phi-confucian",
+      "source_lang": "zh",
+      "source_cid": "ark1:6ca90d11c6d02e0109273833dd5b8c3db3014da50dcd2fc16e98ed34b2798629",
+      "title": "The Hundred Schools and Confucianism: Benevolence Within Order"
+    },
+    {
+      "id": "phi-enlightenment",
+      "lang": "en",
+      "cid": "ark1:e5d519c5cca51c9c61f8a60bfd17625f57dc79e4de7dbbd7c916d6fcea4d6695",
+      "source_id": "phi-enlightenment",
+      "source_lang": "zh",
+      "source_cid": "ark1:d3b5d62b012248a136aa7fd6e00ad540f318cf6a54beaf11c5cc0362c176efa5",
+      "title": "The Enlightenment and Human Rights: Discovering Individual Dignity"
+    },
+    {
+      "id": "phi-ethics",
+      "lang": "en",
+      "cid": "ark1:8cce13430cfcd76ab065a629cd3fb757845485c5a97ca3d27a1b5a544066b903",
+      "source_id": "phi-ethics",
+      "source_lang": "zh",
+      "source_cid": "ark1:2ebec1f10edf40a28e1489052daada3e5355f58f4408a5f00bc22969cd0309e7",
+      "title": "Utility and Duty: Two Paths of Ethics"
+    },
+    {
+      "id": "phi-falsifiability",
+      "lang": "en",
+      "cid": "ark1:92adf4bda3d9791763510b00b4988572b4701ccd8f94f366d365f81ca8bba80c",
+      "source_id": "phi-falsifiability",
+      "source_lang": "zh",
+      "source_cid": "ark1:35a53550c546cce91970d48d0fe504f17dc0c68b1cc202448d14bf4787f53cb6",
+      "title": "Falsifiability and the Humility of Knowledge"
+    },
+    {
+      "id": "phi-goldenrule",
+      "lang": "en",
+      "cid": "ark1:6f56f9b86b136024f0781b22cdb884a8c1cadfafa30bcf01e554f1ad0f3dba8b",
+      "source_id": "phi-goldenrule",
+      "source_lang": "zh",
+      "source_cid": "ark1:f80824cd51637a5ef8f12e917710b4d7934c45f614310d9030177b29ad65501d",
+      "title": "The Golden Rule: A Minimal Ethical Consensus Across Civilizations"
+    },
+    {
+      "id": "phys-conservation",
+      "lang": "en",
+      "cid": "ark1:989555b37ed41ab8b865cf06c52b0a8829107fee3a59ee05acb332856e95c8d6",
+      "source_id": "phys-conservation",
+      "source_lang": "zh",
+      "source_cid": "ark1:7975ffe6c967f9a6c0ce93a166a733f6bdb439285d330c7646d3d28e9fcf7b63",
+      "title": "Conservation Laws: The Ledger of the Universe"
+    },
+    {
+      "id": "phys-cosmology",
+      "lang": "en",
+      "cid": "ark1:3285866df43faede9794dfc3ae35f6aba0e67e54900dfd529d10d22f31e91ced",
+      "source_id": "phys-cosmology",
+      "source_lang": "zh",
+      "source_cid": "ark1:0ee92e5c2e132d3e33f5ec4a25612e163da17d2a6ed39e1311b566d976c843a9",
+      "title": "Big Bang and Stellar Nucleosynthesis: We Are Made of Stardust"
+    },
+    {
+      "id": "phys-em",
+      "lang": "en",
+      "cid": "ark1:af02ce5a78722b1f17a598303e25321cb398f08e7382ccbf42c26e12ebcdb474",
+      "source_id": "phys-em",
+      "source_lang": "zh",
+      "source_cid": "ark1:76d8c1825bab375f58061e101accd1f5b84f93edc0d25347cbd733587534d260",
+      "title": "Maxwell's Equations: Light as Electromagnetic Wave"
+    },
+    {
+      "id": "phys-entropy",
+      "lang": "en",
+      "cid": "ark1:90042e0bfab6d838cffd504fb7731a72657ed9ded6445265c3154dd8214cd6dc",
+      "source_id": "phys-entropy",
+      "source_lang": "zh",
+      "source_cid": "ark1:b618f699e3f3c9926cd802ae58f8be18f60e0819d8ffda7d6e13f32aff77dcde",
+      "title": "The Second Law: Entropy and the Arrow of Time"
+    },
+    {
+      "id": "phys-quantum",
+      "lang": "en",
+      "cid": "ark1:192d161cd4a265486459d93a5fa7706e714e0299a72663da33166b355bfd7abf",
+      "source_id": "phys-quantum",
+      "source_lang": "zh",
+      "source_cid": "ark1:ba099e7f49408fda0a11d50ffc99d2f6b1914cdc178e264da4f90214a0d387a0",
+      "title": "Quantum Mechanics: Reality Beneath Probability Amplitudes"
+    },
+    {
+      "id": "phys-relativity",
+      "lang": "en",
+      "cid": "ark1:2c82046a38c2cc4b07abf7c36a2187173b9206e483d65748a25933e6e8e06750",
+      "source_id": "phys-relativity",
+      "source_lang": "zh",
+      "source_cid": "ark1:9abd72acc451ab420e299c42e40a6ac9c07a219e5168ad0c2b7c2d49180b9335",
+      "title": "Relativity: The Geometry of Spacetime and Gravitation"
+    }
+  ],
+  "note": "独立挂接的多语并行典籍；不改写创世卷与创世封印。"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "phi-ethics",
+  "lang": "en",
+  "title": "Utility and Duty: Two Paths of Ethics",
+  "body": "Bentham and Mill judged actions by the greatest happiness of the greatest number, bringing consequences into moral calculation; Kant established unconditional duties through universalizable maxims and respect for reason, holding that some acts cannot be justified by benefit alone. Aristotelian virtue ethics adds a third dimension: not only 'what should I do', but 'what kind of person should I become'. The three paths still balance one another in medical ethics, AI governance and public policy. Mature moral judgment requires continual weighing of consequences, principles and character, while admitting that the weighing itself cannot be fully algorithmic.",
+  "category": "Thought and Ethics",
+  "era": "18th–20th centuries",
+  "tags": [
+    "utilitarianism",
+    "deontology",
+    "Bentham",
+    "Kant",
+    "virtue ethics"
+  ],
+  "sources": [
+    "Bentham, Introduction to the Principles of Morals and Legislation",
+    "Kant, 1785",
+    "Aristotle, Nicomachean Ethics"
+  ],
+  "source_id": "phi-ethics",
+  "source_lang": "zh",
+  "source_cid": "ark1:2ebec1f10edf40a28e1489052daada3e5355f58f4408a5f00bc22969cd0309e7",
+  "source_era": "18—20世纪",
+  "source_sources": [
+    "Bentham, Introduction to the Principles of Morals and Legislation",
+    "Kant, 1785",
+    "Aristotle, Nicomachean Ethics"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

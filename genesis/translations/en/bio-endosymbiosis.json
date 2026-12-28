@@ -1,0 +1,29 @@
+{
+  "id": "bio-endosymbiosis",
+  "lang": "en",
+  "title": "Endosymbiosis: Complex Life Born of an Annexation",
+  "body": "Margulis systematically articulated the endosymbiotic theory: an archaeal host engulfed aerobic bacteria and cyanobacteria which, rather than being digested, formed mutually beneficial associations and evolved into mitochondria and chloroplasts. Evidence includes double membranes, circular chromosomes, 70S ribosomes and the phylogenetic placement of their gene sequences. This merger gave cells efficient energy conversion, breaking the size and energy-flux limits of prokaryotes and opening the road to multicellularity, tissue differentiation and animal intelligence. It suggests evolution is not only competition and branching, but also cooperation and integration: major transitions often come from making another being part of oneself.",
+  "category": "Life and Evolution",
+  "era": "c. 2 billion years ago",
+  "tags": [
+    "endosymbiosis",
+    "mitochondrion",
+    "chloroplast",
+    "eukaryote",
+    "Margulis"
+  ],
+  "sources": [
+    "Margulis, Origin of Eukaryotic Cells",
+    "Gray, Archibald & Keeling"
+  ],
+  "source_id": "bio-endosymbiosis",
+  "source_lang": "zh",
+  "source_cid": "ark1:52544ab4aa1b517fcf868b398e78fdf9e9cca7f87cabe2bfa2ce32c9a7955ec4",
+  "source_era": "约20亿年前",
+  "source_sources": [
+    "Margulis, Origin of Eukaryotic Cells",
+    "Gray, Archibald & Keeling"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

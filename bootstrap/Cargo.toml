@@ -1,0 +1,12 @@
+[package]
+name = "ark-bootstrap"
+version = "3.0.0"
+edition = "2021"
+description = "Zero-crate Rust bootstrap verifier for the ARK Perennial Knowledge Archive"
+license = "MIT"
+
+[[bin]]
+name = "ark_bootstrap_rs"
+path = "ark_bootstrap.rs"
+
+[dependencies]

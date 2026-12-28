@@ -22,8 +22,9 @@
 | 呈现层 | `ark/web/reader.html`, `export.py` | 单文件离线星图与真实浏览器端 RS 解码 |
 | 纪元层 | `ark/core/epochs.py` | 挂接独立封印的子卷，延伸时间链而不改写创世 |
 | 见证层 | `ark/core/witness.py` | 纯 Python Ed25519、阈值多签与时间锚定声明 |
-| 物理层 | `ark/core/qr.py`, `ark/print.py` | ISO/IEC 18004 QR 编码器与可打印纸质档案册 |
-| 自举层 | `bootstrap/ark_bootstrap.c` | 纯 C99 BLAKE2b-256 + RS 恢复器 |
+| 物理层 | `ark/core/qr.py`, `ark/print.py`, `ark/etch.py` | ISO/IEC 18004 QR 编码器、纸质档案册与金属/胶片蚀刻蓝图 |
+| 多语层 | `ark/core/multilingual.py`, `ark/knowledge/multilingual.py` | 平行语料、CID 互锚、语料封印与跨语检索 |
+| 自举层 | `bootstrap/ark_bootstrap.c`, `bootstrap/ark_bootstrap.rs` | 纯 C99 与零 crates Rust 的 BLAKE2b-256 + RS 恢复器 |
 
 ## 3. Merkle 树与包含性证明
 
@@ -69,17 +70,19 @@ seal = ark1:BLAKE2b(canonical_json({
 }))
 ```
 
-`verify()` 独立复核七项检查：CAS 对象哈希与链接、根提交存在性、提交元数据绑定、全部 Merkle 包含性证明、时间链完整性与链尖一致、封印重算、纠删码恢复与摘要一致。
+`verify()` 独立复核以下检查：CAS 对象哈希与链接、根提交存在性、提交元数据绑定、全部 Merkle 包含性证明、时间链完整性与链尖一致、封印重算、创世锚点与追加纪元、纠删码恢复与摘要一致；若存在 `translations/` 平行语料，追加语料锚定检查。基线创世卷共 10 项检查（含 `corpus`）。
 
 ## 6. 目录结构
 
 ```
 genesis/
-  manifest.json          # 封印、根 CID、Merkle 根与证明、分片清单、统计
+  manifest.json          # 封印、根 CID、Merkle 根与证明、分片清单、统计、纪元表
   chronicle.json         # 时间胶囊链
   index.json             # 离线检索索引
   objects/<aa>/<rest>    # CAS：blob / tree / commit 节点
   shards/shard-00.ark    # 自描述纠删分片 ×16
+  translations/          # 独立挂接的并行语料（catalog.json + en/*.json），非创世载荷
+  epochs/epoch-01/       # ECHO 纪元：独立封印的子方舟（6 篇元典）
 ```
 
 ## 7. 安全模型与边界
@@ -102,8 +105,22 @@ genesis/
 
 ## 11. 跨语言自举
 
-`bootstrap/ark_bootstrap.c` 用纯 C99 重写 BLAKE2b-256 与 GF(2⁸) Cauchy RS 解码，不链接任何第三方库。它是「世纪可读性」的实证：即便 Python 生态不复存在，一台只有 C 编译器的机器仍能从碎片中重建并校验创世档案。
+`bootstrap/ark_bootstrap.c` 用纯 C99 重写 BLAKE2b-256 与 GF(2⁸) Cauchy RS 解码，不链接任何第三方库。它是「世纪可读性」的实证：即便 Python 生态不复存在，一台只有 C 编译器的机器仍能从碎片中重建并校验创世档案。`bootstrap/ark_bootstrap.rs` 以零 crates 的纯 Rust 实现同一契约：相同算法、相同分片格式、相同的 69,536 字节输出与 BLAKE2b 摘要，并在包含「零数据分片、10 枚全校验分片」的多组组合下与 C 版逐字节一致。
 
-## 12. 为何不用现成依赖
+## 12. 多语并行典籍与 CID 互锚
+
+`ark/core/multilingual.py` 定义 `Translation` 与 `ParallelCorpus`。每篇译本记录：源文规范化文档的 CID（`source_cid`，即原文 `Document.to_dict()` 的 BLAKE2b 内容标识）、源纪元原文（`source_era`）、源文献表（`source_sources`）以及整卷载荷摘要（`volume_digest`）。译本自身按规范 JSON 计算 CID，整部语料再由 `corpus_seal` 承诺所有记录与源卷摘要。
+
+语料保存在方舟目录的 `translations/` 下，不进入创世载荷、分片或创世封印。`ArkReader.verify()` 检测到 `translations/catalog.json` 时自动追加 `corpus` 检查：逐条重算译本 CID 并与存储清单封印比对、校验源文 CID 与源纪元/文献表、确认卷摘要绑定。任何对原文或译文的单字符改动都会使 `corpus` 失败，而 `genesis_seal` 仍保持为真——这正好区分了「创世内容未被改动」与「译本确实对应原文」。
+
+## 13. 金属与胶片蚀刻蓝图（ARK-ETCH/1）
+
+`ark/etch.py` 将每枚分片的原始字节编码为点阵：每格 1 bit，MSB 优先，填实方块为 1、留白为 0；每页 160×160 格（3,200 字节），16 枚分片共 48 张 528×552 mm 的 SVG 蚀刻板。版面只依赖几何形状：四角 8 mm 定位基准、每 10 格的刻度线、页眉的人类可读封印与分片摘要，不依赖字体、墨水或条形码。`parse_plate_svg()` 只从 `class="bit"` 矩形的 `x/y` 坐标反推位图（不读取任何隐藏载荷），拼回分片后由 `Shard.decode` 校验头部、再由 Cauchy RS 重建并核对 `payload_digest`。因此蚀刻板本身就是完整的物理档案，而非对数字文件的装饰性附图。
+
+## 14. 离线星图的跨纪元与双语呈现
+
+`ark/web/export.py` 在单文件 HTML 中嵌入：创世卷文档与图谱、主分片与浏览器端解码器、全部追加纪元的文档、英文平行语料、语料摘要、见证声明及其校验结果。`reader.html` 内 `ALL_ZH`（54 篇 = 48 创世 + 6 ECHO）与 `TR`（48 篇英文）按当前语言切换；文档打开时校验 `byEntity` 是否存在以避免跨纪元文档破坏星图选择。整套界面仍是单文件、零 CDN、零外部请求。
+
+## 15. 为何不用现成依赖
 
 所有组件均为数百行以内的清晰实现，目的不是重新发明轮子以炫技，而是让**整套文明档案在最极端条件下仍可被一个人在一台干净的机器上从零重建**。依赖越少，跨越世纪的可读性越高。

@@ -1,0 +1,29 @@
+{
+  "id": "civ-printing",
+  "lang": "en",
+  "title": "Printing: The Mass Reproduction of Knowledge",
+  "body": "Woodblock printing of scriptures in Tang China and Bi Sheng's movable type in Northern Song freed text replication from the speed and error of hand copying; in the fifteenth century Gutenberg combined metal type, ink and the screw press to unleash book production in Europe. When the cost of a book fell from months of labor to days, knowledge ceased to be monopolized by a few monasteries and libraries. The Reformation, the Scientific Revolution and mass literacy reinforced one another, while errors could be systematically corrected by cross-comparing editions. Printing was the first industrialization of information copying: it made 'edition' and 'erratum' daily civic vocabulary and foreshadowed today's digital archiving.",
+  "category": "Earth and Civilization",
+  "era": "8th / 15th century",
+  "tags": [
+    "printing",
+    "Bi Sheng",
+    "Gutenberg",
+    "books",
+    "diffusion of knowledge"
+  ],
+  "sources": [
+    "Shen Kuo, Dream Pool Essays",
+    "Eisenstein, The Printing Press as an Agent of Change"
+  ],
+  "source_id": "civ-printing",
+  "source_lang": "zh",
+  "source_cid": "ark1:7fc0f975e23c177bc2ac2864be3673d8fe4d002961fe6c4fa40bc63143d27f7d",
+  "source_era": "8世纪 / 15世纪",
+  "source_sources": [
+    "沈括《梦溪笔谈》",
+    "Eisenstein, The Printing Press as an Agent of Change"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

@@ -1,0 +1,29 @@
+{
+  "id": "phi-falsifiability",
+  "lang": "en",
+  "title": "Falsifiability and the Humility of Knowledge",
+  "body": "Hume observed that no number of sunrises logically guarantees tomorrow's sunrise; induction never receives deductive confirmation. Popper drew the consequence: the mark of a scientific theory is not verifiability but falsifiability — only a claim willing to state 'if such-and-such is observed, I am wrong' enters empirical science. Kuhn added that actual science is also governed by paradigms and community conventions, so transitions are not purely logical. Together they strip away the illusion of absolute correctness: reliable knowledge comes not from never erring, but from mechanisms that permit correction and earnestly carry it out.",
+  "category": "Thought and Ethics",
+  "era": "20th century",
+  "tags": [
+    "Popper",
+    "falsifiability",
+    "skepticism",
+    "scientific method",
+    "Kuhn"
+  ],
+  "sources": [
+    "Popper, Logik der Forschung",
+    "Kuhn, The Structure of Scientific Revolutions"
+  ],
+  "source_id": "phi-falsifiability",
+  "source_lang": "zh",
+  "source_cid": "ark1:35a53550c546cce91970d48d0fe504f17dc0c68b1cc202448d14bf4787f53cb6",
+  "source_era": "20世纪",
+  "source_sources": [
+    "Popper, Logik der Forschung",
+    "Kuhn, The Structure of Scientific Revolutions"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

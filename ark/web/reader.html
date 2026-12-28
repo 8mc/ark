@@ -66,6 +66,10 @@ input[type=search]:focus{border-color:var(--cyan)}
   background:rgba(10,15,30,.85);color:var(--text);cursor:pointer;transition:.15s}
 .btn:hover{border-color:var(--cyan);color:var(--cyan)}
 .btn.primary{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.5);color:var(--cyan)}
+.langbtn{flex-shrink:0;margin-left:8px}
+.langbtn[disabled]{opacity:.4;cursor:not-allowed}
+.ep{font-size:9px;letter-spacing:.08em;color:var(--violet);border:1px solid rgba(167,139,250,.4);
+  border-radius:4px;padding:0 4px;align-self:center}
 .legend{position:absolute;right:14px;top:12px;font-size:10px;color:var(--muted);
   background:rgba(5,7,15,.6);padding:8px 10px;border-radius:8px;border:1px solid var(--line)}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
@@ -120,28 +124,29 @@ h2{margin:0 0 8px;font-size:19px;line-height:1.4}
       </svg>
       <div>
         <h1>ARK <span>·</span> 方舟</h1>
-        <div class="sub">人类知识永续工程 · 离线自验证星图</div>
+        <div class="sub" id="brandSub">人类知识永续工程 · 离线自验证星图</div>
       </div>
     </div>
-    <div class="seal" id="sealBtn" title="点击复制创世封印">创世封印 <b id="sealText">—</b></div>
+    <button class="btn langbtn" id="langBtn" title="切换界面与典籍语言">EN</button>
+    <div class="seal" id="sealBtn" title="点击复制创世封印"><span id="sealLabel">创世封印</span> <b id="sealText">—</b></div>
   </header>
 
   <div class="metrics" id="metrics"></div>
 
   <main>
     <section class="pane left">
-      <div class="pane-head"><span>典籍索引 · GENESIS CORPUS</span><span id="docCount">0</span></div>
+      <div class="pane-head"><span id="paneHeadDocs">典籍索引 · GENESIS CORPUS</span><span id="docCount">0</span></div>
       <div class="search-wrap"><input type="search" id="search" placeholder="检索文明知识，如：熵、DNA、公理…"></div>
       <div class="chips" id="chips"></div>
       <div class="doclist" id="doclist"></div>
     </section>
 
     <section class="pane">
-      <div class="pane-head"><span>知识星图 · KNOWLEDGE CONSTELLATION</span><span id="graphStat">—</span></div>
+      <div class="pane-head"><span id="paneHeadGraph">知识星图 · KNOWLEDGE CONSTELLATION</span><span id="graphStat">—</span></div>
       <div id="stage">
         <canvas id="graph"></canvas>
-        <div class="hint">拖拽节点 · 滚轮缩放 · 拖动空白平移 · 点击节点查看关联</div>
-        <div class="legend">
+        <div class="hint" id="hintText">拖拽节点 · 滚轮缩放 · 拖动空白平移 · 点击节点查看关联</div>
+        <div class="legend" id="legendBox">
           <div><i style="background:#f5c451"></i>知识领域</div>
           <div><i style="background:#38bdf8"></i>文明典籍</div>
           <div><i style="background:#a78bfa"></i>关键人物</div>
@@ -177,34 +182,115 @@ const MAN = DATA.manifest;
 const DOCS = DATA.documents;
 const GRAPH = DATA.graph;
 const SHARDS = DATA.shards;
+const EPOCHS = DATA.epochs || [];
+const TR = DATA.translations || [];
+const CORPUS = DATA.corpus || null;
+const ATTEST = DATA.attestation || null;
+
+/* ---------- i18n ---------- */
+const I18N = {
+  zh: {
+    subtitle: "人类知识永续工程 · 离线自验证星图",
+    paneDocs: "典籍索引 · GENESIS CORPUS", paneGraph: "知识星图 · KNOWLEDGE CONSTELLATION",
+    placeholder: "检索文明知识，如：熵、DNA、公理…",
+    hint: "拖拽节点 · 滚轮缩放 · 拖动空白平移 · 点击节点查看关联",
+    legend: ["知识领域", "文明典籍", "关键人物", "终极理念"],
+    tabDoc: "典籍", tabNode: "节点", tabSeal: "封印与抗毁",
+    reheat: "重新布局", fit: "重置视角", pause: "暂停物理", resume: "继续物理",
+    sealLabel: "创世封印", copySeal: "点击复制创世封印", copied: "已复制创世封印",
+    all: "全部", mDocs: "篇文明典籍", mNodes: "个知识节点", mEdges: "条有据联结",
+    mShards: "枚抗毁分片", mObjects: "个内容寻址对象", mEpochs: "个追加纪元",
+    mLangs: "种并行语言", mLangDocs: "篇双语对齐",
+    sources: "文献依据", cidNote: "源文 CID 锚定", epochNote: "所属纪元",
+    impact: "影响力", links: "条联结", readDoc: "阅读对应典籍 →", rel: "关联脉络",
+    readZh: "阅读汉语原文 →",
+    manifesto: "若所有服务器熄灭，人类文明仍应能在一台离线机器上被重新点亮。",
+    manifestoSub: "本阅读器不依赖任何网络、CDN 或外部服务；下方抗毁模拟在浏览器中真实执行 GF(2⁸) Reed-Solomon 解码并校验 SHA-256。",
+    integrity: "完整性证书 · INTEGRITY", pass: "✓ 通过", fail: "✗ 失败",
+    sealKey: "创世封印", dagRoot: "DAG 根", merkleRoot: "Merkle 根", payloadSha: "载荷 SHA-256",
+    chronicle: "时间胶囊链 · CHRONICLE",
+    epochsHead: "追加纪元 · EPOCHS", docsUnit: "篇", noEpochs: "暂无追加纪元",
+    corpusHead: "多语并行典籍 · PARALLEL CORPUS", corpusSeal: "语料封印",
+    languages: "语言", aligned: "对齐典籍", corpusCheck: "锚定校验",
+    attHead: "见证声明 · WITNESS ATTESTATION", attSubject: "主题", attThreshold: "阈值",
+    attWitnesses: "见证人", attSigners: "已签名", attCheck: "签名校验", attNote: "说明",
+    recHead: "抗毁重建模拟 · SHARD RECOVERY", keepLabel: "保留分片数",
+    recHint: "最低重建阈值 k = {k}，任意 k 枚分片均可还原完整文明档案。",
+    runRecovery: "模拟损毁并重建", waitRecovery: "等待模拟…",
+  },
+  en: {
+    subtitle: "Perennial Knowledge Ark · Offline Self-Verifying Star Map",
+    paneDocs: "ARCHIVE INDEX", paneGraph: "KNOWLEDGE CONSTELLATION",
+    placeholder: "Search knowledge: entropy, DNA, axiom…",
+    hint: "Drag nodes · scroll to zoom · drag background to pan · click a node for links",
+    legend: ["Domain", "Document", "Person", "Ideal"],
+    tabDoc: "Document", tabNode: "Node", tabSeal: "Seal & Resilience",
+    reheat: "Re-layout", fit: "Reset view", pause: "Pause physics", resume: "Resume physics",
+    sealLabel: "Genesis Seal", copySeal: "Click to copy Genesis Seal", copied: "Genesis Seal copied",
+    all: "All", mDocs: "documents", mNodes: "knowledge nodes", mEdges: "evidence links",
+    mShards: "resilient shards", mObjects: "content-addressed objects", mEpochs: "attached epochs",
+    mLangs: "parallel languages", mLangDocs: "aligned bilingual texts",
+    sources: "Sources", cidNote: "source CID anchor", epochNote: "Epoch",
+    impact: "Influence", links: "links", readDoc: "Read the document →", rel: "Connections",
+    readZh: "Read the Chinese original →",
+    manifesto: "If every server goes dark, human civilization should still be relit on a single offline machine.",
+    manifestoSub: "This reader needs no network, CDN or external service. The resilience demo below performs real GF(2⁸) Reed-Solomon decoding and SHA-256 verification inside your browser.",
+    integrity: "INTEGRITY CERTIFICATE", pass: "✓ pass", fail: "✗ fail",
+    sealKey: "Genesis Seal", dagRoot: "DAG root", merkleRoot: "Merkle root", payloadSha: "Payload SHA-256",
+    chronicle: "CHRONICLE", epochsHead: "ATTACHED EPOCHS", docsUnit: "docs", noEpochs: "No attached epochs",
+    corpusHead: "PARALLEL CORPUS", corpusSeal: "Corpus seal",
+    languages: "Languages", aligned: "Aligned documents", corpusCheck: "Anchor check",
+    attHead: "WITNESS ATTESTATION", attSubject: "Subject", attThreshold: "Threshold",
+    attWitnesses: "Witnesses", attSigners: "Signed by", attCheck: "Signature check", attNote: "Note",
+    recHead: "SHARD RECOVERY", keepLabel: "Kept shards",
+    recHint: "Recovery threshold k = {k}: any k of n shards reconstruct the entire archive.",
+    runRecovery: "Simulate loss & rebuild", waitRecovery: "Waiting…",
+  }
+};
+let LANG = "zh";
+const t = k => (I18N[LANG] && I18N[LANG][k] != null) ? I18N[LANG][k] : I18N.zh[k];
 
 /* ---------- utilities ---------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
-const byDoc = Object.fromEntries(DOCS.map(d => [d.id, d]));
+const ALL_ZH = DOCS.map(d => Object.assign({}, d, {_epoch: "GENESIS"}))
+  .concat(EPOCHS.flatMap(e => e.documents.map(d => Object.assign({}, d, {_epoch: e.name}))));
+const byDocZh = Object.fromEntries(ALL_ZH.map(d => [d.id, d]));
+const byDocEn = Object.fromEntries(TR.map(d => [d.id, d]));
 const byEntity = Object.fromEntries(GRAPH.entities.map(e => [e.id, e]));
+const currentDocs = () => (LANG === "en" && TR.length) ? TR : ALL_ZH;
+const docIndex = () => (LANG === "en" && TR.length) ? byDocEn : byDocZh;
 
 /* ---------- header & metrics ---------- */
 $("sealText").textContent = MAN.genesis_seal;
 $("sealBtn").addEventListener("click", () => {
   if (navigator.clipboard) navigator.clipboard.writeText(MAN.genesis_seal).catch(()=>{});
-  const el = $("sealBtn"); el.title = "已复制创世封印";
-  setTimeout(()=>{el.title = "点击复制创世封印";}, 1500);
+  const el = $("sealBtn"); el.title = t("copied");
+  setTimeout(()=>{el.title = t("copySeal");}, 1500);
 });
-const metricDefs = [
-  [MAN.stats.documents, "篇文明典籍"],
-  [MAN.stats.entities, "个知识节点"],
-  [MAN.stats.edges, "条有据联结"],
-  [MAN.shards.total_shards, "枚抗毁分片"],
-  [MAN.stats.cas.objects, "个内容寻址对象"],
-];
-$("metrics").innerHTML = metricDefs.map(([v,l]) => `<div class="metric"><b>${esc(v)}</b><span>${l}</span></div>`).join("");
-$("graphStat").textContent = MAN.stats.entities + " 节点 / " + MAN.stats.edges + " 联结";
+function renderMetrics(){
+  const defs = [
+    [currentDocs().length, t("mDocs")],
+    [MAN.stats.entities, t("mNodes")],
+    [MAN.stats.edges, t("mEdges")],
+    [MAN.shards.total_shards, t("mShards")],
+    [MAN.stats.cas.objects, t("mObjects")],
+  ];
+  if (EPOCHS.length) defs.push([EPOCHS.length, t("mEpochs")]);
+  if (CORPUS) defs.push([CORPUS.languages.length, t("mLangs")], [CORPUS.aligned_documents, t("mLangDocs")]);
+  $("metrics").innerHTML = defs.map(([v,l]) => `<div class="metric"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+  $("graphStat").textContent = MAN.stats.entities + (LANG === "en" ? " nodes / " : " 节点 / ") + MAN.stats.edges + (LANG === "en" ? " links" : " 联结");
+}
 
 /* ---------- document list & search ---------- */
-const categories = ["全部", ...Array.from(new Set(DOCS.map(d => d.metadata.category)))];
-let activeCat = "全部", query = "", selectedDoc = DOCS[0] ? DOCS[0].id : null;
-$("chips").innerHTML = categories.map(c => `<button class="chip ${c==="全部"?"on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+let activeCat = "", query = "", selectedDoc = DOCS[0] ? DOCS[0].id : null;
+function renderChips(){
+  const docs = currentDocs();
+  const all = t("all");
+  const cats = [all, ...Array.from(new Set(docs.map(d => d.metadata.category)))];
+  activeCat = all;
+  $("chips").innerHTML = cats.map(c => `<button class="chip ${c===all?"on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+}
 $("chips").addEventListener("click", e => {
   const btn = e.target.closest(".chip"); if (!btn) return;
   activeCat = btn.dataset.cat;
@@ -214,25 +300,26 @@ $("chips").addEventListener("click", e => {
 $("search").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); renderDocs(); scoreGraph(); });
 
 function scoreDoc(d){
-  if (activeCat !== "全部" && d.metadata.category !== activeCat) return 0;
+  if (activeCat !== t("all") && d.metadata.category !== activeCat) return 0;
   if (!query) return 1;
   const hay = (d.title + " " + d.body + " " + d.tags.join(" ")).toLowerCase();
   let s = 0;
   if (d.title.toLowerCase().includes(query)) s += 10;
   const terms = query.split(/\s+/).filter(Boolean);
-  for (const t of terms) {
-    let idx = hay.indexOf(t), hits = 0;
-    while (idx >= 0 && hits < 8) { s += 2; hits++; idx = hay.indexOf(t, idx + t.length); }
+  for (const term of terms) {
+    let idx = hay.indexOf(term), hits = 0;
+    while (idx >= 0 && hits < 8) { s += 2; hits++; idx = hay.indexOf(term, idx + term.length); }
   }
   return s;
 }
 function renderDocs(){
-  const hits = DOCS.map(d => [d, scoreDoc(d)]).filter(x => x[1] > 0).sort((a,b) => b[1]-a[1]);
-  $("docCount").textContent = hits.length + " / " + DOCS.length;
+  const docs = currentDocs();
+  const hits = docs.map(d => [d, scoreDoc(d)]).filter(x => x[1] > 0).sort((a,b) => b[1]-a[1]);
+  $("docCount").textContent = hits.length + " / " + docs.length;
   $("doclist").innerHTML = hits.map(([d]) => `
     <div class="doccard ${d.id===selectedDoc?"sel":""}" data-id="${esc(d.id)}">
       <div class="t">${esc(d.title)}</div>
-      <div class="m"><em>${esc(d.metadata.category)}</em><span>${esc(d.metadata.era)}</span></div>
+      <div class="m"><em>${esc(d.metadata.category)}</em><span>${esc(d.metadata.era)}</span>${d._epoch && d._epoch !== "GENESIS" ? `<span class="ep">${esc(d._epoch)}</span>` : ""}</div>
     </div>`).join("");
 }
 $("doclist").addEventListener("click", e => {
@@ -250,16 +337,23 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
 function openDoc(id){
   selectedDoc = id;
   renderDocs();
-  const d = byDoc[id]; if (!d) return;
+  const d = docIndex()[id]; if (!d) return;
+  const en = LANG === "en" && TR.length > 0;
+  const zh = byDocZh[id];
+  const metaTags = [`<span class="tag">${esc(d.id)}</span>`];
+  if (d._epoch && d._epoch !== "GENESIS") metaTags.push(`<span class="tag">${esc(t("epochNote"))} · ${esc(d._epoch)}</span>`);
+  if (en && d.source_cid) metaTags.push(`<span class="tag" title="${esc(d.source_cid)}">${esc(t("cidNote"))} · ${esc(d.source_cid.slice(6, 18))}…</span>`);
   $("tab-doc").innerHTML = `
     <div class="eyebrow">${esc(d.metadata.category)} · ${esc(d.metadata.era)}</div>
     <h2>${esc(d.title)}</h2>
-    <div class="meta"><span class="tag">${esc(d.id)}</span></div>
+    <div class="meta">${metaTags.join("")}</div>
     <div class="prose">${esc(d.body)}</div>
-    <div class="tags">${d.tags.map(t => `<span class="tag"># ${esc(t)}</span>`).join("")}</div>
-    <div class="sources"><b>文献依据</b><br>${d.metadata.sources.map(s => esc(s)).join("<br>")}</div>`;
+    <div class="tags">${d.tags.map(tg => `<span class="tag"># ${esc(tg)}</span>`).join("")}</div>
+    <div class="sources"><b>${esc(t("sources"))}</b><br>${d.metadata.sources.map(s => esc(s)).join("<br>")}</div>
+    ${en && zh ? `<button class="btn primary" style="margin-top:14px" id="backZh">${esc(t("readZh"))}</button>` : ""}`;
+  if (en && zh) $("backZh").addEventListener("click", () => { setLang("zh"); openDoc(id); });
   setTab("doc");
-  selectEntity(id);
+  if (byEntity[id]) selectEntity(id, false);
 }
 
 /* ---------- force-directed constellation ---------- */
@@ -414,7 +508,7 @@ function scoreGraph(){
     n.glow = terms.some(t => text.includes(t)) ? 1 : .22;
   }
 }
-function selectEntity(id){
+function selectEntity(id, switchTab = true){
   selected = nodeById[id] || null;
   const e = byEntity[id]; if (!e) return;
   const rels = GRAPH.edges.filter(x => x.source === id || x.target === id);
@@ -423,9 +517,9 @@ function selectEntity(id){
     <div class="eyebrow">${esc(e.kind)} · ${esc(e.id)}</div>
     <h2>${esc(e.label)}</h2>
     <div class="prose" style="font-size:13px">${esc(e.summary || "—")}</div>
-    <div class="meta" style="margin-top:12px"><span class="tag">影响力 ${rank.toFixed(4)}</span><span class="tag">${rels.length} 条联结</span></div>
-    ${e.attributes.doc ? `<button class="btn primary" id="jumpDoc">阅读对应典籍 →</button>` : ""}
-    <div style="margin-top:16px;font-size:11px;color:var(--muted);letter-spacing:.12em">关联脉络</div>
+    <div class="meta" style="margin-top:12px"><span class="tag">${esc(t("impact"))} ${rank.toFixed(4)}</span><span class="tag">${rels.length} ${esc(t("links"))}</span></div>
+    ${e.attributes.doc ? `<button class="btn primary" id="jumpDoc">${esc(t("readDoc"))}</button>` : ""}
+    <div style="margin-top:16px;font-size:11px;color:var(--muted);letter-spacing:.12em">${esc(t("rel"))}</div>
     ${rels.map(r => {
       const other = r.source === id ? r.target : r.source;
       const oe = byEntity[other];
@@ -435,12 +529,12 @@ function selectEntity(id){
     }).join("")}`;
   $("jumpDoc") && $("jumpDoc").addEventListener("click", () => openDoc(e.attributes.doc));
   $("tab-node").querySelectorAll("[data-jump]").forEach(el => el.addEventListener("click", () => selectEntity(el.dataset.jump)));
-  setTab("node");
+  if (switchTab) setTab("node");
 }
-$("reheat").addEventListener("click", () => { layoutInit(); motion = true; $("toggleMotion").textContent = "暂停物理"; });
+$("reheat").addEventListener("click", () => { layoutInit(); motion = true; $("toggleMotion").textContent = t("pause"); });
 $("fit").addEventListener("click", () => { transform = {x: W/2, y: H/2, k: Math.min(1, W/720)}; });
 $("toggleMotion").addEventListener("click", e => {
-  motion = !motion; e.target.textContent = motion ? "暂停物理" : "继续物理";
+  motion = !motion; e.target.textContent = motion ? t("pause") : t("resume");
 });
 
 /* ---------- integrity certificate & real in-browser Reed-Solomon recovery ---------- */
@@ -545,44 +639,73 @@ const parsedShards = SHARDS.map(s => ({
 
 function renderSealTab(){
   const checks = DATA.verification.checks;
+  const okTxt = t("pass"), badTxt = t("fail");
   const checkRows = Object.entries(checks).map(([k,v]) =>
-    `<div class="kv"><span>${esc(k)}</span><b class="${v?"ok":"bad"}">${v?"✓ 通过":"✗ 失败"}</b></div>`).join("");
+    `<div class="kv"><span>${esc(k)}</span><b class="${v?"ok":"bad"}">${v?esc(okTxt):esc(badTxt)}</b></div>`).join("");
+  const epochRows = EPOCHS.length ? EPOCHS.map(e => `<div class="epoch">
+      <div class="eh"><span>${esc(e.name)} · ${e.document_count} ${esc(t("docsUnit"))}</span><span style="color:var(--muted);font-size:10px">${esc(e.path)}</span></div>
+      <div class="ed">seal: ${esc(e.seal)}<br>${esc(e.description)}</div></div>`).join("")
+    : `<div style="color:var(--muted);font-size:12px">${esc(t("noEpochs"))}</div>`;
+  const corpusBlock = CORPUS ? `
+    <div class="eyebrow" style="margin-top:20px">${esc(t("corpusHead"))}</div>
+    <div class="kv"><span>${esc(t("corpusSeal"))}</span><b style="color:var(--gold)">${esc(CORPUS.corpus_seal)}</b></div>
+    <div class="kv"><span>${esc(t("languages"))}</span><b>${esc(CORPUS.languages.join(" · "))}</b></div>
+    <div class="kv"><span>${esc(t("aligned"))}</span><b>${esc(CORPUS.aligned_documents)}</b></div>
+    <div class="kv"><span>${esc(t("corpusCheck"))}</span><b class="${CORPUS.verified?"ok":"bad"}">${CORPUS.verified?esc(okTxt):esc(badTxt)}</b></div>` : "";
+  const attBlock = ATTEST ? `
+    <div class="eyebrow" style="margin-top:20px">${esc(t("attHead"))}</div>
+    <div class="kv"><span>${esc(t("attSubject"))}</span><b>${esc(ATTEST.subject)}</b></div>
+    <div class="kv"><span>${esc(t("attThreshold"))}</span><b>${esc(ATTEST.threshold)} / ${esc(ATTEST.witnesses.length)}</b></div>
+    <div class="kv"><span>${esc(t("attWitnesses"))}</span><b>${esc(ATTEST.witnesses.join(", "))}</b></div>
+    <div class="kv"><span>${esc(t("attSigners"))}</span><b>${esc(ATTEST.signers.join(", "))}</b></div>
+    <div class="kv"><span>${esc(t("attCheck"))}</span><b class="${ATTEST.verified?"ok":"bad"}">${ATTEST.verified?esc(okTxt):esc(badTxt)}</b></div>
+    <div style="margin-top:8px;font-size:11px;color:var(--muted);line-height:1.7">${esc(ATTEST.note)}</div>` : "";
   $("tab-seal").innerHTML = `
-    <div class="manifesto">若所有服务器熄灭，人类文明仍应能在一台离线机器上被重新点亮。<br>
-      <span style="color:var(--muted);font-size:11px">本阅读器不依赖任何网络、CDN 或外部服务；下方抗毁模拟在浏览器中真实执行 GF(2⁸) Reed-Solomon 解码并校验 SHA-256。</span>
+    <div class="manifesto">${esc(t("manifesto"))}<br>
+      <span style="color:var(--muted);font-size:11px">${esc(t("manifestoSub"))}</span>
     </div>
-    <div class="eyebrow">完整性证书 · INTEGRITY</div>
+    <div class="eyebrow">${esc(t("integrity"))}</div>
     ${checkRows}
-    <div class="kv"><span>创世封印</span><b style="color:var(--gold)">${esc(MAN.genesis_seal)}</b></div>
-    <div class="kv"><span>DAG 根</span><b>${esc(MAN.root_cid)}</b></div>
-    <div class="kv"><span>Merkle 根</span><b>${esc(MAN.merkle_root)}</b></div>
-    <div class="kv"><span>载荷 SHA-256</span><b>${esc(DATA.payload_sha256)}</b></div>
-    <div class="eyebrow" style="margin-top:20px">时间胶囊链 · CHRONICLE</div>
+    <div class="kv"><span>${esc(t("sealKey"))}</span><b style="color:var(--gold)">${esc(MAN.genesis_seal)}</b></div>
+    <div class="kv"><span>${esc(t("dagRoot"))}</span><b>${esc(MAN.root_cid)}</b></div>
+    <div class="kv"><span>${esc(t("merkleRoot"))}</span><b>${esc(MAN.merkle_root)}</b></div>
+    <div class="kv"><span>${esc(t("payloadSha"))}</span><b>${esc(DATA.payload_sha256)}</b></div>
+    ${corpusBlock}
+    ${attBlock}
+    <div class="eyebrow" style="margin-top:20px">${esc(t("epochsHead"))}</div>
+    ${epochRows}
+    <div class="eyebrow" style="margin-top:20px">${esc(t("chronicle"))}</div>
     ${DATA.chronicle.epochs.map(e => `<div class="epoch">
-      <div class="eh"><span>纪元 #${e.seq} · ${esc(e.title)}</span><span style="color:var(--muted);font-size:10px">${esc(e.timestamp.slice(0,10))}</span></div>
+      <div class="eh"><span>#${e.seq} · ${esc(e.title)}</span><span style="color:var(--muted);font-size:10px">${esc(e.timestamp.slice(0,10))}</span></div>
       <div class="ed">root: ${esc(e.root_cid)}<br>hash: ${esc(e.hash)}</div></div>`).join("")}
-    <div class="eyebrow" style="margin-top:20px">抗毁重建模拟 · SHARD RECOVERY</div>
-    <div style="font-size:12px;color:var(--muted)">保留分片数：<b id="keepVal" style="color:var(--cyan);font-family:var(--mono)">${MAN.shards.data_shards}</b> / ${MAN.shards.total_shards}
-      <br><span style="font-size:11px">最低重建阈值 k = ${MAN.shards.data_shards}，任意 k 枚分片均可还原完整文明档案。</span></div>
+    <div class="eyebrow" style="margin-top:20px">${esc(t("recHead"))}</div>
+    <div style="font-size:12px;color:var(--muted)">${esc(t("keepLabel"))}：<b id="keepVal" style="color:var(--cyan);font-family:var(--mono)">${MAN.shards.data_shards}</b> / ${MAN.shards.total_shards}
+      <br><span style="font-size:11px">${esc(t("recHint").replace("{k}", MAN.shards.data_shards))}</span></div>
     <input type="range" class="slider" id="keepSlider" min="0" max="${MAN.shards.total_shards}" value="${MAN.shards.data_shards}">
-    <button class="btn primary" id="runRecovery">模拟损毁并重建</button>
-    <div class="log" id="recoveryLog">等待模拟…</div>`;
+    <button class="btn primary" id="runRecovery">${esc(t("runRecovery"))}</button>
+    <div class="log" id="recoveryLog">${esc(t("waitRecovery"))}</div>`;
   $("keepSlider").addEventListener("input", e => { $("keepVal").textContent = e.target.value; });
   $("runRecovery").addEventListener("click", runRecovery);
 }
 function runRecovery(){
   const keep = Number($("keepSlider").value);
   const k = MAN.shards.data_shards, n = MAN.shards.total_shards;
+  const zh = LANG !== "en";
   // deterministic pseudo-random loss so the demonstration is reproducible
   const order = parsedShards.map((s, i) => ({s, key: ((i * 2654435761) >>> 0)})).sort((a,b) => a.key - b.key);
   const surviving = order.slice(0, keep).map(x => x.s).sort((a,b) => a.index - b.index);
   const lost = n - keep;
-  let log = `销毁 ${lost} / ${n} 枚分片，保留 ${keep} 枚：[${surviving.map(s=>String(s.index).padStart(2,"0")).join(", ")}]\n`;
+  const kept = surviving.map(s => String(s.index).padStart(2,"0")).join(", ");
+  let log = zh
+    ? `销毁 ${lost} / ${n} 枚分片，保留 ${keep} 枚：[${kept}]\n`
+    : `Destroyed ${lost} / ${n} shards, kept ${keep}: [${kept}]\n`;
   const t0 = performance.now();
   if (keep < k){
-    log += `✗ 保留数 ${keep} < 阈值 k=${k}：信息论上不可恢复。\n`;
-    log += `  依据：Cauchy 生成矩阵的任意 ${k} 行构成可逆子矩阵，少于 ${k} 行则秩不足。`;
+    log += zh
+      ? `✗ 保留数 ${keep} < 阈值 k=${k}：信息论上不可恢复。\n  依据：Cauchy 生成矩阵的任意 ${k} 行构成可逆子矩阵，少于 ${k} 行则秩不足。`
+      : `✗ Kept ${keep} < threshold k=${k}: information-theoretically unrecoverable.\n  Any k rows of the Cauchy generator matrix are invertible; fewer than k rows have insufficient rank.`;
     $("recoveryLog").innerHTML = esc(log);
+    $("recoveryLog").className = "log bad";
     return;
   }
   try {
@@ -590,20 +713,58 @@ function runRecovery(){
     const digest = sha256(bytes);
     const ok = digest === DATA.payload_sha256;
     const ms = (performance.now() - t0).toFixed(1);
-    log += `✓ GF(2⁸) 高斯-约当消元完成，耗时 ${ms} ms\n`;
-    log += `  重建字节：${bytes.length} / ${MAN.shards.original_size}\n`;
+    log += zh ? `✓ GF(2⁸) 高斯-约当消元完成，耗时 ${ms} ms\n` : `✓ GF(2⁸) Gauss-Jordan elimination finished in ${ms} ms\n`;
+    log += zh ? `  重建字节：${bytes.length} / ${MAN.shards.original_size}\n` : `  Reconstructed bytes: ${bytes.length} / ${MAN.shards.original_size}\n`;
     log += `  SHA-256: ${digest}\n`;
-    log += ok ? "✓ 摘要与创世封印一致 — 文明档案完整复原。" : "✗ 摘要不一致 — 分片损坏。";
+    log += ok ? (zh ? "✓ 摘要与创世封印一致 — 文明档案完整复原。" : "✓ Digest matches the Genesis Seal — the archive is fully restored.")
+              : (zh ? "✗ 摘要不一致 — 分片损坏。" : "✗ Digest mismatch — shards are corrupt.");
     $("recoveryLog").innerHTML = esc(log);
     $("recoveryLog").className = "log " + (ok ? "ok" : "bad");
   } catch (err){
-    $("recoveryLog").textContent = log + "✗ 解码失败：" + err.message;
+    $("recoveryLog").textContent = log + (zh ? "✗ 解码失败：" : "✗ Decode failed: ") + err.message;
     $("recoveryLog").className = "log bad";
   }
 }
 
+/* ---------- language switching ---------- */
+function applyStatic(){
+  document.documentElement.lang = LANG === "en" ? "en" : "zh-CN";
+  document.title = LANG === "en" ? "ARK · Perennial Knowledge Ark" : "ARK · 人类知识永续方舟";
+  $("brandSub").textContent = t("subtitle");
+  $("paneHeadDocs").textContent = t("paneDocs");
+  $("paneHeadGraph").textContent = t("paneGraph");
+  $("search").placeholder = t("placeholder");
+  $("hintText").textContent = t("hint");
+  $("legendBox").innerHTML = t("legend").map((l, i) =>
+    `<div><i style="background:${["#f5c451","#38bdf8","#a78bfa","#34d399"][i]}"></i>${esc(l)}</div>`).join("");
+  $("reheat").textContent = t("reheat");
+  $("fit").textContent = t("fit");
+  $("toggleMotion").textContent = motion ? t("pause") : t("resume");
+  $("sealLabel").textContent = t("sealLabel");
+  document.querySelectorAll(".tab").forEach(el => {
+    el.textContent = t(el.dataset.tab === "doc" ? "tabDoc" : el.dataset.tab === "node" ? "tabNode" : "tabSeal");
+  });
+  const lb = $("langBtn");
+  lb.style.display = TR.length ? "" : "none";
+  lb.disabled = !TR.length;
+  lb.textContent = LANG === "en" ? "中文" : "EN";
+  lb.title = TR.length ? "Switch language / 切换语言" : "No parallel corpus attached";
+}
+function setLang(next){
+  if (next === "en" && !TR.length) return;
+  LANG = next;
+  applyStatic();
+  renderMetrics();
+  renderChips();
+  renderDocs();
+  renderSealTab();
+  const docs = currentDocs();
+  if (docs.length) openDoc(docs.some(d => d.id === selectedDoc) ? selectedDoc : docs[0].id);
+}
+$("langBtn").addEventListener("click", () => setLang(LANG === "zh" ? "en" : "zh"));
+
 /* ---------- boot ---------- */
-resize(); layoutInit(); renderDocs(); scoreGraph(); renderSealTab();
+resize(); layoutInit(); renderMetrics(); renderChips(); renderDocs(); scoreGraph(); renderSealTab(); applyStatic();
 for (let i = 0; i < 220; i++) tick();
 if (DOCS.length) openDoc(DOCS[0].id);
 setTab("doc");

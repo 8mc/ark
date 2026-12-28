@@ -4,6 +4,8 @@
 
 **创世封印** `ark1:6aab892e77a227e597ef17820afdc7245e039fd544ef6df0cd005b4d4799c01f`
 **创世纪元** `2026-12-28` · **代号** `PROMETHEUS` · **零外部依赖** · **Python 3.10+**
+**并行语料封印** `ark1:0e6ee6ebf53bc23927d1020ec504382c16e4e934c981f37a5bbfd148d6c11b0f`（48 篇中英双语 CID 互锚）
+**第二纪元** `ECHO · 回声` 已挂接创世链（6 篇元典），创世封印未变
 
 ---
 
@@ -33,9 +35,12 @@ ARK 是对这个问题的回答。它不是又一个知识库应用，而是一�
 | **增量纪元** | 哈希锁链上挂接独立封印的子卷 | 扩展文明档案而不改写创世封印 |
 | **见证人网络** | 纯 Python RFC 8032 Ed25519 + 阈值多签 | 为封印附加独立的时间锚定，但不构成单点依赖 |
 | **纸质方舟** | 从零实现 ISO/IEC 18004 QR 编码器 + A4 档案册 | 192 枚二维码即可脱离电力与网络保存全部分片 |
-| **C 自举器** | 纯 C99 手写 BLAKE2b-256 与 RS 解码 | 几十年后仅凭一台有 C 编译器的机器即可重建文明 |
+| **C / Rust 自举器** | 两份零依赖手写 BLAKE2b-256 与 RS 解码 | 数十年后仅凭 C 或 Rust 编译器即可重建文明，输出逐字节一致 |
+| **多语并行典籍** | 48 篇中英全译，每篇译本以 CID 锚定原文 | 方舟不限于一种语言；改动任一字即破坏锚定 |
+| **金属 / 胶片蓝图** | ARK-ETCH/1 点阵编码，毫米级 SVG 蚀刻板 | 填实方块为 1、留白为 0，几何回读即可重建，无字体无油墨 |
+| **跨纪元星图** | 单 HTML 内呈现创世卷 + ECHO 纪元 + 见证声明 | 中英一键切换，离线、零外部请求 |
 
-全部算法从零手写，仅使用 Python 标准库、浏览器原生 API 与 C99 标准库。**零 pip 依赖，零 CDN，零遥测。**
+全部算法从零手写，仅使用 Python 标准库、浏览器原生 API、C99 与 Rust 标准库（零 crates）。**零 pip 依赖，零 CDN，零遥测。**
 
 ---
 
@@ -45,9 +50,10 @@ ARK 是对这个问题的回答。它不是又一个知识库应用，而是一�
 
 直接用任意浏览器打开 [`reader.html`](reader.html)。你会看到：
 
-- 48 篇横跨八大领域的人类知识典籍，可全文检索与分类筛选
+- 48 篇创世典籍 + 6 篇 ECHO 纪元元典，横跨八大领域，可全文检索与分类筛选
+- 右上角 **EN / 中文** 一键切换：48 篇英文全译与汉语原文 CID 互锚，可随时跳回原典
 - 75 个概念节点、149 条带证据的知识联结组成的交互式力导向星图（可拖拽、缩放、寻路）
-- 「封印与抗毁」页签：**拖动滑块销毁分片，点击重建**，浏览器将真实执行 GF(2⁸) 高斯-约当消元并校验 SHA-256
+- 「封印与抗毁」页签：完整性证书、并行语料封印、2/3 阈值见证声明、追加纪元；**拖动滑块销毁分片，点击重建**，浏览器将真实执行 GF(2⁸) 高斯-约当消元并校验 SHA-256
 
 ### 2. 用命令行验证这枚方舟
 
@@ -60,7 +66,12 @@ python3 -m ark restore genesis --keep 0,2,4,6,8,10,12,14,15,1
 python3 -m ark serve genesis --port 8000
 python3 -m ark witness verify witness/genesis-attestation.json
 python3 -m ark print book genesis /tmp/ark-paper-book.html
+python3 -m ark corpus verify genesis
+python3 -m ark search genesis entropy --lang en
+python3 -m ark etch plates genesis /tmp/ark-etch
+python3 -m ark etch verify /tmp/ark-etch
 gcc -O2 -std=c99 -o /tmp/ark_bootstrap bootstrap/ark_bootstrap.c
+rustc -O -D warnings -o /tmp/ark_bootstrap_rs bootstrap/ark_bootstrap.rs
 python3 -c 'import json;m=json.load(open("genesis/manifest.json"));print(m["payload_digest"],m["shards"]["original_size"],*[f"genesis/shards/shard-{i:02d}.ark" for i in range(10)])' | xargs /tmp/ark_bootstrap
 ```
 
@@ -100,6 +111,16 @@ print(reader.search("相对论")[0].title)
 - **见证人**：`ark/core/witness.py` 从零实现 RFC 8032 Ed25519（通过三组官方向量），支持阈值多签。`witness/genesis-attestation.json` 是一份 2/3 阈值的演示见证声明（密钥由公开封印确定性派生，不构成第三方真实背书），用于展示时间锚定机制。
 - **纸质方舟**：`ark/print.py` 从零实现标准 QR Code Model 2 编码器（23 组矩阵与参考实现逐位一致，覆盖版本 1–40、四级纠错），把 16 枚分片编为 **192 枚 ASCII 二维码 / 48 页 A4 档案册**。扫描并按 `ARK1:分片:块/总数:BASE64` 重组，任意 10 枚完整分片即可复原全文。
 - **C 自举验证器**：`bootstrap/ark_bootstrap.c` 不依赖 Python，独立实现 BLAKE2b-256 与 GF(2⁸) 纠错解码，已从 10/16 枚创世分片精确恢复 69,536 字节并验证摘要一致。
+
+## 纪元 III · 多语与自举
+
+方舟现在不只属于一种语言、一种语言实现或一种介质：
+
+- **48 篇中英全译，CID 互锚**：`ark/knowledge/data/documents-en.json` 是创世 48 篇的完整英文译本；`ark/core/multilingual.py` 为每篇译本记录原文内容指纹、原文纪元、原始文献表，并为整部平行语料生成独立**语料封印**。改动任一字符，锚定即断；`genesis/translations/` 独立挂接，创世卷与创世封印不受影响。
+- **ECHO · 回声（第二纪元）**：6 篇关于保存、见证、介质、自举、翻译与未来的元典以固定纪元时间戳挂接在 `genesis/epochs/epoch-01`，拥有独立封印；`ark verify genesis` 会连同子卷一起校验。
+- **纯 Rust 自举器**：`bootstrap/ark_bootstrap.rs` 零 crates、零外部库，手写 BLAKE2b-256 与 GF(2⁸) 解码。与 C 版在四组分片组合（含「零数据分片、10 枚全校验分片」）下输出逐字节一致的 69,536 字节与摘要。
+- **金属 / 胶片蚀刻蓝图**：`ark/etch.py` 定义 `ARK-ETCH/1` 点阵物理编码——每格 1 bit、填实为 1、留白为 0，四角基准与十格刻度尺帮助光学对齐。`ark etch plates` 生成 16 枚分片 × 3 页 = **48 张 528×552 mm 矢量蚀刻板**；`ark etch verify` 仅凭 SVG 几何（不读隐藏数据）即可回读分片、重建并校验载荷。
+- **星图升级**：`reader.html` 现在包含 54 篇典籍（含 ECHO）、中英一键切换、语料封印、见证声明与纪元列表，仍为单文件零外部请求。
 
 ## 架构
 
@@ -181,13 +202,13 @@ python3 -m ark verify /tmp/tampered
 python3 -m unittest discover -s tests -v
 ```
 
-30 个单元测试覆盖有限域运算、全部 k 分片子集恢复、Merkle 证明、CAS 垃圾回收、时间链篡改检测、图谱遍历、BM25 排序、增量纪元、RFC 8032 Ed25519 向量、阈值见证、QR 标准结构与纸质档案册扫码重组闭环。CI 在 Python 3.10–3.13 上自动运行，复核创世封印可复现性，并用 gcc -Werror 编译 C 自举器交叉验证创世摘要。
+47 个单元测试覆盖有限域运算、全部 k 分片子集恢复、Merkle 证明、CAS 垃圾回收、时间链篡改检测、图谱遍历、BM25 排序、增量纪元、RFC 8032 Ed25519 向量、阈值见证、QR 标准结构与纸质档案册扫码重组闭环、48 篇双语语料 CID 锚定与篡改检测、蚀刻板几何回读与多组重建，以及 Rust 自举器的四组交叉验证。CI 在 Python 3.10–3.13 上自动运行，复核创世封印可复现性，并分别用 `gcc -Werror` 与 `rustc -D warnings` 编译 C / Rust 自举器交叉验证创世摘要。
 
 ---
 
 ## 路线图与贡献
 
-ARK 的愿景不止于此：多语并行典籍、物理介质印刷编码（二维码/纸张）、分布式见证人网络、增量纪元与分叉协商、可验证的长期时间戳。详见 [`docs/ROADMAP.md`](docs/ROADMAP.md)。
+ARK 的愿景不止于此：更多语种的并行译本、真实外部见证人、实体金属蚀刻与胶片打孔的实测、可验证的长期时间戳，以及让星图同时呈现所有纪元的图谱。详见 [`docs/ROADMAP.md`](docs/ROADMAP.md)。
 
 欢迎任何人向方舟添一块砖：见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 

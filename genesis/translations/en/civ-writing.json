@@ -1,0 +1,29 @@
+{
+  "id": "civ-writing",
+  "lang": "en",
+  "title": "Writing: Memory Released from the Skull",
+  "body": "Sumerian clay tablets, Egyptian hieroglyphs, Chinese oracle-bone script and Mesoamerican writing arose independently, initially for ledgers, divination and royal annals. Writing turned fragile oral memory into an external object that could cross generations and be checked, making law, contract, history, astronomical records and the cumulative progress of science possible. It transformed the economics of knowledge: each generation need not reinvent everything, nor depend on the lifespan of a single elder. How much verifiable record a civilization preserves almost determines how high a cognitive edifice it can build. The Ark is the contemporary continuation of this ancient craft.",
+  "category": "Earth and Civilization",
+  "era": "c. 3400 BCE",
+  "tags": [
+    "writing",
+    "cuneiform",
+    "oracle bones",
+    "memory",
+    "archive"
+  ],
+  "sources": [
+    "Schmandt-Besserat, Before Writing",
+    "《甲骨文合集》"
+  ],
+  "source_id": "civ-writing",
+  "source_lang": "zh",
+  "source_cid": "ark1:fdb9668e7b7d5455c1b1d86fda8f2ea57ac9cfc80512c012b1417c36a2c5c88b",
+  "source_era": "约公元前3400年",
+  "source_sources": [
+    "Schmandt-Besserat, Before Writing",
+    "《甲骨文合集》"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

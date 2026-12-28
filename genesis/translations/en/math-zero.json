@@ -1,0 +1,29 @@
+{
+  "id": "math-zero",
+  "lang": "en",
+  "title": "Zero and Place Value: Making the Abstract Computable",
+  "body": "Zero plays two roles at once: the cardinality of the empty set, and a placeholder in positional notation. The Indian mathematician Brahmagupta gave the arithmetic rules for zero, and al-Khwarizmi carried them into the Mediterranean world. Positional notation reduced the symbols needed for large numbers from indefinitely many to ten, turning multiplication, division and algebra into algorithms ordinary people could execute rather than secrets of a few specialists. Without zero there is no decimal point, no compound-interest table, no double-entry bookkeeping, and no binary arithmetic or modern computation. It was humanity's first act of turning 'nothing' into an operable entity — the quietest and most far-reaching invention in the history of abstraction.",
+  "category": "Mathematics and Logic",
+  "era": "c. 5th century CE",
+  "tags": [
+    "zero",
+    "place value",
+    "Hindu-Arabic numerals",
+    "counting",
+    "decimal"
+  ],
+  "sources": [
+    "Brahmagupta, Brahmasphutasiddhanta",
+    "al-Khwarizmi, On the Hindu Art of Reckoning"
+  ],
+  "source_id": "math-zero",
+  "source_lang": "zh",
+  "source_cid": "ark1:8c9025ca2922fb537fd47d17318250aaa619715a87132ca59ce192cf02f6e0b7",
+  "source_era": "约公元5世纪",
+  "source_sources": [
+    "Brahmagupta, Brahmasphutasiddhanta",
+    "al-Khwarizmi, On the Hindu Art of Reckoning"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

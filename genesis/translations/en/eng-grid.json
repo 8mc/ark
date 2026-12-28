@@ -1,0 +1,29 @@
+{
+  "id": "eng-grid",
+  "lang": "en",
+  "title": "The Power Grid: Instant Energy and a Synchronized Society",
+  "body": "Faraday's electromagnetic induction and the generators of Siemens and Gramme turned mechanical work into current; the contest between direct and alternating current was settled by AC's ease of stepping voltage up for long-distance transmission. Transformers, high-voltage lines and distribution networks decoupled generation from consumption, delivering energy to a distant socket at nearly the speed of light. The grid requires generation and load to balance every second, making it one of the largest real-time cooperative machines ever built. Electric light lengthened the waking night, motors reshaped factories, and telecommunications and computing turned electricity from motive force into medium. Modern civilization's dependence on uninterrupted power is simultaneously the source of its fragility and its resilience.",
+  "category": "Engineering and Craft",
+  "era": "From the 1880s",
+  "tags": [
+    "power grid",
+    "alternating current",
+    "Tesla",
+    "Edison",
+    "infrastructure"
+  ],
+  "sources": [
+    "Faraday 1831",
+    "Tesla & Westinghouse AC systems"
+  ],
+  "source_id": "eng-grid",
+  "source_lang": "zh",
+  "source_cid": "ark1:0d35f75eae3f62f80b754f0560b2ac03726d4a571f435f680dec2d70096620a2",
+  "source_era": "1880年代起",
+  "source_sources": [
+    "Faraday 1831",
+    "Tesla & Westinghouse AC systems"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

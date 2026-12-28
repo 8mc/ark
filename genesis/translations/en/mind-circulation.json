@@ -1,0 +1,29 @@
+{
+  "id": "mind-circulation",
+  "lang": "en",
+  "title": "Blood Circulation: The Hydraulic Map of the Body",
+  "body": "Galen's tidal theory of blood dominated Western medicine for over a millennium. Through vivisection, ligature experiments and quantitative estimates, Harvey proved that the heart is a pump driving blood through a closed circuit: the volume pumped per minute far exceeds the body's total blood volume, so blood must return. He did not see capillaries, but inferred and predicted them, later confirmed microscopically by Malpighi. Harvey brought quantification and experiment into physiology, turning medicine from speculation about humors toward measurable mechanisms. The circulatory account also laid every prerequisite for transfusion, blood-pressure measurement and cardiovascular surgery.",
+  "category": "Mind and Medicine",
+  "era": "1628",
+  "tags": [
+    "Harvey",
+    "blood circulation",
+    "heart",
+    "anatomy",
+    "medicine"
+  ],
+  "sources": [
+    "Harvey, De Motu Cordis",
+    "Malpighi 1661"
+  ],
+  "source_id": "mind-circulation",
+  "source_lang": "zh",
+  "source_cid": "ark1:b109a011592da70d1b20c73a4848cbfac2fcf5e1b6d03e24a1346549b4a09c1d",
+  "source_era": "1628年",
+  "source_sources": [
+    "Harvey, De Motu Cordis",
+    "Malpighi 1661"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

@@ -1,0 +1,31 @@
+{
+  "id": "eng-semiconductor",
+  "lang": "en",
+  "title": "Semiconductors and Transistors: Writing Logic onto Sand",
+  "body": "The point-contact transistor at Bell Labs replaced fragile, power-hungry vacuum tubes, using semiconductor band structure and PN junctions to switch and amplify current. Kilby and Noyce integrated multiple components on a single silicon die, and Moore observed integration roughly doubling every two years — a trend that held for half a century. Lithography, etching and thin-film deposition inscribe microscopic structures into ultra-pure silicon, allowing billions of transistors to execute logic together. From sand to thought, this chain turned scarce computation into an almost free resource. It also brings new burdens of resource extraction, electronic waste and concentrated compute, reminding us that every technological leap needs matching ethics and institutions.",
+  "category": "Engineering and Craft",
+  "era": "From 1947",
+  "tags": [
+    "transistor",
+    "silicon",
+    "Moore's Law",
+    "integrated circuit",
+    "lithography"
+  ],
+  "sources": [
+    "Bardeen, Brattain & Shockley 1947",
+    "Kilby 1958",
+    "Moore 1965"
+  ],
+  "source_id": "eng-semiconductor",
+  "source_lang": "zh",
+  "source_cid": "ark1:1b8d30ece46925ad5cd67614c5b8d5fb5e900524ad6a0c59860070b5b9c7cc9a",
+  "source_era": "1947年起",
+  "source_sources": [
+    "Bardeen, Brattain & Shockley 1947",
+    "Kilby 1958",
+    "Moore 1965"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}

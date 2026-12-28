@@ -1,0 +1,31 @@
+{
+  "id": "phi-goldenrule",
+  "lang": "en",
+  "title": "The Golden Rule: A Minimal Ethical Consensus Across Civilizations",
+  "body": "'Do not impose on others what you do not desire' appears in the Analects; around the same era, closely related formulations arose in Indian, Greek, Jewish and Islamic scriptures. Its power lies not in answering concrete dilemmas, but in requiring one to exchange one's own position for another's, breaking through the blind spot of egocentrism. Kant elevated it into the test of universalizability; modern human-rights frameworks institutionalize it as protection of the vulnerable. That different civilizations arrived at the same floor in different vocabularies is itself empirical evidence that humanity can share a future: we may not agree on every value, yet we can meet on refusing to inflict harm we could not ourselves bear.",
+  "category": "Thought and Ethics",
+  "era": "Axial Age to present",
+  "tags": [
+    "Golden Rule",
+    "ethics",
+    "reciprocity",
+    "empathy",
+    "shared human floor"
+  ],
+  "sources": [
+    "Analects",
+    "Gospel of Matthew",
+    "Mahabharata"
+  ],
+  "source_id": "phi-goldenrule",
+  "source_lang": "zh",
+  "source_cid": "ark1:f80824cd51637a5ef8f12e917710b4d7934c45f614310d9030177b29ad65501d",
+  "source_era": "轴心时代至今",
+  "source_sources": [
+    "《论语·卫灵公》",
+    "《新约·马太福音》",
+    "《摩诃婆罗多》"
+  ],
+  "volume_digest": "5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87",
+  "note": "Faithful English rendering, CID-anchored to the Chinese original."
+}
