@@ -125,6 +125,81 @@ def cmd_stats(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_epoch_append(args: argparse.Namespace) -> int:
+    from ark.core.epochs import EpochArchivist
+    from ark.core.graph import Edge, Entity, KnowledgeGraph
+    from ark.core.index import Document
+
+    documents: list[Document] = []
+    graph = KnowledgeGraph()
+    if args.documents:
+        raw = json.loads(Path(args.documents).read_text(encoding="utf-8"))
+        documents = [
+            Document(
+                id=item["id"], title=item["title"], body=item.get("body", ""),
+                tags=tuple(item.get("tags", [])),
+                metadata={"category": item.get("category", ""), "era": item.get("era", ""),
+                          "sources": item.get("sources", [])},
+            )
+            for item in raw
+        ]
+        graph = KnowledgeGraph(
+            [Entity(d.id, d.title, "concept", attributes={"doc": d.id}) for d in documents]
+        )
+    if args.graph:
+        from ark.core.graph import KnowledgeGraph as KG
+        graph = KG.from_dict(json.loads(Path(args.graph).read_text(encoding="utf-8")))
+    volume = ArkVolume(
+        name=args.name, description=args.description or f"追加纪元 · {args.name}",
+        documents=documents, graph=graph,
+    )
+    receipt = EpochArchivist(args.path).append(
+        volume, data_shards=args.data_shards, total_shards=args.total_shards,
+    )
+    _print_json(receipt.to_dict())
+    return 0
+
+
+def cmd_witness_keygen(args: argparse.Namespace) -> int:
+    from ark.core.witness import Ed25519KeyPair
+
+    seed = bytes.fromhex(args.seed) if args.seed else None
+    kp = Ed25519KeyPair.generate(seed)
+    _print_json({"seed": kp.seed.hex(), "public_key": kp.public_key.hex()})
+    return 0
+
+
+def cmd_witness_sign(args: argparse.Namespace) -> int:
+    from ark.core.witness import Ed25519KeyPair, WitnessStatement
+
+    path = Path(args.statement)
+    stmt = WitnessStatement.load(path)
+    kp = Ed25519KeyPair(bytes.fromhex(args.seed))
+    sig = stmt.add_signature(kp, args.signer)
+    stmt.save(args.out or path)
+    _print_json({"signer": sig.signer, "sig": sig.signature, "verification": stmt.verify()})
+    return 0
+
+
+def cmd_witness_verify(args: argparse.Namespace) -> int:
+    from ark.core.witness import WitnessStatement
+
+    report = WitnessStatement.load(args.statement).verify()
+    _print_json(report)
+    return 0 if report["ok"] else 1
+
+
+def cmd_print_book(args: argparse.Namespace) -> int:
+    from ark.print import make_printable_book
+
+    result = make_printable_book(
+        args.path, args.output, chunk_size=args.chunk_size,
+        ec=args.ec, qr_per_page=args.per_page,
+    )
+    _print_json(result)
+    return 0
+
+
 class _QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, format: str, *args: object) -> None:  # noqa: A002
         pass
@@ -203,6 +278,43 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8000)
     p.set_defaults(func=cmd_serve)
+
+    p = sub.add_parser("epoch", help="增量纪元管理")
+    ep = p.add_subparsers(dest="epoch_cmd", required=True)
+    p = ep.add_parser("append", help="在既有时间链上追加一枚新纪元")
+    p.add_argument("path")
+    p.add_argument("--name", required=True, help="新纪元卷名")
+    p.add_argument("--description", default="")
+    p.add_argument("--documents", help="典籍 JSON 文件（数组）")
+    p.add_argument("--graph", help="图谱 JSON 文件（entities/edges）")
+    p.add_argument("--data-shards", type=int, default=10)
+    p.add_argument("--total-shards", type=int, default=16)
+    p.set_defaults(func=cmd_epoch_append)
+
+    p = sub.add_parser("witness", help="Ed25519 见证与阈值签名")
+    wp = p.add_subparsers(dest="witness_cmd", required=True)
+    p = wp.add_parser("keygen", help="生成 Ed25519 密钥对")
+    p.add_argument("--seed", help="32 字节十六进制种子（省略则随机）")
+    p.set_defaults(func=cmd_witness_keygen)
+    p = wp.add_parser("sign", help="以指定见证人签署声明")
+    p.add_argument("statement")
+    p.add_argument("--seed", required=True)
+    p.add_argument("--signer", required=True)
+    p.add_argument("--out")
+    p.set_defaults(func=cmd_witness_sign)
+    p = wp.add_parser("verify", help="核验见证声明的阈值签名")
+    p.add_argument("statement")
+    p.set_defaults(func=cmd_witness_verify)
+
+    p = sub.add_parser("print", help="纸质方舟：生成可扫描二维码档案册")
+    pp = p.add_subparsers(dest="print_cmd", required=True)
+    p = pp.add_parser("book", help="导出 A4 可打印 HTML 档案册")
+    p.add_argument("path")
+    p.add_argument("output")
+    p.add_argument("--chunk-size", type=int, default=620)
+    p.add_argument("--ec", default="L", choices=["L", "M", "Q", "H"])
+    p.add_argument("--per-page", type=int, default=4)
+    p.set_defaults(func=cmd_print_book)
 
     return parser
 

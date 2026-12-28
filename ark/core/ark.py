@@ -227,18 +227,44 @@ class ArkReader:
         if self.chronicle.tip != self.manifest["chronicle_tip"]:
             errors.append("Chronicle tip does not match manifest")
 
-        # Seal recomputation
+        # Seal recomputation (anchored to the immutable Genesis snapshot)
+        genesis = self.manifest.get("genesis", self.manifest)
         seal_input = canonical_json({
-            "name": self.manifest["name"],
-            "description": self.manifest["description"],
-            "payload_digest": self.manifest["payload_digest"],
-            "root_cid": self.manifest["root_cid"],
-            "chronicle_tip": self.chronicle.tip,
-            "merkle_root": self.manifest["merkle_root"],
+            "name": genesis["name"],
+            "description": genesis["description"],
+            "payload_digest": genesis["payload_digest"],
+            "root_cid": genesis["root_cid"],
+            "chronicle_tip": genesis.get("chronicle_tip", self.chronicle.tip),
+            "merkle_root": genesis["merkle_root"],
         })
         checks["genesis_seal"] = (CID_PREFIX + hash_bytes(seal_input).hex()) == self.seal
         if not checks["genesis_seal"]:
             errors.append("Genesis Seal mismatch")
+
+        # Attached epochs and the Genesis anchor in the Chronicle
+        attached = self.manifest.get("epochs", [])
+        checks["genesis_anchor"] = (
+            len(self.chronicle) > 0
+            and self.chronicle.entries[0].root_cid == genesis["root_cid"]
+            and self.chronicle.entries[0].hash == genesis.get("chronicle_tip", self.chronicle.entries[0].hash)
+        )
+        if not checks["genesis_anchor"]:
+            errors.append("Genesis anchor does not match the first epoch of the Chronicle")
+        epoch_errors: list[str] = []
+        for entry in attached:
+            try:
+                sub = ArkReader(self.root / entry["path"])
+                sub_report = sub.verify()
+                if not sub_report["ok"]:
+                    epoch_errors.append(f"{entry['path']}: {sub_report['errors']}")
+                if sub.seal != entry["seal"]:
+                    epoch_errors.append(f"{entry['path']}: seal mismatch")
+                if sub.manifest["root_cid"] != entry["root_cid"]:
+                    epoch_errors.append(f"{entry['path']}: root CID mismatch")
+            except Exception as exc:  # noqa: BLE001
+                epoch_errors.append(f"{entry['path']}: {exc}")
+        checks["epochs"] = not epoch_errors
+        errors.extend(epoch_errors)
 
         # Erasure-coded recovery
         if check_shards:
@@ -253,6 +279,21 @@ class ArkReader:
 
     def search(self, query: str, limit: int = 10) -> list[dict]:
         return [hit.to_dict() for hit in self.index.search(query, limit)]
+
+    def epochs(self) -> list[ArkReader]:
+        """Return the independently sealed epoch volumes attached to this Ark."""
+        return [
+            ArkReader(self.root / entry["path"])
+            for entry in self.manifest.get("epochs", [])
+        ]
+
+    def search_all(self, query: str, limit: int = 10) -> list[dict]:
+        """Search the founding volume and every attached epoch."""
+        hits = self.search(query, limit)
+        for epoch in self.epochs():
+            hits.extend(epoch.search(query, limit))
+        hits.sort(key=lambda h: (-h["score"], h["doc_id"]))
+        return hits[:limit]
 
     def export_copy(self, destination: Path | str, keep: Iterable[int] | None = None) -> None:
         """Create a portable copy containing only the chosen shards."""

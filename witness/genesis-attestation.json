@@ -1,0 +1,26 @@
+{
+  "subject": "GENESIS / 创世纪元",
+  "seal": "ark1:6aab892e77a227e597ef17820afdc7245e039fd544ef6df0cd005b4d4799c01f",
+  "epoch_hash": "268923b18c4890c16f473cb49e9f9bd7507936ecb0f2ee5d82c491aec6b20058",
+  "threshold": 2,
+  "witnesses": {
+    "witness-alpha": "32510414b1bec3ce32b2c4b2f575ebb5e21a12b740be281c4e304f8064ef50b6",
+    "witness-beta": "6f28eed60bd04b3ed6172aa4de327834ea14d68958042073d62385aa1592aa69",
+    "witness-gamma": "7d2485f7406a9b9c7440ffd97cc58032f216c6b4107e34b29faeb87180d8c391"
+  },
+  "signatures": [
+    {
+      "signer": "witness-alpha",
+      "public_key": "32510414b1bec3ce32b2c4b2f575ebb5e21a12b740be281c4e304f8064ef50b6",
+      "signature": "c9e44275159e21df318184279750af30f4f483764836b5884c09c70fab8b5373b17236a101e21384e40b6659229719cad4b59939279dbb9b5d7936abce6ae907",
+      "signed_at": "2026-12-28T00:00:00+00:00"
+    },
+    {
+      "signer": "witness-beta",
+      "public_key": "6f28eed60bd04b3ed6172aa4de327834ea14d68958042073d62385aa1592aa69",
+      "signature": "8c65c82448e64c6c2fd00f585829892dcf5e6ff94824670940a969d2a5c84150eba23978e449f0ead97662a8b21aa6c7490b87b02171095c2514db733873d90f",
+      "signed_at": "2026-12-28T00:00:00+00:00"
+    }
+  ],
+  "note": "演示见证声明：密钥种子由公开创世封印确定性派生，仅用于展示阈值多签与时间锚定机制，不构成第三方真实背书。任何人可独立复现并验证签名。"
+}

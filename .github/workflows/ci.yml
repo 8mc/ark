@@ -22,6 +22,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Verify the sealed Genesis Ark
         run: python -m ark verify genesis
+      - name: Verify the witness attestation
+        run: python -m ark witness verify witness/genesis-attestation.json
       - name: Check reproducible Genesis Seal
         run: |
           python -m ark seal /tmp/ark-repro --genesis --html /tmp/ark-repro.html > /tmp/repro.json
@@ -44,3 +46,21 @@ jobs:
           assert "https://" not in html.lower()
           print("Offline reader is self-contained:", len(html), "bytes")
           PY
+
+  bootstrap:
+    name: C99 bootstrap cross-verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile zero-dependency C verifier
+        run: gcc -O2 -std=c99 -Wall -Wextra -Werror -o /tmp/ark_bootstrap bootstrap/ark_bootstrap.c
+      - name: Recover Genesis from 10 shards and verify BLAKE2b seal
+        run: |
+          python - <<'PY' > /tmp/bootstrap_args.txt
+          import json
+          m = json.load(open("genesis/manifest.json", encoding="utf-8"))
+          keep = [2, 3, 5, 7, 8, 9, 11, 12, 14, 15]
+          print(m["payload_digest"], m["shards"]["original_size"],
+                *[f"genesis/shards/shard-{i:02d}.ark" for i in keep])
+          PY
+          /tmp/ark_bootstrap $(cat /tmp/bootstrap_args.txt)

@@ -13,6 +13,7 @@ from ark.core.erasure import ReedSolomon, ShardSet
 from ark.core.chronicle import Chronicle, ChronicleEntry
 from ark.core.graph import KnowledgeGraph, Edge, Entity
 from ark.core.index import SearchIndex
+from ark.core.epochs import EpochArchivist, EpochReceipt
 
 __all__ = [
     "CID_PREFIX", "MerkleProof", "MerkleTree", "cid", "hash_bytes", "verify_cid",
@@ -21,4 +22,5 @@ __all__ = [
     "Chronicle", "ChronicleEntry",
     "KnowledgeGraph", "Edge", "Entity",
     "SearchIndex",
+    "EpochArchivist", "EpochReceipt",
 ]

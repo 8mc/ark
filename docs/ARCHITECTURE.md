@@ -20,6 +20,10 @@
 | 检索层 | `ark/core/index.py` | 中文单字+bigram / 英文词元切分、BM25 + TF-IDF 余弦混合排序 |
 | 封装层 | `ark/core/ark.py` | `ArkBuilder` / `ArkReader`：封印、验证、恢复、便携副本 |
 | 呈现层 | `ark/web/reader.html`, `export.py` | 单文件离线星图与真实浏览器端 RS 解码 |
+| 纪元层 | `ark/core/epochs.py` | 挂接独立封印的子卷，延伸时间链而不改写创世 |
+| 见证层 | `ark/core/witness.py` | 纯 Python Ed25519、阈值多签与时间锚定声明 |
+| 物理层 | `ark/core/qr.py`, `ark/print.py` | ISO/IEC 18004 QR 编码器与可打印纸质档案册 |
+| 自举层 | `bootstrap/ark_bootstrap.c` | 纯 C99 BLAKE2b-256 + RS 恢复器 |
 
 ## 3. Merkle 树与包含性证明
 
@@ -84,6 +88,22 @@ genesis/
 - **不能防**：拥有全部算力者对整座方舟连同封印一起重新构造并对外宣称其为原版（需要外部时间戳或分布式见证人来锚定，见路线图）。
 - **密钥与签名**：当前版本使用内容哈希而非非对称签名；外部见证可通过 `ChronicleEntry.witness` 字段承载第三方签名或时间戳凭证。
 
-## 8. 为何不用现成依赖
+## 8. 增量纪元与不可变创世锚点
+
+`EpochArchivist.append()` 在 `epochs/epoch-NN/` 下铸造一枚**完全独立、可单独移植**的子方舟，并把它接入主 Chronicle。主清单首次追加时冻结 `genesis` 快照，此后 `genesis_seal` 永远按该快照重算；主目录的 CAS、分片与 `payload_digest` 亦不改动。`verify()` 同时校验创世锚点（链首 root 与 hash）、全部挂接子纪元与全链哈希锁。
+
+## 9. 见证人与阈值签名
+
+`ark/core/witness.py` 在 twisted Edwards 曲线 `-x²+y²=1+dx²y² (mod 2²⁵⁵-19)` 上以扩展坐标实现 RFC 8032 Ed25519，仅依赖标准库 SHA-512。签名与公钥编码通过 RFC 8032 §7.1 三组官方向量验证。见证声明对 `(subject, seal, epoch_hash, threshold, witnesses, note)` 的规范 JSON 签名，支持 M-of-N 阈值校验；见证缺失不影响离线内容完整性验证。
+
+## 10. 纸质物理编码
+
+`ark/core/qr.py` 实现 QR Code Model 2（Byte 模式、版本 1–40、四级纠错、全部 8 种掩模、BCH 格式与版本信息、GF(2⁸) 块纠错与交织），矩阵与参考实现在 23 组测试中逐位一致。每枚 ARK 分片被切为 ASCII 载荷 `ARK1:分片:块/总数:BASE64` 编入二维码，再由 `ark/print.py` 排版为 A4 档案册。由于 MDS 性质，印刷损毁只要不超过 n-k 枚分片，仍可完整重建。
+
+## 11. 跨语言自举
+
+`bootstrap/ark_bootstrap.c` 用纯 C99 重写 BLAKE2b-256 与 GF(2⁸) Cauchy RS 解码，不链接任何第三方库。它是「世纪可读性」的实证：即便 Python 生态不复存在，一台只有 C 编译器的机器仍能从碎片中重建并校验创世档案。
+
+## 12. 为何不用现成依赖
 
 所有组件均为数百行以内的清晰实现，目的不是重新发明轮子以炫技，而是让**整套文明档案在最极端条件下仍可被一个人在一台干净的机器上从零重建**。依赖越少，跨越世纪的可读性越高。

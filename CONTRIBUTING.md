@@ -28,7 +28,9 @@ python3 -m ark verify genesis
 ```bash
 python3 -m unittest discover -s tests -v
 python3 -m ark verify genesis
+python3 -m ark witness verify witness/genesis-attestation.json
 python3 -m ark search genesis 熵
+gcc -O2 -std=c99 -Wall -Wextra -o /tmp/ark_bootstrap bootstrap/ark_bootstrap.c
 git status --short
 ```
 

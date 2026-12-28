@@ -30,8 +30,12 @@ ARK 是对这个问题的回答。它不是又一个知识库应用，而是一�
 | **知识星图** | 实体—关系—证据三元组、多跳路径、PageRank | 知识不是孤立条目，而是可追溯的因果网络 |
 | **离线检索** | 中文单字+二元分词、BM25 与 TF-IDF 余弦混合排序 | 不依赖搜索引擎或向量数据库 |
 | **离线阅读器** | 单文件 HTML + 内置力导向星图 + **浏览器端真实 RS 解码** | 把验证与重建能力交到每一个普通人手里 |
+| **增量纪元** | 哈希锁链上挂接独立封印的子卷 | 扩展文明档案而不改写创世封印 |
+| **见证人网络** | 纯 Python RFC 8032 Ed25519 + 阈值多签 | 为封印附加独立的时间锚定，但不构成单点依赖 |
+| **纸质方舟** | 从零实现 ISO/IEC 18004 QR 编码器 + A4 档案册 | 192 枚二维码即可脱离电力与网络保存全部分片 |
+| **C 自举器** | 纯 C99 手写 BLAKE2b-256 与 RS 解码 | 几十年后仅凭一台有 C 编译器的机器即可重建文明 |
 
-全部算法从零手写，仅使用 Python 标准库与浏览器原生 API。**零 pip 依赖，零 CDN，零遥测。**
+全部算法从零手写，仅使用 Python 标准库、浏览器原生 API 与 C99 标准库。**零 pip 依赖，零 CDN，零遥测。**
 
 ---
 
@@ -54,6 +58,10 @@ python3 -m ark graph genesis --entity math-turing
 python3 -m ark graph genesis --paths math-turing cs-vonneumann
 python3 -m ark restore genesis --keep 0,2,4,6,8,10,12,14,15,1
 python3 -m ark serve genesis --port 8000
+python3 -m ark witness verify witness/genesis-attestation.json
+python3 -m ark print book genesis /tmp/ark-paper-book.html
+gcc -O2 -std=c99 -o /tmp/ark_bootstrap bootstrap/ark_bootstrap.c
+python3 -c 'import json;m=json.load(open("genesis/manifest.json"));print(m["payload_digest"],m["shards"]["original_size"],*[f"genesis/shards/shard-{i:02d}.ark" for i in range(10)])' | xargs /tmp/ark_bootstrap
 ```
 
 ### 3. 重新铸造一枚完全相同的创世方舟
@@ -83,6 +91,15 @@ print(reader.search("相对论")[0].title)
 更多示例见 [`examples/quickstart.py`](examples/quickstart.py)。
 
 ---
+
+## 纪元 II · 广纳与见证
+
+纪元 I 之后，方舟继续向物理世界与更远的未来延伸：
+
+- **增量纪元**：`python3 -m ark epoch append <ark> --name ECHO --documents docs.json` 在时间链上追加一枚独立封印的子卷；创世封印、`genesis/` 与主分片**始终不变**。
+- **见证人**：`ark/core/witness.py` 从零实现 RFC 8032 Ed25519（通过三组官方向量），支持阈值多签。`witness/genesis-attestation.json` 是一份 2/3 阈值的演示见证声明（密钥由公开封印确定性派生，不构成第三方真实背书），用于展示时间锚定机制。
+- **纸质方舟**：`ark/print.py` 从零实现标准 QR Code Model 2 编码器（23 组矩阵与参考实现逐位一致，覆盖版本 1–40、四级纠错），把 16 枚分片编为 **192 枚 ASCII 二维码 / 48 页 A4 档案册**。扫描并按 `ARK1:分片:块/总数:BASE64` 重组，任意 10 枚完整分片即可复原全文。
+- **C 自举验证器**：`bootstrap/ark_bootstrap.c` 不依赖 Python，独立实现 BLAKE2b-256 与 GF(2⁸) 纠错解码，已从 10/16 枚创世分片精确恢复 69,536 字节并验证摘要一致。
 
 ## 架构
 
@@ -164,7 +181,7 @@ python3 -m ark verify /tmp/tampered
 python3 -m unittest discover -s tests -v
 ```
 
-19 个单元测试覆盖有限域运算、全部 k 分片子集恢复、Merkle 证明、CAS 垃圾回收、时间链篡改检测、图谱遍历、BM25 排序、端到端封印/恢复/导出与 HTML 交付物一致性。CI 在每次推送时于 Python 3.10–3.13 上自动运行，并复核创世封印的可复现性。
+30 个单元测试覆盖有限域运算、全部 k 分片子集恢复、Merkle 证明、CAS 垃圾回收、时间链篡改检测、图谱遍历、BM25 排序、增量纪元、RFC 8032 Ed25519 向量、阈值见证、QR 标准结构与纸质档案册扫码重组闭环。CI 在 Python 3.10–3.13 上自动运行，复核创世封印可复现性，并用 gcc -Werror 编译 C 自举器交叉验证创世摘要。
 
 ---
 
