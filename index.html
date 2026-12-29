@@ -360,7 +360,7 @@
       <div class="stats" aria-label="核心数据">
         <div class="stat"><b>54</b><span>篇原创典籍 · 中英双语</span></div>
         <div class="stat"><b>16<em>→</em>10</b><span>纠删分片 · 10 枚即可复原</span></div>
-        <div class="stat"><b>83</b><span>项单元测试 · 全绿</span></div>
+        <div class="stat"><b>104</b><span>项单元测试 · 全绿</span></div>
         <div class="stat"><b>0</b><span>外部依赖 · 离线自足</span></div>
         <div class="stat"><b>3</b><span>种独立语言自举验证</span></div>
       </div>
@@ -396,7 +396,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="sec-tag">02 / 能力 · What it does</span>
-        <h2>九根支柱，撑起一座可以自证的文明方舟</h2>
+        <h2>十根支柱，撑起一座可以自证的文明方舟</h2>
         <p>全部算法从零手写，只使用标准库、浏览器原生 API、C99 与 Rust 标准库（零 crates）。</p>
       </div>
       <div class="grid-cards">
@@ -454,6 +454,12 @@
           <p>双击 reader.html 即可在浏览器中阅读全部典籍、漫游知识图谱，并在页面内真实执行 GF(2⁸) 解码与校验——零 CDN、零外链。</p>
           <div class="tags"><span class="tag">零外链</span><span class="tag">浏览器端 RS 解码</span></div>
         </article>
+        <article class="card reveal">
+          <div class="glyph"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7 9h10M7 12.5h10M7 16h6"/><circle cx="17" cy="16" r="1.3"/></svg></div>
+          <h3>磁盘镜像与种子分发</h3>
+          <p><span class="mono">ARK-SEED/1</span> 将整座方舟封为确定性自描述镜像，逐块 SHA-256 验真，并生成无 tracker 的 BEP 3 种子与携带创世封印的磁力链接；解包后方舟完整自验。</p>
+          <div class="tags"><span class="tag gold">ARK-SEED/1</span><span class="tag">BEP 3</span><span class="tag">逐块校验</span></div>
+        </article>
       </div>
     </div>
   </section>
@@ -510,7 +516,7 @@
         <div class="layer-arrow">↓</div>
         <div class="layer">
           <div class="name">时间层<small>Time &amp; Trust</small></div>
-          <div class="chips"><span class="chip accent">Chronicle 哈希锁链</span><span class="chip">增量纪元子卷</span><span class="chip">Ed25519 阈值见证</span><span class="chip">外部锚定回执</span><span class="chip">分叉收敛协议</span></div>
+          <div class="chips"><span class="chip accent">Chronicle 哈希锁链</span><span class="chip">增量纪元子卷</span><span class="chip">Ed25519 阈值见证</span><span class="chip">外部锚定回执</span><span class="chip">分叉收敛协议</span><span class="chip">ARK-SEED/1 种子分发</span></div>
         </div>
         <div class="layer-arrow">↓</div>
         <div class="layer">
@@ -560,9 +566,9 @@
         </div>
         <div class="tl-item current">
           <span class="tl-dot"></span>
-          <div class="tl-meta"><b>纪元 IV · 见证与扩散</b> · v4.0.0 <span class="now-badge">当前 · 进行中</span></div>
-          <h3>回答时间与分歧</h3>
-          <p><span class="hl">ARK-ANCHOR/1</span>：RFC 6962 透明日志、Bitcoin 风格区块、Ed25519 外部声明三类时间锚定回执，全部离线可验。<span class="hl">ARK-CONVERGENCE/1</span>：两条都合法的历史冲突时，最长链优先、同高首个分歧哈希决胜，败方历史保留为 <code class="mono">orphans</code> 证据。</p>
+          <div class="tl-meta"><b>纪元 IV · 见证与扩散</b> · v4.1.0 <span class="now-badge">当前 · 进行中</span></div>
+          <h3>回答时间、分歧与流转</h3>
+          <p><span class="hl">ARK-ANCHOR/1</span>：RFC 6962 透明日志、Bitcoin 风格区块、Ed25519 外部声明三类时间锚定回执，全部离线可验。<span class="hl">ARK-CONVERGENCE/1</span>：两条都合法的历史冲突时，最长链优先、同高首个分歧哈希决胜，败方历史保留为 <code class="mono">orphans</code> 证据。<span class="hl">ARK-SEED/1</span>：确定性磁盘镜像、逐块 SHA-256 证书与无 tracker 的 BEP 3 种子，让方舟随 U 盘与图书馆流转而逐块可验。</p>
         </div>
       </div>
     </div>
@@ -574,7 +580,7 @@
       <div class="sec-head reveal">
         <span class="sec-tag">06 / 路线图 · Where the ark sails next</span>
         <h2>路线图只增不减：每一次进化，都要种下更远的问题</h2>
-        <p>已完成两项，就再写下三条新的创想。以下是正在航向的方向节选。</p>
+        <p>每前进一步，都再播下更多可验证的新创想。以下是正在航向的方向节选。</p>
       </div>
       <div class="road-grid reveal">
         <div class="road"><div class="idx">01</div><div><b>更长的见证：哈希基签名<span class="tag gold">创想</span></b><span>Ed25519 之外，从零实现 Lamport / Winternitz 一次性签名——只依赖哈希函数，不惧量子计算机，也不惧曲线参数被遗忘。</span></div></div>
@@ -583,10 +589,12 @@
         <div class="road"><div class="idx">04</div><div><b>JavaScript 与 Forth 最小自举器<span class="tag gold">创想</span></b><span>让浏览器和一台只有 Forth 解释器的旧机器，同样能重建并校验创世档案，完成四方交叉验证。</span></div></div>
         <div class="road"><div class="idx">05</div><div><b>文明仪表盘<span class="tag gold">创想</span></b><span>追踪知识覆盖盲区、典籍引用衰减与语种不平衡，把「我们还缺什么」变成可以持续回答的问题。</span></div></div>
         <div class="road"><div class="idx">06</div><div><b>跨纪元统一知识图谱<span class="tag gold">创想</span></b><span>把 ECHO 与后续纪元的节点并入同一张星图与 PageRank，并支持基于证据链的可解释多跳问答与矛盾检测。</span></div></div>
+        <div class="road"><div class="idx">07</div><div><b>离线种子馆藏编目卡<span class="tag gold">新创想</span></b><span>把 ARK-SEED/1 的 seed_id、btih、创世封印与块根排成可打印 A6 编目卡，让图书馆仅凭卡片即可核对镜像身份。</span></div></div>
+        <div class="road"><div class="idx">08</div><div><b>ARK-RELAY/1 分片接力<span class="tag gold">新创想</span></b><span>在 16 枚纠删分片与种子校验块间建立确定性映射，让仅持有任意 10 枚分片的节点也能提供可逐块验证的镜像。</span></div></div>
       </div>
       <div class="road-cta reveal">
         <a class="btn" href="https://github.com/8mc/ark/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener">阅读完整路线图</a>
-        <span>以及：星际信标广播编码 · 铅笔与纸可验校验和 · 声学档案 · 方舟自述的千字铭文……</span>
+        <span>以及：顺序介质磁带布局 · 副本健康度审计 · 4 KiB 自述引导区 · 星际信标 · 铅笔与纸可验校验和 · 声学档案……</span>
       </div>
     </div>
   </section>
@@ -616,7 +624,11 @@
 <span class="k">gcc</span> -O2 -std=c99 -o /tmp/ark_bootstrap bootstrap/ark_bootstrap.c
 <span class="g">./ark_bootstrap … → SEAL VERIFIED</span>
 
-<span class="c"># 5. 重新铸造一枚完全相同的创世方舟（封印应逐字节一致）</span>
+<span class="c"># 5. 打包 ARK-SEED/1 镜像，逐块验真并解包复验整座方舟</span>
+<span class="k">python3</span> -m ark seed image genesis /tmp/ark.img --include reader.html reader.html
+<span class="k">python3</span> -m ark seed verify /tmp/ark.img --cert /tmp/ark.img.seed.json --extract /tmp/ark-copy
+
+<span class="c"># 6. 重新铸造一枚完全相同的创世方舟（封印应逐字节一致）</span>
 <span class="k">python3</span> -m ark seal /tmp/my-ark --genesis</pre>
       </div>
     </div>

@@ -27,6 +27,7 @@
 | 自举层 | `bootstrap/ark_bootstrap.c`, `bootstrap/ark_bootstrap.rs` | 纯 C99 与零 crates Rust 的 BLAKE2b-256 + RS 恢复器 |
 | 锚定层 | `ark/core/anchor.py` | 锚定原像、RFC 6962 / Bitcoin 风格包含性证明与 Ed25519 外部声明回执 |
 | 收敛层 | `ark/core/fork.py` | 分叉检测、确定性裁决 `ARK-CONVERGENCE/1` 与 dissent 证据保留 |
+| 分发层 | `ark/core/seed.py` | `ARK-SEED/1` 自描述镜像、逐块校验、BEP 3 种子与离线磁力链接 |
 
 ## 3. Merkle 树与包含性证明
 
@@ -151,6 +152,23 @@ preimage = canonical_json({"ark": "ARK-ANCHOR/1", "seal": "ark1:..."})
 
 `ark fork compare <a> <b>` 读取 `chronicle.json` 或方舟目录，输出可转发、可复核的裁决；`verify_resolution()` 会独立重算并比对 `verdict_id`，`adopt()` 在采纳前再次校验裁决，拒绝被篡改的证书。
 
-## 17. 为何不用现成依赖
+## 17. 磁盘镜像与种子分发（ARK-SEED/1）
+
+封印之后的下一道难题是「如何启程与流转」：让整座方舟以单一文件穿过 U 盘、图书馆、局域网与邮寄光盘，同时让接收方无需信任发送者就能逐块核对。
+
+镜像布局（大端序、全文件按 POSIX 路径排序，确定性可复现）：
+
+```
+magic "ARKSEED1" (8B) | version uint16 (1) | header_len uint32
+header (canonical_json) | 全零填充至 piece_length 的整数倍
+按顺序拼接的全部文件字节 | 全零填充至 piece_length 的整数倍
+```
+
+- **头部**绑定创世封印、`piece_length` 与文件表 `{path, size, cid}`；文件表 Merkle 根 `file_tree_root` 记录在证书中，避免只改路径不改内容。
+- **逐块校验**：每个 `piece_length` 块（默认 16 KiB，2 的幂）的 SHA-256 汇成块列表与 BLAKE2b Merkle 根；`verify_piece()` 允许点对点交换时逐块验真，不必等整包到齐。`verify_image()` 会精确定位损坏块下标。
+- **无 tracker 的 BEP 3 种子**：从同一镜像字节按 BEP 3 编码生成 `.torrent`（`name`、`piece length`、`length`、逐块 SHA-1 拼接的 `pieces`，不含 `announce`），`info_hash = SHA-1(bencode(info))`，磁力链接附带 `x.ark=<创世封印>` 与 `x.ark-seed=<seed_id>` 扩展参数。即使 swarm 与 tracker 全部消失，磁力链接仍是一枚可离线解读的身份标签。
+- **证书自绑定**：`seed_id = ark1:BLAKE2b(canonical_json(core))`；证书另绑定 `root_cid`、`payload_digest`、可选的 `corpus_seal`。`ark seed verify --extract <dir>` 先逐块/逐文件验真，再解包并执行完整 `ArkReader.verify()`，确保镜像里的确是一枚可独立验证的方舟。
+
+## 18. 为何不用现成依赖
 
 所有组件均为数百行以内的清晰实现，目的不是重新发明轮子以炫技，而是让**整套文明档案在最极端条件下仍可被一个人在一台干净的机器上从零重建**。依赖越少，跨越世纪的可读性越高。

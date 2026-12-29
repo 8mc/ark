@@ -8,7 +8,7 @@ preserving and reconstituting civilization's knowledge across centuries.
 
 from __future__ import annotations
 
-__version__ = "4.0.0"
+__version__ = "4.1.0"
 GENESIS_EPOCH = "2026-12-28"
 CODENAME = "PROMETHEUS"
 

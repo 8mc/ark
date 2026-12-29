@@ -7,7 +7,7 @@
 **创世纪元** `2026-12-28` · **代号** `PROMETHEUS` · **零外部依赖** · **Python 3.10+**
 **并行语料封印** `ark1:0e6ee6ebf53bc23927d1020ec504382c16e4e934c981f37a5bbfd148d6c11b0f`（48 篇中英双语 CID 互锚）
 **第二纪元** `ECHO · 回声` 已挂接创世链（6 篇元典），创世封印未变
-**第四纪元 · 见证与扩散** 已开启（v4.0.0）：外部时间锚定回执 + 分叉收敛协议
+**第四纪元 · 见证与扩散** 已开启（v4.1.0）：外部时间锚定回执 + 分叉收敛协议 + `ARK-SEED/1` 磁盘镜像与种子分发
 
 ---
 
@@ -43,6 +43,7 @@ ARK 是对这个问题的回答。它不是又一个知识库应用，而是一�
 | **跨纪元星图** | 单 HTML 内呈现创世卷 + ECHO 纪元 + 见证声明 | 中英一键切换，离线、零外部请求 |
 | **外部时间锚定** | `ark anchor`：RFC 6962 透明日志、Bitcoin 风格区块、Ed25519 外部声明三类回执 | 把封印的「存在时刻」交给方舟之外的世界作证，且离线可验证 |
 | **分叉收敛** | `ark fork compare`：最长链优先 + 首个分歧哈希决胜，败方作为证据保留 | 两份都合法的历史冲突时，每台机器独立算出同一个答案 |
+| **磁盘镜像与种子** | `ARK-SEED/1` 自描述镜像、逐块 SHA-256 证书、无 tracker BEP 3 种子与磁力链接 | 方舟可随 U 盘、图书馆与种子节点流转，每一块都能离线验真 |
 
 全部算法从零手写，仅使用 Python 标准库、浏览器原生 API、C99 与 Rust 标准库（零 crates）。**零 pip 依赖，零 CDN，零遥测。**
 
@@ -80,6 +81,9 @@ python3 -m ark etch plates genesis /tmp/ark-etch
 python3 -m ark etch verify /tmp/ark-etch
 python3 -m ark anchor request genesis --text
 python3 -m ark fork compare genesis/chronicle.json genesis/chronicle.json
+python3 -m ark seed image genesis /tmp/ark-genesis.img --include reader.html reader.html --torrent /tmp/ark-genesis.torrent
+python3 -m ark seed verify /tmp/ark-genesis.img --cert /tmp/ark-genesis.img.seed.json --extract /tmp/ark-from-seed
+python3 -m ark seed magnet /tmp/ark-genesis.img.seed.json
 gcc -O2 -std=c99 -o /tmp/ark_bootstrap bootstrap/ark_bootstrap.c
 rustc -O -D warnings -o /tmp/ark_bootstrap_rs bootstrap/ark_bootstrap.rs
 python3 -c 'import json;m=json.load(open("genesis/manifest.json"));print(m["payload_digest"],m["shards"]["original_size"],*[f"genesis/shards/shard-{i:02d}.ark" for i in range(10)])' | xargs /tmp/ark_bootstrap
@@ -132,7 +136,7 @@ print(reader.search("相对论")[0].title)
 - **金属 / 胶片蚀刻蓝图**：`ark/etch.py` 定义 `ARK-ETCH/1` 点阵物理编码——每格 1 bit、填实为 1、留白为 0，四角基准与十格刻度尺帮助光学对齐。`ark etch plates` 生成 16 枚分片 × 3 页 = **48 张 528×552 mm 矢量蚀刻板**；`ark etch verify` 仅凭 SVG 几何（不读隐藏数据）即可回读分片、重建并校验载荷。
 - **星图升级**：`reader.html` 现在包含 54 篇典籍（含 ECHO）、中英一键切换、语料封印、见证声明与纪元列表，仍为单文件零外部请求。
 
-## 纪元 IV · 见证与扩散（进行中 · v4.0.0）
+## 纪元 IV · 见证与扩散（进行中 · v4.1.0）
 
 时间锚定与历史分叉，是「永续」最后需要回答的两个问题：我们如何证明这份档案在被重写之前就已经存在？两份都合法的历史发生冲突时，听谁的？
 
@@ -142,6 +146,7 @@ print(reader.search("相对论")[0].title)
   - `attested`：外部见证方（公证处、报刊、图书馆）用 Ed25519 对 `{seal, anchored_at, medium, reference}` 的签名声明。
   `ark anchor request genesis --text` 生成可直接刊登的公开锚定启事；`ark anchor verify <receipt.json> --path genesis` 离线验证回执确实锚定本方舟的创世封印，任何字段被改即失败。
 - **分叉收敛协议 `ARK-CONVERGENCE/1`（`ark/core/fork.py`）**：两条都通过哈希链校验、且共享同一创世条目的分支，按确定性规则收敛——一方为另一方前缀时快进；真正分歧时**更长的纪元链胜出**，同高则以**首个分歧条目的摘要字典序较小者**决胜，因此交换输入顺序仍得到同一 `verdict_id`。败方纪元不会消失，而是完整保留在裁决的 `orphans` 中作为 dissent 证据。`ark fork compare <a> <b>` 输出可转发的密封裁决。
+- **磁盘镜像与种子分发 `ARK-SEED/1`（`ark/core/seed.py`）**：`ark seed image` 把整座方舟（含 CAS、分片、平行语料、追加纪元，可附 `reader.html`）按确定性布局打包为自描述镜像，同时生成逐块 SHA-256 证书、无 tracker 的 BEP 3 `.torrent` 与携带 `x.ark` 封印扩展的磁力链接。`ark seed verify` 能精确定位损坏块、逐文件核对 BLAKE2b CID，并在 `--extract` 时解包执行完整 `ark verify`；`ark seed notice` 输出可直接交给图书馆的印刷编目声明。本轮新创想已写入路线图：离线馆藏编目卡、`ARK-RELAY/1` 分片接力、顺序介质磁带布局、副本健康度审计与 4 KiB 自述引导区。
 
 ## 架构
 
@@ -223,13 +228,13 @@ python3 -m ark verify /tmp/tampered
 python3 -m unittest discover -s tests -v
 ```
 
-83 个单元测试覆盖有限域运算、全部 k 分片子集恢复、Merkle 证明、CAS 垃圾回收、时间链篡改检测、图谱遍历、BM25 排序、增量纪元、RFC 8032 Ed25519 向量、阈值见证、QR 标准结构与纸质档案册扫码重组闭环、48 篇双语语料 CID 锚定与篡改检测、蚀刻板几何回读与多组重建、Rust 自举器的四组交叉验证，以及 RFC 6962 / Bitcoin 风格包含性证明、Ed25519 外部锚定回执与分叉裁决的对称性、确定性和篡改检测。CI 在 Python 3.10–3.13 上自动运行，复核创世封印可复现性，并分别用 `gcc -Werror` 与 `rustc -D warnings` 编译 C / Rust 自举器交叉验证创世摘要。
+104 个单元测试覆盖有限域运算、全部 k 分片子集恢复、Merkle 证明、CAS 垃圾回收、时间链篡改检测、图谱遍历、BM25 排序、增量纪元、RFC 8032 Ed25519 向量、阈值见证、QR 标准结构与纸质档案册扫码重组闭环、48 篇双语语料 CID 锚定与篡改检测、蚀刻板几何回读与多组重建、Rust 自举器的四组交叉验证，以及 RFC 6962 / Bitcoin 风格包含性证明、Ed25519 外部锚定回执、分叉裁决的对称性/确定性/篡改检测，与 `ARK-SEED/1` 镜像可复现性、逐块损坏定位、BEP 3 种子编码与解包后方舟自验。CI 在 Python 3.10–3.13 上自动运行，复核创世封印可复现性，并分别用 `gcc -Werror` 与 `rustc -D warnings` 编译 C / Rust 自举器交叉验证创世摘要。
 
 ---
 
 ## 路线图与贡献
 
-ARK 的愿景不止于此：更多语种的并行译本、真实外部见证人、实体金属蚀刻与胶片打孔的实测、让星图同时呈现所有纪元的图谱，以及纪元 VI「星海远航」中的创想储备（哈希基签名、DNA 存储、联邦方舟星系、星际信标、声学方舟……）。路线图只增不减：**每次进化至少播下三条新创想**。详见 [`docs/ROADMAP.md`](docs/ROADMAP.md)。
+ARK 的愿景不止于此：更多语种的并行译本、真实外部见证人、实体金属蚀刻与胶片打孔的实测、让星图同时呈现所有纪元的图谱，以及纪元 VI「星海远航」中的创想储备（哈希基签名、DNA 存储、联邦方舟星系、星际信标、声学方舟……）。本轮新增五条种子分发时代的新创想：离线种子馆藏编目卡、`ARK-RELAY/1` 分片接力、顺序介质磁带布局、副本健康度审计与 4 KiB 自述引导区。路线图只增不减：**每次进化至少播下三条新创想**。详见 [`docs/ROADMAP.md`](docs/ROADMAP.md)。
 
 欢迎任何人向方舟添一块砖：见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 

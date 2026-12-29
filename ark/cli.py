@@ -340,6 +340,101 @@ def cmd_fork_compare(args: argparse.Namespace) -> int:
     return 0
 
 
+def _load_seed_cert(path: str) -> dict:
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def cmd_seed_image(args: argparse.Namespace) -> int:
+    from ark.core.seed import build_seed
+
+    extra = [(target, Path(src)) for target, src in (args.include or [])]
+    bundle = build_seed(
+        args.path, name=args.name, piece_length=args.piece_size, extra=extra
+    )
+    out = Path(args.output)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(bundle.image)
+    if args.torrent:
+        tor = Path(args.torrent)
+        tor.parent.mkdir(parents=True, exist_ok=True)
+        tor.write_bytes(bundle.torrent)
+    cert_path = args.cert or str(out) + ".seed.json"
+    Path(cert_path).write_text(
+        json.dumps(bundle.certificate, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    _print_json({
+        "ok": True,
+        "image": str(out.resolve()),
+        "image_cid": bundle.certificate["image"]["cid"],
+        "image_size": len(bundle.image),
+        "certificate": str(Path(cert_path).resolve()),
+        "torrent": str(Path(args.torrent).resolve()) if args.torrent else None,
+        "seed_id": bundle.seed_id,
+        "ark": bundle.certificate["ark"],
+        "magnet": bundle.magnet,
+        "pieces": bundle.certificate["pieces"]["count"],
+    })
+    return 0
+
+
+def cmd_seed_verify(args: argparse.Namespace) -> int:
+    from ark.core.ark import ArkReader
+    from ark.core.seed import extract_image, verify_image
+
+    cert = _load_seed_cert(args.cert)
+    image = Path(args.image).read_bytes()
+    report = verify_image(image, cert)
+    if args.path:
+        manifest = json.loads(
+            (Path(args.path) / "manifest.json").read_text(encoding="utf-8")
+        )
+        report["ark_matches_path"] = cert["ark"] == manifest["genesis_seal"]
+        report["ok"] = report["ok"] and report["ark_matches_path"]
+    if report["ok"] and args.extract:
+        written = extract_image(image, args.extract, certificate=cert)
+        ark_report = ArkReader(args.extract).verify()
+        report["extracted_files"] = len(written)
+        report["embedded_ark"] = ark_report
+        report["ok"] = report["ok"] and ark_report["ok"]
+    _print_json(report)
+    return 0 if report["ok"] else 1
+
+
+def cmd_seed_magnet(args: argparse.Namespace) -> int:
+    from ark.core.seed import magnet_uri
+
+    cert = _load_seed_cert(args.cert)
+    print(magnet_uri(
+        cert["name"], cert["torrent"]["info_hash"], cert["ark"], cert["seed_id"],
+        cert["image"]["size"],
+    ))
+    return 0
+
+
+def cmd_seed_notice(args: argparse.Namespace) -> int:
+    from ark.core.seed import seed_notice
+
+    print(seed_notice(_load_seed_cert(args.cert)))
+    return 0
+
+
+def cmd_seed_inspect(args: argparse.Namespace) -> int:
+    from ark.core.seed import parse_header
+
+    data = Path(args.image).read_bytes()
+    parsed = parse_header(data)
+    header = parsed["header"]
+    _print_json({
+        "format": header["format"],
+        "ark": header["ark"],
+        "piece_length": header["piece_length"],
+        "data_offset": parsed["data_offset"],
+        "file_count": len(header["files"]),
+        "image_size": len(data),
+    })
+    return 0
+
+
 def cmd_print_book(args: argparse.Namespace) -> int:
     from ark.print import make_printable_book
 
@@ -513,6 +608,34 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("b", help="分支 B：chronicle.json 或方舟目录")
     p.add_argument("--out", help="将裁决 JSON 写入文件")
     p.set_defaults(func=cmd_fork_compare)
+
+    p = sub.add_parser("seed", help="磁盘镜像与种子分发（ARK-SEED/1：镜像、校验块、BEP 3 种子与磁力链接）")
+    sp = p.add_subparsers(dest="seed_cmd", required=True)
+    p = sp.add_parser("image", help="把方舟打包为可复现的自描述镜像与种子证书")
+    p.add_argument("path", help="方舟目录")
+    p.add_argument("output", help="镜像输出文件，如 /tmp/ark-genesis.img")
+    p.add_argument("--torrent", help="同时写出无 tracker 的 BEP 3 .torrent 文件")
+    p.add_argument("--cert", help="种子证书 JSON（默认 <output>.seed.json）")
+    p.add_argument("--piece-size", type=int, default=16384, help="校验块大小（2 的幂，默认 16384）")
+    p.add_argument("--name", default="ark-genesis-seed", help="种子名称")
+    p.add_argument("--include", action="append", nargs=2, metavar=("TARGET", "SOURCE"),
+                   help="附加单个文件到镜像，如 --include reader.html reader.html")
+    p.set_defaults(func=cmd_seed_image)
+    p = sp.add_parser("verify", help="逐块验证镜像、文件 CID、种子元数据，可选解包并验证内嵌方舟")
+    p.add_argument("image")
+    p.add_argument("--cert", required=True, help="种子证书 JSON")
+    p.add_argument("--path", help="同时核对证书锚定的创世封印与指定方舟一致")
+    p.add_argument("--extract", help="解包到指定目录并执行完整 ark verify")
+    p.set_defaults(func=cmd_seed_verify)
+    p = sp.add_parser("magnet", help="输出无 tracker 的磁力链接")
+    p.add_argument("cert")
+    p.set_defaults(func=cmd_seed_magnet)
+    p = sp.add_parser("notice", help="输出可打印的图书馆种子编目声明")
+    p.add_argument("cert")
+    p.set_defaults(func=cmd_seed_notice)
+    p = sp.add_parser("inspect", help="查看镜像头部信息")
+    p.add_argument("image")
+    p.set_defaults(func=cmd_seed_inspect)
 
     p = sub.add_parser("print", help="纸质方舟：生成可扫描二维码档案册")
     pp = p.add_subparsers(dest="print_cmd", required=True)
