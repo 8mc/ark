@@ -121,6 +121,36 @@ jobs:
           PY
           /tmp/ark_bootstrap $(cat /tmp/bootstrap_args.txt)
 
+  js-bootstrap:
+    name: JavaScript bootstrap cross-verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check syntax and run offline self-test
+        run: |
+          node --check bootstrap/ark_bootstrap.js
+          node bootstrap/ark_bootstrap.js --self-test
+      - name: Recover Genesis from 10 mixed and 10 parity-only shards
+        run: |
+          python - <<'PY' > /tmp/js_args.txt
+          import json
+          m = json.load(open("genesis/manifest.json", encoding="utf-8"))
+          keep = [2, 3, 5, 7, 8, 9, 11, 12, 14, 15]
+          print(m["payload_digest"], m["shards"]["original_size"],
+                *[f"genesis/shards/shard-{i:02d}.ark" for i in keep])
+          PY
+          node bootstrap/ark_bootstrap.js $(cat /tmp/js_args.txt)
+          python - <<'PY' > /tmp/js_parity_args.txt
+          import json
+          m = json.load(open("genesis/manifest.json", encoding="utf-8"))
+          print(m["payload_digest"], m["shards"]["original_size"],
+                *[f"genesis/shards/shard-{i:02d}.ark" for i in range(6, 16)])
+          PY
+          node bootstrap/ark_bootstrap.js $(cat /tmp/js_parity_args.txt)
+
   rust-bootstrap:
     name: Rust bootstrap cross-verification
     runs-on: ubuntu-latest

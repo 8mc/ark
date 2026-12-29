@@ -7,7 +7,8 @@
 **创世纪元** `2026-12-28` · **代号** `PROMETHEUS` · **零外部依赖** · **Python 3.10+**
 **并行语料封印** `ark1:0e6ee6ebf53bc23927d1020ec504382c16e4e934c981f37a5bbfd148d6c11b0f`（48 篇中英双语 CID 互锚）
 **第二纪元** `ECHO · 回声` 已挂接创世链（6 篇元典），创世封印未变
-**第四纪元 · 见证与扩散** 已开启（v4.2.0）：外部时间锚定回执 + 分叉收敛协议 + `ARK-SEED/1` 磁盘镜像与种子分发 + `ARK-OPTIC/1` 离线光学回读与介质退化仿真
+**第四纪元 · 见证与扩散** 开放外部贡献（v4.2.0）：外部时间锚定回执 + 分叉收敛协议 + `ARK-SEED/1` 磁盘镜像与种子分发 + `ARK-OPTIC/1` 离线光学回读与介质退化仿真
+**第五纪元 · 重生** 已开启（v5.0.0）：`ARK-BOOT/JS` 独立 JavaScript 自举解码器，Python / C99 / Rust / JavaScript 四方逐字节交叉验证
 
 ---
 
@@ -45,6 +46,7 @@ ARK 是对这个问题的回答。它不是又一个知识库应用，而是一�
 | **分叉收敛** | `ark fork compare`：最长链优先 + 首个分歧哈希决胜，败方作为证据保留 | 两份都合法的历史冲突时，每台机器独立算出同一个答案 |
 | **磁盘镜像与种子** | `ARK-SEED/1` 自描述镜像、逐块 SHA-256 证书、无 tracker BEP 3 种子与磁力链接 | 方舟可随 U 盘、图书馆与种子节点流转，每一块都能离线验真 |
 | **离线光学回读** | `ARK-OPTIC/1` 纯 Python PNG 解码、四角基准定位、Otsu 阈值与确定性退化仿真 | 激光蚀刻金属板／胶片打孔后拍照或扫描，仅凭像素即可回读并重建校验方舟 |
+| **四方自举与格式化石防护** | `ARK-BOOT/JS` 独立零依赖 JavaScript BigInt BLAKE2b-256 + GF(2⁸) RS 解码器 | Python / C99 / Rust / JavaScript 四套独立实现逐字节一致；穷举 8008 组 10/16 分片 MDS 可逆性 |
 
 全部算法从零手写，仅使用 Python 标准库、浏览器原生 API、C99 与 Rust 标准库（零 crates）。**零 pip 依赖，零 CDN，零遥测。**
 
@@ -89,7 +91,9 @@ python3 -m ark optic capture genesis /tmp/ark-optic-scans --ppm 2.0 --cols 80 --
 python3 -m ark optic verify /tmp/ark-optic-scans --ppm 2.0 --cols 80 --rows 80 --cell 2.0 --text
 gcc -O2 -std=c99 -o /tmp/ark_bootstrap bootstrap/ark_bootstrap.c
 rustc -O -D warnings -o /tmp/ark_bootstrap_rs bootstrap/ark_bootstrap.rs
+node bootstrap/ark_bootstrap.js --self-test
 python3 -c 'import json;m=json.load(open("genesis/manifest.json"));print(m["payload_digest"],m["shards"]["original_size"],*[f"genesis/shards/shard-{i:02d}.ark" for i in range(10)])' | xargs /tmp/ark_bootstrap
+python3 -c 'import json;m=json.load(open("genesis/manifest.json"));print(m["payload_digest"],m["shards"]["original_size"],*[f"genesis/shards/shard-{i:02d}.ark" for i in range(10)])' | xargs node bootstrap/ark_bootstrap.js
 ```
 
 ### 3. 重新铸造一枚完全相同的创世方舟
@@ -151,6 +155,15 @@ print(reader.search("相对论")[0].title)
 - **分叉收敛协议 `ARK-CONVERGENCE/1`（`ark/core/fork.py`）**：两条都通过哈希链校验、且共享同一创世条目的分支，按确定性规则收敛——一方为另一方前缀时快进；真正分歧时**更长的纪元链胜出**，同高则以**首个分歧条目的摘要字典序较小者**决胜，因此交换输入顺序仍得到同一 `verdict_id`。败方纪元不会消失，而是完整保留在裁决的 `orphans` 中作为 dissent 证据。`ark fork compare <a> <b>` 输出可转发的密封裁决。
 - **磁盘镜像与种子分发 `ARK-SEED/1`（`ark/core/seed.py`）**：`ark seed image` 把整座方舟（含 CAS、分片、平行语料、追加纪元，可附 `reader.html`）按确定性布局打包为自描述镜像，同时生成逐块 SHA-256 证书、无 tracker 的 BEP 3 `.torrent` 与携带 `x.ark` 封印扩展的磁力链接。`ark seed verify` 能精确定位损坏块、逐文件核对 BLAKE2b CID，并在 `--extract` 时解包执行完整 `ark verify`；`ark seed notice` 输出可直接交给图书馆的印刷编目声明。
 - **离线光学回读 `ARK-OPTIC/1`（`ark/core/optic.py`）**：把「刻进金属／胶片」与「重新读出来」闭合为一条离线可复现的实测链路。`ark optic capture` 仅从 `ARK-ETCH/1` SVG 的几何矩形栅格化为 PNG，并按 `none / light / heavy / corroded` 四档确定性施加颗粒、模糊、光照梯度、噪点、划痕与扫描位移；`ark optic verify` 用纯标准库 PNG 解码器（灰度/RGB、全部 5 种扫描线滤波、CRC 校验）、四角基准点定位与 Otsu 阈值**仅凭像素**采样比特，再按 `shard-NN-plate-PP.png` 拼回分片并经 Cauchy RS 与 `payload_digest` 校验。页 0 内嵌的 44 字节分片头与文件标签独立互证；参考 SVG 只用于统计误码，绝不参与解码；严重腐蚀时返回结构化 `ok: false` 诊断而非静默通过。本轮新创想已写入路线图：`ARK-SPECTRA/1` 多光谱回读、缺角自愈对齐、`ARK-ETCH/2` 自述盲刻与介质寿命加速老化证书。
+
+## 纪元 V · 重生（进行中 · v5.0.0）
+
+纪元 IV 余下的「多语种全译」与「真实外部见证人」依赖真实外部参与者，离线沙箱不会伪造人工翻译或第三方背书；两枚接口与验证器均已就位，等待外部贡献者接入。纪元 V 先从最纯粹的「格式化石防护」启程：如果 Python、C 与 Rust 编译器都不复存在，仅剩一个 JavaScript 引擎，方舟能否依然自证？
+
+- **独立 JavaScript 自举解码器（`bootstrap/ark_bootstrap.js`）**：与离线星图 `reader.html` 完全分离的一份零依赖最小实现，核心仅使用 `BigInt`、`Uint8Array` 与 `Buffer`，无任何 npm 包或 CDN；入口仅在 CLI 读取 Node 内置 `node:fs`，同一源文件或作为库在浏览器引擎中运行。
+- **手写 RFC 7693 BLAKE2b-256**：64 位字以 `BigInt` 与 `2^64-1` 掩码实现 12 轮 `G` 混合、10 组 `SIGMA` 与末块标志；`--hash-file` / `--hash-hex` 与 Python `hashlib.blake2b(digest_size=32)` 在 0–69,536 字节的块边界上逐字节一致。
+- **同构 GF(2⁸) Cauchy RS 恢复**：复用本原多项式 `0x11D`、44 字节自描述分片头与 `[I_k ; C]` 生成矩阵，按索引排序取前 10 枚做 Gauss-Jordan 求逆；混合分片、纯校验分片、多组任意子集均恢复出完全相同的 69,536 字节。
+- **离线自证与四方交叉验证**：`node bootstrap/ark_bootstrap.js --self-test` 校验 3 组 BLAKE2b-256 权威向量、255 个元素的逆元与交换律，并**穷举 `C(16,10)=8008` 组 10/16 分片**验证 `A · A⁻¹ = I`；篡改、重复分片索引、不足 10 枚与错误期望摘要均被拒绝。Python / C99 / Rust / JavaScript 四套独立实现对同一组分片输出逐字节一致的 `BLAKE2b-256: 5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87`。
 
 ## 架构
 
@@ -232,13 +245,13 @@ python3 -m ark verify /tmp/tampered
 python3 -m unittest discover -s tests -v
 ```
 
-117 个单元测试覆盖有限域运算、全部 k 分片子集恢复、Merkle 证明、CAS 垃圾回收、时间链篡改检测、图谱遍历、BM25 排序、增量纪元、RFC 8032 Ed25519 向量、阈值见证、QR 标准结构与纸质档案册扫码重组闭环、48 篇双语语料 CID 锚定与篡改检测、蚀刻板几何回读与多组重建、Rust 自举器的四组交叉验证，以及 RFC 6962 / Bitcoin 风格包含性证明、Ed25519 外部锚定回执、分叉裁决的对称性/确定性/篡改检测，`ARK-SEED/1` 镜像可复现性、逐块损坏定位、BEP 3 种子编码与解包后方舟自验，以及 `ARK-OPTIC/1` 的 PNG 五种滤波与 CRC、纯几何栅格化、基准点位移跟踪、四档退化容差、创世 10/16 分片光学重建、采集字节级可复现、篡改与错标拒绝、CLI 闭环。CI 在 Python 3.10–3.13 上自动运行，复核创世封印可复现性，并分别用 `gcc -Werror` 与 `rustc -D warnings` 编译 C / Rust 自举器交叉验证创世摘要。
+128 个单元测试覆盖有限域运算、全部 k 分片子集恢复、Merkle 证明、CAS 垃圾回收、时间链篡改检测、图谱遍历、BM25 排序、增量纪元、RFC 8032 Ed25519 向量、阈值见证、QR 标准结构与纸质档案册扫码重组闭环、48 篇双语语料 CID 锚定与篡改检测、蚀刻板几何回读与多组重建、Rust 自举器的四组交叉验证，以及 RFC 6962 / Bitcoin 风格包含性证明、Ed25519 外部锚定回执、分叉裁决的对称性/确定性/篡改检测，`ARK-SEED/1` 镜像可复现性、逐块损坏定位、BEP 3 种子编码与解包后方舟自验，`ARK-OPTIC/1` 的 PNG 五种滤波与 CRC、纯几何栅格化、基准点位移跟踪、四档退化容差、创世 10/16 分片光学重建、采集字节级可复现、篡改与错标拒绝、CLI 闭环，以及 `ARK-BOOT/JS` 的语法/BLAKE2b 标准向量/8008 组 MDS 穷举、跨块边界摘要比对、混合与纯校验分片恢复、多组子集一致性、篡改与重复索引拒绝、Python/C99/Rust/JavaScript 四方交叉验证。CI 在 Python 3.10–3.13 上自动运行，复核创世封印可复现性，并分别用 `gcc -Werror`、`rustc -D warnings` 与 `node --check` 验证 C / Rust / JavaScript 三套自举器交叉验证创世摘要。
 
 ---
 
 ## 路线图与贡献
 
-ARK 的愿景不止于此：更多语种的并行译本、真实外部见证人、让星图同时呈现所有纪元的图谱，以及纪元 VI「星海远航」中的创想储备（哈希基签名、DNA 存储、联邦方舟星系、星际信标、声学方舟……）。本轮新增四条物理回读时代的新创想：`ARK-SPECTRA/1` 多光谱回读、缺角自愈对齐、`ARK-ETCH/2` 自述盲刻与介质寿命加速老化证书。路线图只增不减：**每次进化至少播下三条新创想**。详见 [`docs/ROADMAP.md`](docs/ROADMAP.md)。
+ARK 的愿景不止于此：更多语种的并行译本、真实外部见证人、让星图同时呈现所有纪元的图谱，以及纪元 VI「星海远航」中的创想储备（哈希基签名、DNA 存储、联邦方舟星系、星际信标、声学方舟……）。本轮在纪元 V「重生」播下六条新创想：`ARK-BOOT/FORTH` 石刻 Forth 解码器（补齐格式化石防护另一半）、`ARK-PAPER-BLAKE/1` 手算压缩工作表、`ARK-WITNESS-LEDGER/1` 见证人离线轮换账本、`ARK-LANG-PACK/1` 任意语种译本包契约、`ARK-SEAL-CALENDAR/1` 封印年代学对照表与 `ARK-STONE-ASCII/1` 80×24 纯 ASCII 石刻引导页。路线图只增不减：**每次进化至少播下三条新创想**。详见 [`docs/ROADMAP.md`](docs/ROADMAP.md)。
 
 欢迎任何人向方舟添一块砖：见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 

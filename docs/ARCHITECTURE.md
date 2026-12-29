@@ -29,6 +29,7 @@
 | 收敛层 | `ark/core/fork.py` | 分叉检测、确定性裁决 `ARK-CONVERGENCE/1` 与 dissent 证据保留 |
 | 分发层 | `ark/core/seed.py` | `ARK-SEED/1` 自描述镜像、逐块校验、BEP 3 种子与离线磁力链接 |
 | 光学层 | `ark/core/optic.py` | `ARK-OPTIC/1` 纯 Python PNG 编解码、纯几何栅格化、基准点对齐、Otsu 采样与介质退化仿真 |
+| 石防护层 | `bootstrap/ark_bootstrap.js` | `ARK-BOOT/JS` 独立 JavaScript BLAKE2b-256 + GF(2⁸) RS 自举解码器，四方交叉验证 |
 
 ## 3. Merkle 树与包含性证明
 
@@ -183,6 +184,16 @@ header (canonical_json) | 全零填充至 piece_length 的整数倍
 
 CLI 提供 `ark optic capture`（生成退化 PNG 与诊断参考板）与 `ark optic verify`（仅凭 PNG 像素验收并输出可转发的 `optical_notice` 声明）。
 
-## 19. 为何不用现成依赖
+## 19. 格式化石防护与四方自举（ARK-BOOT/JS）
+
+若 Python、C 与 Rust 编译器都不可得，只剩浏览器引擎或一台能运行 JavaScript 的旧设备，方舟仍须能被重建。`bootstrap/ark_bootstrap.js` 是独立于 `reader.html` 的第四份最小解码器（前三者为 Python、C99、Rust）：
+
+- **仅用语言内建能力**：核心实现只用 `BigInt`（64 位字与掩码 `2^64-1`）、`Uint8Array` 与 `Buffer`，不引入任何 npm 包；CLI 仅在入口处读取 Node 内置的 `node:fs`，同一源文件亦可在浏览器中作为库加载。
+- **BLAKE2b-256**：按 RFC 7693 实现 12 轮 `G` 混合与 10 组 `SIGMA`，参数块 `0x01010020`（fanout=1、depth=1、keylen=0、digestlen=32），逐 128 字节压缩并处理末块标志；`--hash-file` / `--hash-hex` 与 Python `hashlib.blake2b(digest_size=32)` 在 0–69,536 字节的块边界上逐字节一致。
+- **GF(2⁸) 与 Cauchy RS**：与本原多项式 `0x11D`、44 字节分片头及 `[I_k ; C]` 生成矩阵逐项同构；Gauss-Jordan 求逆时严格按分片索引排序取前 `k` 枚，与 C / Rust 行为一致。
+- **离线自证**：`--self-test` 内置 3 组 BLAKE2b-256 权威向量、255 个元素的逆元与交换律检验，并**穷举 `C(16,10)=8008` 组分片子集**验证 `A · A⁻¹ = I`，在离线机器上直接证明 MDS 恢复对任意 10 枚组合成立。
+- **四方交叉验证**：同一组 10/16 分片（含纯校验分片）在 Python / C99 / Rust / JavaScript 下输出相同的 69,536 字节与 `BLAKE2b-256: 5183f3c3…394dc87`；篡改、重复索引、不足 10 枚或错误期望摘要均被拒绝。
+
+## 20. 为何不用现成依赖
 
 所有组件均为数百行以内的清晰实现，目的不是重新发明轮子以炫技，而是让**整套文明档案在最极端条件下仍可被一个人在一台干净的机器上从零重建**。依赖越少，跨越世纪的可读性越高。
