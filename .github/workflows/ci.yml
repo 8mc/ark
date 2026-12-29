@@ -50,6 +50,23 @@ jobs:
           assert report["magnet"].startswith("magnet:?xt=urn:btih:")
           print("ARK-SEED/1 verified:", build["seed_id"], build["image_size"], "bytes")
           PY
+      - name: Optical readback and degradation simulation round-trip
+        run: |
+          python -m ark optic capture genesis /tmp/ark-optic-ci \
+            --ppm 2.0 --degrade light --cols 80 --rows 80 --cell 2.0 --seed 7 > /tmp/optic-capture.json
+          python -m ark optic verify /tmp/ark-optic-ci \
+            --ppm 2.0 --cols 80 --rows 80 --cell 2.0 > /tmp/optic-verify.json
+          python - <<'PY'
+          import json
+          manifest = json.load(open("genesis/manifest.json", encoding="utf-8"))
+          capture = json.load(open("/tmp/optic-capture.json", encoding="utf-8"))
+          report = json.load(open("/tmp/optic-verify.json", encoding="utf-8"))
+          assert capture["format"] == "ARK-OPTIC/1"
+          assert report["ok"], report.get("error")
+          assert report["payload_digest"] == manifest["payload_digest"]
+          assert report["bit_errors_total"] == 0
+          print("ARK-OPTIC/1 verified:", report["plates_read"], "plates ->", report["shards_used"], "shards")
+          PY
       - name: Verify showcase page stays self-contained
         run: |
           python - <<'PY'

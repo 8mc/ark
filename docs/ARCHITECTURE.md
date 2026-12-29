@@ -28,6 +28,7 @@
 | 锚定层 | `ark/core/anchor.py` | 锚定原像、RFC 6962 / Bitcoin 风格包含性证明与 Ed25519 外部声明回执 |
 | 收敛层 | `ark/core/fork.py` | 分叉检测、确定性裁决 `ARK-CONVERGENCE/1` 与 dissent 证据保留 |
 | 分发层 | `ark/core/seed.py` | `ARK-SEED/1` 自描述镜像、逐块校验、BEP 3 种子与离线磁力链接 |
+| 光学层 | `ark/core/optic.py` | `ARK-OPTIC/1` 纯 Python PNG 编解码、纯几何栅格化、基准点对齐、Otsu 采样与介质退化仿真 |
 
 ## 3. Merkle 树与包含性证明
 
@@ -169,6 +170,19 @@ header (canonical_json) | 全零填充至 piece_length 的整数倍
 - **无 tracker 的 BEP 3 种子**：从同一镜像字节按 BEP 3 编码生成 `.torrent`（`name`、`piece length`、`length`、逐块 SHA-1 拼接的 `pieces`，不含 `announce`），`info_hash = SHA-1(bencode(info))`，磁力链接附带 `x.ark=<创世封印>` 与 `x.ark-seed=<seed_id>` 扩展参数。即使 swarm 与 tracker 全部消失，磁力链接仍是一枚可离线解读的身份标签。
 - **证书自绑定**：`seed_id = ark1:BLAKE2b(canonical_json(core))`；证书另绑定 `root_cid`、`payload_digest`、可选的 `corpus_seal`。`ark seed verify --extract <dir>` 先逐块/逐文件验真，再解包并执行完整 `ArkReader.verify()`，确保镜像里的确是一枚可独立验证的方舟。
 
-## 18. 为何不用现成依赖
+## 18. 离线光学回读与介质退化仿真（ARK-OPTIC/1）
+
+`ARK-ETCH/1` 给出了可以刻进金属或胶片的空间编码，但一块物理板在数十年后能否被重新读出，必须有一条不依赖任何成像库、也不依赖隐藏元数据的验证链路。`ark/core/optic.py` 闭合了「蚀刻板 → 退化扫描件 → 像素回读 → 方舟校验」这一完整实测回路：
+
+- **最小 PNG 编解码器**：仅用 `zlib` 与 `struct` 实现 8-bit 灰度／RGB、非隔行 PNG 的读写；解码逐个还原 None / Sub / Up / Average / Paeth 五种扫描线滤波，并逐块校验 CRC；RGB 按整数权重 `299/587/114` 转为灰度。
+- **纯几何栅格化**：`render_plate_raster()` 只解析 `class="bit|fiducial|fiducial-hole"` 的 `x/y/width/height` 与 `fill`，无视 `data-*` 属性与文字；因此把 `data-seal` 改成伪值也不会改变栅格 pixels。
+- **确定性退化**：`Degradation` 以固定种子依次施加垂直光照梯度、均匀颗粒、可分离 `[1,2,1]` 模糊、椒盐噪点、单像素划痕与整数平移（扫描仪错位）。四档预设 `none / light / heavy / corroded` 均为可复现函数，其中 `light` 保证位精确，`corroded` 用于压测不可读判定。
+- **基准点对齐**：在 `MARGIN_MM`、`HEADER_MM`、`cols`、`rows`、`cell_mm` 推出的四角名义坐标附近 ±16 mm 窗口内做全像素搜索，以「8 mm 黑环均值 − 3 mm 白孔均值」为评分定位四个基准点；由孔心间距反推每格像素边长 `cell_px` 与 `cell_mm`，并拒绝各向异性或越界网格。全程不读取 SVG 元数据。
+- **中心窗口采样与 Otsu 阈值**：因为实心方块仅占 `0.82 × cell`，采样半径取 `round(0.18 × cell_px)`（窗口严格落在方块内部），避免边缘部分覆盖把稀疏末页的阈值拉偏；再对全格暗度直方图做 Otsu 分割得到 0/1 位流。
+- **分片重建与互证**：文件名采用 1-based 的 `shard-NN-plate-PP.png`（`plate-01` 对应页 0），页 0 内嵌的 44 字节分片头独立复核 `index`；按 `payload_len = ceil(original_size / k)` 计算所需页数并截断到精确长度。解码出的页字节经 `Shard.decode` 与 `ShardSet(shards).restore()` 做 Cauchy RS 恢复，由 `payload_digest` 作最终判据。`reference/*.svg` 仅用于统计误码数，绝不参与解码或纠偏；重复标签、错标分片、篡改位与严重腐蚀都会返回结构化 `ok: false` 诊断及退出码 1。
+
+CLI 提供 `ark optic capture`（生成退化 PNG 与诊断参考板）与 `ark optic verify`（仅凭 PNG 像素验收并输出可转发的 `optical_notice` 声明）。
+
+## 19. 为何不用现成依赖
 
 所有组件均为数百行以内的清晰实现，目的不是重新发明轮子以炫技，而是让**整套文明档案在最极端条件下仍可被一个人在一台干净的机器上从零重建**。依赖越少，跨越世纪的可读性越高。

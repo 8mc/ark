@@ -360,7 +360,7 @@
       <div class="stats" aria-label="核心数据">
         <div class="stat"><b>54</b><span>篇原创典籍 · 中英双语</span></div>
         <div class="stat"><b>16<em>→</em>10</b><span>纠删分片 · 10 枚即可复原</span></div>
-        <div class="stat"><b>104</b><span>项单元测试 · 全绿</span></div>
+        <div class="stat"><b>117</b><span>项单元测试 · 全绿</span></div>
         <div class="stat"><b>0</b><span>外部依赖 · 离线自足</span></div>
         <div class="stat"><b>3</b><span>种独立语言自举验证</span></div>
       </div>
@@ -396,7 +396,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="sec-tag">02 / 能力 · What it does</span>
-        <h2>十根支柱，撑起一座可以自证的文明方舟</h2>
+        <h2>十一根支柱，撑起一座可以自证的文明方舟</h2>
         <p>全部算法从零手写，只使用标准库、浏览器原生 API、C99 与 Rust 标准库（零 crates）。</p>
       </div>
       <div class="grid-cards">
@@ -459,6 +459,12 @@
           <h3>磁盘镜像与种子分发</h3>
           <p><span class="mono">ARK-SEED/1</span> 将整座方舟封为确定性自描述镜像，逐块 SHA-256 验真，并生成无 tracker 的 BEP 3 种子与携带创世封印的磁力链接；解包后方舟完整自验。</p>
           <div class="tags"><span class="tag gold">ARK-SEED/1</span><span class="tag">BEP 3</span><span class="tag">逐块校验</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="glyph"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/><path d="M7 6.5h0M17 6.5h0M7 16.5h0M17 16.5h0" stroke-width="2.4"/></svg></div>
+          <h3>离线光学回读</h3>
+          <p><span class="mono">ARK-OPTIC/1</span> 用纯 Python PNG 解码与四角基准定位，仅凭激光蚀刻板／胶片扫描的像素采样比特、重建分片并核对摘要；四档确定性退化仿真让介质老化可测、可复现。</p>
+          <div class="tags"><span class="tag gold">ARK-OPTIC/1</span><span class="tag">Otsu</span><span class="tag">退化仿真</span></div>
         </article>
       </div>
     </div>
@@ -531,7 +537,7 @@
         <div class="layer-arrow">↓</div>
         <div class="layer">
           <div class="name">介质与自举层<small>Physical &amp; Bootstrap</small></div>
-          <div class="chips"><span class="chip accent">ISO/IEC 18004 QR 编码器</span><span class="chip">ARK-ETCH/1 蚀刻板</span><span class="chip">C99 自举器</span><span class="chip">Rust 自举器</span></div>
+          <div class="chips"><span class="chip accent">ISO/IEC 18004 QR 编码器</span><span class="chip">ARK-ETCH/1 蚀刻板</span><span class="chip">ARK-OPTIC/1 光学回读</span><span class="chip">介质退化仿真</span><span class="chip">C99 自举器</span><span class="chip">Rust 自举器</span></div>
         </div>
       </div>
     </div>
@@ -566,9 +572,9 @@
         </div>
         <div class="tl-item current">
           <span class="tl-dot"></span>
-          <div class="tl-meta"><b>纪元 IV · 见证与扩散</b> · v4.1.0 <span class="now-badge">当前 · 进行中</span></div>
-          <h3>回答时间、分歧与流转</h3>
-          <p><span class="hl">ARK-ANCHOR/1</span>：RFC 6962 透明日志、Bitcoin 风格区块、Ed25519 外部声明三类时间锚定回执，全部离线可验。<span class="hl">ARK-CONVERGENCE/1</span>：两条都合法的历史冲突时，最长链优先、同高首个分歧哈希决胜，败方历史保留为 <code class="mono">orphans</code> 证据。<span class="hl">ARK-SEED/1</span>：确定性磁盘镜像、逐块 SHA-256 证书与无 tracker 的 BEP 3 种子，让方舟随 U 盘与图书馆流转而逐块可验。</p>
+          <div class="tl-meta"><b>纪元 IV · 见证与扩散</b> · v4.2.0 <span class="now-badge">当前 · 进行中</span></div>
+          <h3>回答时间、分歧、流转与回读</h3>
+          <p><span class="hl">ARK-ANCHOR/1</span>：RFC 6962 透明日志、Bitcoin 风格区块、Ed25519 外部声明三类时间锚定回执，全部离线可验。<span class="hl">ARK-CONVERGENCE/1</span>：两条都合法的历史冲突时，最长链优先、同高首个分歧哈希决胜，败方历史保留为 <code class="mono">orphans</code> 证据。<span class="hl">ARK-SEED/1</span>：确定性磁盘镜像、逐块 SHA-256 证书与无 tracker 的 BEP 3 种子，让方舟随 U 盘与图书馆流转而逐块可验。<span class="hl">ARK-OPTIC/1</span>：仅凭蚀刻板的扫描像素定位基准、采样比特并重建校验，把「刻进金属」与「重新读出」闭合为可复现的实测回路。</p>
         </div>
       </div>
     </div>
@@ -589,12 +595,12 @@
         <div class="road"><div class="idx">04</div><div><b>JavaScript 与 Forth 最小自举器<span class="tag gold">创想</span></b><span>让浏览器和一台只有 Forth 解释器的旧机器，同样能重建并校验创世档案，完成四方交叉验证。</span></div></div>
         <div class="road"><div class="idx">05</div><div><b>文明仪表盘<span class="tag gold">创想</span></b><span>追踪知识覆盖盲区、典籍引用衰减与语种不平衡，把「我们还缺什么」变成可以持续回答的问题。</span></div></div>
         <div class="road"><div class="idx">06</div><div><b>跨纪元统一知识图谱<span class="tag gold">创想</span></b><span>把 ECHO 与后续纪元的节点并入同一张星图与 PageRank，并支持基于证据链的可解释多跳问答与矛盾检测。</span></div></div>
-        <div class="road"><div class="idx">07</div><div><b>离线种子馆藏编目卡<span class="tag gold">新创想</span></b><span>把 ARK-SEED/1 的 seed_id、btih、创世封印与块根排成可打印 A6 编目卡，让图书馆仅凭卡片即可核对镜像身份。</span></div></div>
-        <div class="road"><div class="idx">08</div><div><b>ARK-RELAY/1 分片接力<span class="tag gold">新创想</span></b><span>在 16 枚纠删分片与种子校验块间建立确定性映射，让仅持有任意 10 枚分片的节点也能提供可逐块验证的镜像。</span></div></div>
+        <div class="road"><div class="idx">07</div><div><b>ARK-SPECTRA/1 多光谱回读<span class="tag gold">新创想</span></b><span>把同一金属板的可见光、红外与紫外扫描按基准点配准，按通道差异抑制氧化与划痕，输出可复现的融合误码率并证明优于单通道。</span></div></div>
+        <div class="road"><div class="idx">08</div><div><b>ARK-ETCH/2 自述盲刻<span class="tag gold">新创想</span></b><span>把分片号、页号与 k/n 直接编入点阵边界的自描述区，让单张脱离文件名与参考 SVG 的扫描件也能独立声明身份并回读。</span></div></div>
       </div>
       <div class="road-cta reveal">
         <a class="btn" href="https://github.com/8mc/ark/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener">阅读完整路线图</a>
-        <span>以及：顺序介质磁带布局 · 副本健康度审计 · 4 KiB 自述引导区 · 星际信标 · 铅笔与纸可验校验和 · 声学档案……</span>
+        <span>以及：缺角自愈对齐 · 介质寿命加速老化证书 · 离线种子馆藏编目卡 · ARK-RELAY/1 分片接力 · 顺序介质磁带布局 · 副本健康度审计 · 4 KiB 自述引导区 · 星际信标 · 声学档案……</span>
       </div>
     </div>
   </section>
@@ -628,7 +634,11 @@
 <span class="k">python3</span> -m ark seed image genesis /tmp/ark.img --include reader.html reader.html
 <span class="k">python3</span> -m ark seed verify /tmp/ark.img --cert /tmp/ark.img.seed.json --extract /tmp/ark-copy
 
-<span class="c"># 6. 重新铸造一枚完全相同的创世方舟（封印应逐字节一致）</span>
+<span class="c"># 6. 把蚀刻板栅格化为退化扫描件，再仅凭像素回读并重建校验</span>
+<span class="k">python3</span> -m ark optic capture genesis /tmp/scans --ppm 2.0 --cols 80 --rows 80 --cell 2.0 --degrade light
+<span class="k">python3</span> -m ark optic verify /tmp/scans --ppm 2.0 --cols 80 --rows 80 --cell 2.0 --text
+
+<span class="c"># 7. 重新铸造一枚完全相同的创世方舟（封印应逐字节一致）</span>
 <span class="k">python3</span> -m ark seal /tmp/my-ark --genesis</pre>
       </div>
     </div>

@@ -435,6 +435,45 @@ def cmd_seed_inspect(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_optic_capture(args: argparse.Namespace) -> int:
+    from ark.core.optic import capture_optical_plates
+
+    report = capture_optical_plates(
+        args.path, args.output, ppm=args.ppm, degradation=args.degrade,
+        seed=args.seed, cols=args.cols, rows=args.rows, cell_mm=args.cell,
+    )
+    _print_json({
+        "ok": True,
+        "format": report["format"],
+        "seal": report["seal"],
+        "preset": report["preset"],
+        "degradation": report["degradation"],
+        "ppm": report["ppm"],
+        "total_plates": report["total_plates"],
+        "output": str(Path(args.output).resolve()),
+    })
+    return 0
+
+
+def cmd_optic_verify(args: argparse.Namespace) -> int:
+    from ark.core.optic import optical_notice, verify_optical_plates
+
+    plates = [x for x in args.plates.split(",") if x] if args.plates else None
+    try:
+        report = verify_optical_plates(
+            args.path, ppm=args.ppm, cols=args.cols, rows=args.rows,
+            cell_mm=args.cell, plates=plates
+        )
+    except (OSError, ValueError, KeyError) as exc:
+        _print_json({"ok": False, "error": str(exc)})
+        return 1
+    if args.text:
+        print(optical_notice(report), end="")
+    else:
+        _print_json(report)
+    return 0 if report["ok"] else 1
+
+
 def cmd_print_book(args: argparse.Namespace) -> int:
     from ark.print import make_printable_book
 
@@ -636,6 +675,29 @@ def build_parser() -> argparse.ArgumentParser:
     p = sp.add_parser("inspect", help="查看镜像头部信息")
     p.add_argument("image")
     p.set_defaults(func=cmd_seed_inspect)
+
+    p = sub.add_parser("optic", help="ARK-OPTIC/1：离线光学回读与介质退化仿真")
+    op = p.add_subparsers(dest="optic_cmd", required=True)
+    p = op.add_parser("capture", help="把蚀刻板栅格化为退化 PNG 扫描件（含诊断参考板）")
+    p.add_argument("path", help="方舟目录")
+    p.add_argument("output", help="PNG 扫描件输出目录")
+    p.add_argument("--ppm", type=float, default=2.0, help="每毫米像素数（默认 2.0）")
+    p.add_argument("--degrade", default="light",
+                   choices=["none", "light", "heavy", "corroded"], help="退化预设")
+    p.add_argument("--seed", type=int, default=20261228, help="确定性随机种子")
+    p.add_argument("--cols", type=int, default=160)
+    p.add_argument("--rows", type=int, default=160)
+    p.add_argument("--cell", type=float, default=3.0, help="单元格边长（毫米）")
+    p.set_defaults(func=cmd_optic_capture)
+    p = op.add_parser("verify", help="仅凭 PNG 像素定位基准点、采样比特并重建校验方舟")
+    p.add_argument("path", help="PNG 扫描件目录")
+    p.add_argument("--ppm", type=float, default=2.0, help="每毫米像素数（需与采集一致）")
+    p.add_argument("--cols", type=int, default=160)
+    p.add_argument("--rows", type=int, default=160)
+    p.add_argument("--cell", type=float, default=3.0, help="单元格边长（毫米）")
+    p.add_argument("--plates", help="逗号分隔的指定 PNG 文件（默认读取目录下全部）")
+    p.add_argument("--text", action="store_true", help="输出人类可读的验收声明")
+    p.set_defaults(func=cmd_optic_verify)
 
     p = sub.add_parser("print", help="纸质方舟：生成可扫描二维码档案册")
     pp = p.add_subparsers(dest="print_cmd", required=True)
