@@ -32,6 +32,17 @@ jobs:
         run: |
           python -m ark anchor request genesis --text | grep -q "ARK-ANCHOR/1"
           python -m ark fork compare genesis/chronicle.json genesis/chronicle.json | grep -q '"identical": true'
+      - name: Verify showcase page stays self-contained
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          assert "人类知识永续方舟" in html
+          assert 'src="http' not in html and "src='http" not in html
+          assert '<link' not in html.lower()
+          assert 'reader.html' in html
+          print("Showcase page is self-contained:", len(html), "bytes")
+          PY
       - name: Verify the witness attestation
         run: python -m ark witness verify witness/genesis-attestation.json
       - name: Check reproducible Genesis Seal

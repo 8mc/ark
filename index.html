@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARK · 人类知识永续方舟</title>
+<meta name="description" content="ARK — 零依赖、离线优先、自验证、抗毁的人类知识永续基础设施。若所有服务器熄灭，人类文明仍应能在一台离线机器上被重新点亮。">
+<meta name="theme-color" content="#060a12">
+<style>
+  :root {
+    --bg: #060a12;
+    --bg-2: #0a1120;
+    --panel: rgba(255, 255, 255, 0.032);
+    --panel-2: rgba(255, 255, 255, 0.05);
+    --line: rgba(255, 255, 255, 0.085);
+    --line-gold: rgba(232, 184, 75, 0.28);
+    --ink: #e9eff7;
+    --ink-2: #c3cedd;
+    --muted: #8593a8;
+    --gold: #e8b84b;
+    --gold-2: #ffdc8a;
+    --cyan: #6fe3d0;
+    --violet: #a99bff;
+    --radius: 16px;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    --serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: rgba(232, 184, 75, 0.28); color: #fff; }
+  a { color: inherit; }
+  .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+  .mono { font-family: var(--mono); }
+
+  /* ---------- nav ---------- */
+  header.nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    background: rgba(6, 10, 18, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 20px; }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 650; letter-spacing: 0.14em; font-size: 0.92rem; }
+  .brand svg { width: 26px; height: 26px; flex: none; }
+  .brand small { font-weight: 400; color: var(--muted); letter-spacing: 0.06em; margin-left: 2px; }
+  nav.links { display: flex; align-items: center; gap: 28px; font-size: 0.88rem; }
+  nav.links a { color: var(--ink-2); text-decoration: none; transition: color .2s; }
+  nav.links a:hover { color: var(--gold-2); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    padding: 11px 20px; border-radius: 999px; text-decoration: none;
+    font-size: 0.9rem; font-weight: 600; letter-spacing: 0.02em;
+    border: 1px solid var(--line); color: var(--ink);
+    background: var(--panel); cursor: pointer; transition: transform .2s, border-color .2s, background .2s, box-shadow .2s;
+    font-family: inherit;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--line-gold); }
+  .btn.gold {
+    background: linear-gradient(135deg, #f0c35c, #d99a2b 62%, #c9861c);
+    color: #1b1305; border-color: transparent;
+    box-shadow: 0 8px 30px -10px rgba(232, 184, 75, 0.55);
+  }
+  .btn.gold:hover { box-shadow: 0 12px 36px -8px rgba(232, 184, 75, 0.7); }
+  .btn.small { padding: 8px 16px; font-size: 0.83rem; }
+  .nav-cta { display: flex; gap: 10px; align-items: center; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 120px 0 70px; overflow: hidden; }
+  #constellation { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(900px 520px at 78% 18%, rgba(232, 184, 75, 0.13), transparent 60%),
+      radial-gradient(760px 520px at 12% 72%, rgba(111, 227, 208, 0.07), transparent 62%),
+      linear-gradient(180deg, rgba(6, 10, 18, 0.1), rgba(6, 10, 18, 0.55) 70%, var(--bg));
+  }
+  .hero .wrap { position: relative; z-index: 2; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid var(--line-gold); border-radius: 999px;
+    padding: 7px 15px; background: rgba(232, 184, 75, 0.06);
+  }
+  .eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(2.7rem, 7.2vw, 5.6rem);
+    line-height: 1.08;
+    letter-spacing: 0.04em;
+    margin: 30px 0 14px;
+    background: linear-gradient(100deg, #fff7e2 8%, var(--gold-2) 46%, #c9912f 96%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .latin {
+    font-family: var(--mono); font-size: clamp(0.72rem, 1.5vw, 0.9rem);
+    letter-spacing: 0.42em; color: var(--muted); text-transform: uppercase; margin-bottom: 30px;
+  }
+  .lead { max-width: 640px; font-size: clamp(1rem, 1.6vw, 1.16rem); color: var(--ink-2); margin: 0 0 32px; }
+  .lead strong { color: var(--ink); font-weight: 600; }
+  .seal-box {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+    border: 1px solid var(--line); border-left: 2px solid var(--gold);
+    background: linear-gradient(90deg, rgba(232, 184, 75, 0.07), rgba(255, 255, 255, 0.02));
+    border-radius: 10px; padding: 12px 16px; max-width: 760px; margin-bottom: 30px;
+  }
+  .seal-box .lbl { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.2em; color: var(--muted); }
+  .seal-box code { font-family: var(--mono); font-size: 0.78rem; color: var(--gold-2); word-break: break-all; flex: 1 1 380px; }
+  .copy-btn {
+    font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em;
+    padding: 5px 11px; border-radius: 6px; border: 1px solid var(--line-gold);
+    background: transparent; color: var(--gold); cursor: pointer; transition: background .2s, color .2s;
+  }
+  .copy-btn:hover { background: rgba(232, 184, 75, 0.14); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 56px; }
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-top: 1px solid var(--line); max-width: 920px; }
+  .stat { padding: 20px 20px 6px 0; }
+  .stat + .stat { padding-left: 22px; border-left: 1px solid var(--line); }
+  .stat b { display: block; font-family: var(--mono); font-weight: 500; font-size: clamp(1.4rem, 2.6vw, 2.05rem); color: var(--ink); letter-spacing: -0.02em; }
+  .stat b em { font-style: normal; color: var(--gold); }
+  .stat span { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; }
+
+  /* ---------- sections ---------- */
+  section { position: relative; padding: 104px 0; }
+  .sec-head { max-width: 760px; margin-bottom: 52px; }
+  .sec-tag { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.26em; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 14px; }
+  h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.8rem, 3.6vw, 2.7rem); line-height: 1.22; letter-spacing: 0.02em; margin: 0 0 16px; }
+  .sec-head p { color: var(--muted); font-size: 1rem; margin: 0; }
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--line) 12%, var(--line) 88%, transparent); }
+
+  /* manifesto */
+  .manifesto { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+  blockquote.big {
+    margin: 0; font-family: var(--serif); font-size: clamp(1.35rem, 2.7vw, 2rem); line-height: 1.55;
+    color: var(--ink); position: relative; padding-left: 26px;
+  }
+  blockquote.big::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--gold), transparent); }
+  blockquote.big em { font-style: normal; color: var(--gold-2); }
+  .decay { display: grid; gap: 12px; }
+  .decay-item { display: flex; gap: 14px; align-items: flex-start; padding: 15px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .decay-item .dot { width: 7px; height: 7px; margin-top: 8px; border-radius: 50%; flex: none; background: #ff7d6b; box-shadow: 0 0 10px rgba(255, 125, 107, .7); }
+  .decay-item b { display: block; font-size: 0.92rem; font-weight: 600; }
+  .decay-item span { font-size: 0.82rem; color: var(--muted); }
+  .decay-answer { grid-column: 1 / -1; padding: 18px 22px; border: 1px dashed var(--line-gold); border-radius: 12px; color: var(--ink-2); font-size: 0.95rem; background: rgba(232, 184, 75, 0.04); }
+  .decay-answer strong { color: var(--gold-2); }
+
+  /* capabilities */
+  .grid-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    position: relative; padding: 26px 24px 22px; border: 1px solid var(--line); border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.042), rgba(255, 255, 255, 0.014));
+    overflow: hidden; transition: transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s, background .3s;
+  }
+  .card::after {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232, 184, 75, .55), transparent);
+    opacity: 0; transition: opacity .3s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: rgba(232, 184, 75, 0.3); }
+  .card:hover::after { opacity: 1; }
+  .glyph {
+    width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center;
+    border: 1px solid var(--line-gold); background: rgba(232, 184, 75, 0.07); margin-bottom: 18px;
+  }
+  .glyph svg { width: 22px; height: 22px; stroke: var(--gold-2); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { margin: 0 0 8px; font-size: 1.04rem; font-weight: 650; letter-spacing: 0.01em; }
+  .card p { margin: 0 0 14px; color: var(--muted); font-size: 0.86rem; line-height: 1.68; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 5px; border: 1px solid var(--line); color: var(--ink-2); background: rgba(255,255,255,.025); }
+  .tag.gold { border-color: var(--line-gold); color: var(--gold); }
+
+  /* shard demo */
+  .demo-wrap { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 22px; align-items: stretch; }
+  .panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 28px; }
+  .shard-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; margin: 8px 0 22px; }
+  .shard {
+    aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--line-gold);
+    background: linear-gradient(150deg, rgba(232, 184, 75, .2), rgba(232, 184, 75, .05));
+    display: grid; place-items: center; font-family: var(--mono); font-size: 0.76rem; color: var(--gold-2);
+    cursor: pointer; user-select: none; transition: all .22s; position: relative;
+  }
+  .shard:hover { transform: translateY(-2px); border-color: var(--gold); }
+  .shard.lost {
+    background: repeating-linear-gradient(135deg, rgba(255, 125, 107, .12) 0 6px, rgba(255, 125, 107, .03) 6px 12px);
+    border-color: rgba(255, 125, 107, .35); color: #ff9b8e; text-decoration: line-through;
+  }
+  .shard.lost::after { content: "×"; position: absolute; font-size: 1.1rem; opacity: .8; }
+  .shard.lost span { opacity: .25; }
+  .demo-status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .verdict { display: inline-flex; align-items: center; gap: 9px; font-size: 0.9rem; font-weight: 600; padding: 9px 15px; border-radius: 9px; border: 1px solid rgba(111, 227, 208, .3); color: var(--cyan); background: rgba(111, 227, 208, .06); }
+  .verdict.bad { border-color: rgba(255, 125, 107, .35); color: #ff9b8e; background: rgba(255, 125, 107, .07); }
+  .verdict .pulse { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; }
+  .demo-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .demo-side h3 { margin: 0 0 14px; font-size: 1.15rem; }
+  .demo-side p { color: var(--muted); font-size: 0.88rem; margin: 0 0 14px; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 0.82rem; margin: 18px 0 22px; }
+  .kv dt { color: var(--muted); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; }
+  .kv dd { margin: 0; color: var(--ink-2); font-family: var(--mono); font-size: 0.78rem; word-break: break-all; }
+
+  /* architecture */
+  .layers { display: grid; gap: 12px; }
+  .layer {
+    display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: center;
+    padding: 20px 24px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel);
+    transition: border-color .25s, background .25s;
+  }
+  .layer:hover { border-color: var(--line-gold); background: var(--panel-2); }
+  .layer .name { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.14em; color: var(--gold); text-transform: uppercase; }
+  .layer .name small { display: block; color: var(--muted); letter-spacing: 0.04em; font-size: 0.72rem; margin-top: 4px; text-transform: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 0.8rem; padding: 6px 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); color: var(--ink-2); }
+  .chip.accent { border-color: rgba(111, 227, 208, .3); color: var(--cyan); background: rgba(111, 227, 208, .05); }
+  .layer-arrow { text-align: center; color: rgba(232, 184, 75, .45); font-size: 0.85rem; line-height: 1; margin: -4px 0; }
+
+  /* timeline */
+  .timeline { position: relative; display: grid; gap: 0; }
+  .timeline::before { content: ""; position: absolute; left: 15px; top: 12px; bottom: 12px; width: 1px; background: linear-gradient(var(--gold), var(--line) 40%, transparent); }
+  .tl-item { position: relative; padding: 0 0 40px 54px; }
+  .tl-item:last-child { padding-bottom: 4px; }
+  .tl-dot { position: absolute; left: 9px; top: 6px; width: 13px; height: 13px; border-radius: 50%; background: var(--bg); border: 2px solid var(--gold); }
+  .tl-item.current .tl-dot { background: var(--gold); box-shadow: 0 0 0 5px rgba(232, 184, 75, .15), 0 0 18px rgba(232, 184, 75, .7); }
+  .tl-meta { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+  .tl-meta b { color: var(--gold); font-weight: 500; }
+  .tl-item h3 { margin: 0 0 8px; font-size: 1.22rem; font-weight: 650; }
+  .tl-item p { margin: 0; color: var(--muted); font-size: 0.9rem; max-width: 780px; }
+  .tl-item p .hl { color: var(--ink-2); }
+  .now-badge { display: inline-block; margin-left: 10px; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.1em; color: #1b1305; background: var(--gold); padding: 2px 8px; border-radius: 4px; vertical-align: 2px; }
+
+  /* roadmap */
+  .road-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .road {
+    display: flex; gap: 16px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 13px;
+    background: var(--panel); transition: border-color .25s, transform .25s;
+  }
+  .road:hover { border-color: rgba(169, 155, 255, .35); transform: translateX(3px); }
+  .road .idx { font-family: var(--mono); font-size: 0.72rem; color: var(--violet); padding-top: 3px; }
+  .road b { display: block; font-size: 0.96rem; font-weight: 600; margin-bottom: 4px; }
+  .road span { font-size: 0.83rem; color: var(--muted); }
+  .road .tag { margin-left: 6px; vertical-align: 1px; }
+  .road-cta { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; color: var(--muted); font-size: 0.86rem; }
+
+  /* terminal */
+  .terminal {
+    border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    background: #070c15; box-shadow: 0 30px 80px -40px rgba(0, 0, 0, .8);
+  }
+  .term-bar { display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.02); }
+  .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .14); }
+  .term-bar i:nth-child(1) { background: #ff6159; } .term-bar i:nth-child(2) { background: #ffbd2e; } .term-bar i:nth-child(3) { background: #28c840; }
+  .term-bar span { margin-left: 10px; font-family: var(--mono); font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; }
+  .terminal pre { margin: 0; padding: 24px 26px; overflow-x: auto; font-family: var(--mono); font-size: 0.83rem; line-height: 1.9; color: #c8d3e3; }
+  .terminal .c { color: #5d6b80; }
+  .terminal .k { color: var(--gold-2); }
+  .terminal .g { color: var(--cyan); }
+
+  /* footer */
+  footer { border-top: 1px solid var(--line); padding: 46px 0 54px; background: linear-gradient(180deg, transparent, rgba(232, 184, 75, .03)); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: flex-start; }
+  .foot-brand { max-width: 420px; }
+  .foot-brand p { color: var(--muted); font-size: 0.84rem; margin: 12px 0 0; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 12px 26px; font-size: 0.86rem; }
+  .foot-links a { color: var(--ink-2); text-decoration: none; }
+  .foot-links a:hover { color: var(--gold-2); }
+  .foot-meta { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 0.7rem; color: var(--muted); letter-spacing: 0.06em; }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    * { animation: none !important; }
+  }
+
+  /* responsive */
+  @media (max-width: 960px) {
+    nav.links { display: none; }
+    .manifesto { grid-template-columns: 1fr; gap: 30px; }
+    .grid-cards { grid-template-columns: repeat(2, 1fr); }
+    .demo-wrap { grid-template-columns: 1fr; }
+    .road-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(3, 1fr); row-gap: 14px; }
+    .stat:nth-child(4) { padding-left: 0; border-left: none; }
+  }
+  @media (max-width: 640px) {
+    .wrap { width: calc(100% - 36px); }
+    section { padding: 76px 0; }
+    .grid-cards { grid-template-columns: 1fr; }
+    .shard-grid { grid-template-columns: repeat(4, 1fr); }
+    .layer { grid-template-columns: 1fr; gap: 10px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(odd) { padding-left: 0; border-left: none; }
+    .stat:nth-child(4) { padding-left: 22px; border-left: 1px solid var(--line); }
+    .nav-cta .btn.small { display: none; }
+    .hero-actions .btn { flex: 1 1 auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="ARK 首页">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="14.5" fill="none" stroke="#e8b84b" stroke-opacity=".35"/>
+        <path d="M16 5.5 25.5 25h-4.1l-1.9-4.3h-7L10.6 25H6.5L16 5.5Zm0 7.1-2.4 5.5h4.8L16 12.6Z" fill="#e8b84b"/>
+      </svg>
+      ARK <small>方舟</small>
+    </a>
+    <nav class="links" aria-label="主导航">
+      <a href="#manifesto">缘起</a>
+      <a href="#abilities">能力</a>
+      <a href="#verify">亲手验证</a>
+      <a href="#architecture">架构</a>
+      <a href="#epochs">纪元</a>
+      <a href="#roadmap">路线图</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn small" href="https://github.com/8mc/ark" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn gold small" href="reader.html">打开星图</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <canvas id="constellation" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="eyebrow"><i></i> 8MC · ARK / PROMETHEUS · GENESIS 2026-12-28</span>
+      <h1>人类知识永续方舟</h1>
+      <div class="latin">The Perennial Knowledge Ark</div>
+      <p class="lead">
+        <strong>若所有服务器熄灭，人类文明仍应能在一台离线机器上被重新点亮。</strong><br>
+        一套零依赖、离线优先、自验证、抗毁的文明存档基础设施——它自己证明自己没有说谎，也可以在大半损毁后完整复原。
+      </p>
+      <div class="seal-box">
+        <span class="lbl">创世封印 · GENESIS SEAL</span>
+        <code id="seal-text">ark1:6aab892e77a227e597ef17820afdc7245e039fd544ef6df0cd005b4d4799c01f</code>
+        <button class="copy-btn" id="copy-seal" type="button">复制</button>
+      </div>
+      <div class="hero-actions">
+        <a class="btn gold" href="reader.html">打开离线星图
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg>
+        </a>
+        <a class="btn" href="https://github.com/8mc/ark" target="_blank" rel="noopener">查看源码</a>
+        <a class="btn" href="https://github.com/8mc/ark/releases" target="_blank" rel="noopener">发布版本</a>
+      </div>
+      <div class="stats" aria-label="核心数据">
+        <div class="stat"><b>54</b><span>篇原创典籍 · 中英双语</span></div>
+        <div class="stat"><b>16<em>→</em>10</b><span>纠删分片 · 10 枚即可复原</span></div>
+        <div class="stat"><b>83</b><span>项单元测试 · 全绿</span></div>
+        <div class="stat"><b>0</b><span>外部依赖 · 离线自足</span></div>
+        <div class="stat"><b>3</b><span>种独立语言自举验证</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- MANIFESTO -->
+  <section id="manifesto">
+    <div class="wrap">
+      <div class="manifesto reveal">
+        <div>
+          <span class="sec-tag">01 / 缘起 · Why</span>
+          <blockquote class="big">
+            人类把记忆托付给云，把历史托付给链接，把知识托付给随时可能关停的平台。纸可存千年，而数字档案却可能在三十年内化为乌有——这被称为<em>「数字黑暗时代」</em>。
+          </blockquote>
+        </div>
+        <div class="decay">
+          <div class="decay-item"><i class="dot"></i><div><b>介质会衰减</b><span>磁盘、闪存与磁带都有物理寿命。</span></div></div>
+          <div class="decay-item"><i class="dot"></i><div><b>格式会过时</b><span>能打开它的软件，比文件本身先消失。</span></div></div>
+          <div class="decay-item"><i class="dot"></i><div><b>机构会关停</b><span>服务下线，链接腐烂，账号沉默。</span></div></div>
+        </div>
+        <div class="decay-answer reveal">
+          ARK 不是又一个知识库应用，而是对这个问题的工程回答：<strong>内容寻址</strong>让每个字节自己证明身份；<strong>纠删码</strong>让大半损毁后仍可复原；<strong>哈希锁链与外部锚定</strong>让历史无法被悄悄重写；<strong>纸、蚀刻金属与自举解码器</strong>让文明不必依赖任何一家公司或任何一种语言存活。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABILITIES -->
+  <section id="abilities">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">02 / 能力 · What it does</span>
+        <h2>九根支柱，撑起一座可以自证的文明方舟</h2>
+        <p>全部算法从零手写，只使用标准库、浏览器原生 API、C99 与 Rust 标准库（零 crates）。</p>
+      </div>
+      <div class="grid-cards">
+        <article class="card reveal">
+          <div class="glyph"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13"/><circle cx="18.5" cy="12" r="1.6"/><path d="M18.5 16.8v1.7"/></svg></div>
+          <h3>内容寻址</h3>
+          <p>BLAKE2b-256 + 不可变 Merkle DAG。一个字节的改变就改变身份，不再依赖路径与服务器。</p>
+          <div class="tags"><span class="tag">BLAKE2b-256</span><span class="tag">CAS</span><span class="tag">Merkle DAG</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="glyph"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><path d="M17 13.5v7M13.5 17h7"/></svg></div>
+          <h3>抗毁分片</h3>
+          <p>GF(2⁸) 上的 Cauchy Reed-Solomon 纠删码：16 枚分片中任意 10 枚即可完整还原，容忍 6 枚彻底损毁。</p>
+          <div class="tags"><span class="tag gold">16 → 10</span><span class="tag">GF(2⁸)</span><span class="tag">MDS</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="glyph"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg></div>
+          <h3>时间链与分叉收敛</h3>
+          <p>哈希锁链的纪元账本；两份合法历史冲突时，按「最长链优先、同高首个分歧哈希决胜」独立收敛，败方留作证据。</p>
+          <div class="tags"><span class="tag">Chronicle</span><span class="tag">ARK-CONVERGENCE/1</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.3"/><path d="M12 7.3V21M12 11H7.5a2 2 0 0 1-2-2V8M12 15H16.5a2 2 0 0 0 2-2V8"/></svg></div>
+          <h3>外部时间锚定</h3>
+          <p>把封印摘要交给方舟之外的世界作证：RFC 6962 透明日志、Bitcoin 风格区块、Ed25519 外部声明，回执全部离线可验。</p>
+          <div class="tags"><span class="tag">ARK-ANCHOR/1</span><span class="tag">RFC 6962</span><span class="tag">Ed25519</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="glyph"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="3.6"/><path d="M10.6 12.4 19 4M16 7l3 3M13.5 9.5l2.6 2.6"/></svg></div>
+          <h3>见证与阈值多签</h3>
+          <p>纯 Python 手写 RFC 8032 Ed25519（通过官方测试向量），M-of-N 阈值声明为封印附加独立见证，但不构成单点依赖。</p>
+          <div class="tags"><span class="tag">RFC 8032</span><span class="tag">2-of-3</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="glyph"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6" height="6"/><rect x="14.5" y="3.5" width="6" height="6"/><rect x="9" y="14.5" width="6" height="6"/><path d="M9 9h6M6.5 9.5v2.5h11V9.5M12 12v2.5"/></svg></div>
+          <h3>物理介质方舟</h3>
+          <p>从零实现 ISO/IEC 18004 QR 编码器，把分片编成 48 页 A4 二维码档案册；ARK-ETCH/1 以毫米级点阵生成 48 张金属／胶片蚀刻板，只凭几何回读。</p>
+          <div class="tags"><span class="tag">QR Model 2</span><span class="tag">ARK-ETCH/1</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 4 5.4 4 8.5s-1.4 6.1-4 8.5c-2.6-2.4-4-5.4-4-8.5s1.4-6.1 4-8.5Z"/></svg></div>
+          <h3>多语平行典籍</h3>
+          <p>48 篇创世典籍英文全译，每篇以原文 CID、源纪元与文献表互锚，整部语料另有独立封印；改动任一字即破封。</p>
+          <div class="tags"><span class="tag">中文 48 + ECHO 6</span><span class="tag">English 48</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="glyph"><svg viewBox="0 0 24 24"><path d="M5 8l3-3 3 3-3 3-3-3ZM5 16l3-3 3 3-3 3-3-3ZM14 8h5M14 16h5"/><path d="M11 8h3"/></svg></div>
+          <h3>C / Rust 自举验证器</h3>
+          <p>两份零依赖的手写 BLAKE2b-256 与 Cauchy RS 解码器。数十年后仅凭一个编译器，也能从任意 10 枚分片重建并校验创世档案。</p>
+          <div class="tags"><span class="tag">C99</span><span class="tag">Rust</span><span class="tag">零 crates</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="glyph"><svg viewBox="0 0 24 24"><path d="m12 3 2.4 6.1L20.5 9l-4.7 4.2 1.6 6.3L12 16l-5.4 3.5 1.6-6.3L3.5 9l6.1.1L12 3Z"/></svg></div>
+          <h3>单文件离线星图</h3>
+          <p>双击 reader.html 即可在浏览器中阅读全部典籍、漫游知识图谱，并在页面内真实执行 GF(2⁸) 解码与校验——零 CDN、零外链。</p>
+          <div class="tags"><span class="tag">零外链</span><span class="tag">浏览器端 RS 解码</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHARD DEMO -->
+  <section id="verify">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">03 / 亲手验证 · Trial by destruction</span>
+        <h2>毁掉任意 6 枚，档案仍能一字不差地复原</h2>
+        <p>这不是容错策略，而是 Cauchy MDS 矩阵的数学性质：生成矩阵的任意 10 行都构成可逆矩阵。</p>
+      </div>
+      <div class="demo-wrap reveal">
+        <div class="panel">
+          <div class="shard-grid" id="shard-grid" aria-label="16 枚分片示意"></div>
+          <div class="demo-status">
+            <div class="verdict" id="verdict" role="status" aria-live="polite"><span class="pulse"></span><span id="verdict-text">16 / 16 枚分片完好 · 可完整重建</span></div>
+            <div class="demo-actions">
+              <button class="btn small" id="break-random" type="button">随机损毁 6 枚</button>
+              <button class="btn small" id="break-more" type="button">再毁 1 枚</button>
+              <button class="btn small" id="restore-all" type="button">全部复原</button>
+            </div>
+          </div>
+          <p style="margin:18px 0 0;color:var(--muted);font-size:.8rem;">数学模型示意：点击任意方块可切换「损毁」。真实的逐字节重建请到星图「封印与抗毁」页签操作。</p>
+        </div>
+        <div class="panel demo-side">
+          <h3>为什么 10 枚就够？</h3>
+          <p>原始载荷被切成 10 个数据块，再由 Cauchy 矩阵生成 6 个校验块。任意 10 枚分片对应的 10×10 子矩阵都唯一可逆，经 GF(2⁸) 高斯-约当消元即可还原全部原始数据。</p>
+          <dl class="kv">
+            <dt>原始载荷</dt><dd>69,536 字节</dd>
+            <dt>数据 / 校验</dt><dd>10 / 6（k=10, n=16）</dd>
+            <dt>有限域</dt><dd>GF(2⁸) · 0x11D</dd>
+            <dt>分片自描述</dt><dd>索引 · k · n · 长度 · 摘要</dd>
+          </dl>
+          <a class="btn gold" href="reader.html" style="width:100%;">在星图中执行真实解码 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section id="architecture">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">04 / 架构 · Layers without dependencies</span>
+        <h2>自下而上五层，任何一层都可以独立核验</h2>
+        <p>每一层只依赖它下面的层；没有任何一层需要向远程服务器请求许可。</p>
+      </div>
+      <div class="layers reveal">
+        <div class="layer">
+          <div class="name">呈现层<small>Presentation</small></div>
+          <div class="chips"><span class="chip accent">reader.html 离线星图</span><span class="chip">中英双语切换</span><span class="chip">力导向知识图谱</span><span class="chip">浏览器端真实 RS 解码</span></div>
+        </div>
+        <div class="layer-arrow">↓</div>
+        <div class="layer">
+          <div class="name">时间层<small>Time &amp; Trust</small></div>
+          <div class="chips"><span class="chip accent">Chronicle 哈希锁链</span><span class="chip">增量纪元子卷</span><span class="chip">Ed25519 阈值见证</span><span class="chip">外部锚定回执</span><span class="chip">分叉收敛协议</span></div>
+        </div>
+        <div class="layer-arrow">↓</div>
+        <div class="layer">
+          <div class="name">知识层<small>Knowledge</small></div>
+          <div class="chips"><span class="chip accent">54 篇典籍（含 ECHO）</span><span class="chip">75 节点 · 149 条证据联结</span><span class="chip">BM25 + TF-IDF 离线检索</span><span class="chip">48 篇英文平行语料</span></div>
+        </div>
+        <div class="layer-arrow">↓</div>
+        <div class="layer">
+          <div class="name">抗毁层<small>Durability</small></div>
+          <div class="chips"><span class="chip accent">BLAKE2b CAS + Merkle DAG</span><span class="chip">Merkle 包含性证明</span><span class="chip">Cauchy RS 16 → 10</span><span class="chip">确定性可复现封印</span></div>
+        </div>
+        <div class="layer-arrow">↓</div>
+        <div class="layer">
+          <div class="name">介质与自举层<small>Physical &amp; Bootstrap</small></div>
+          <div class="chips"><span class="chip accent">ISO/IEC 18004 QR 编码器</span><span class="chip">ARK-ETCH/1 蚀刻板</span><span class="chip">C99 自举器</span><span class="chip">Rust 自举器</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EPOCHS -->
+  <section id="epochs">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">05 / 纪元 · A chronicle of epochs</span>
+        <h2>一座方舟的完成，不是终点，而是第一次启航</h2>
+        <p>每一次进化都在既有的时间链上追加新纪元，而创世封印永远不变。</p>
+      </div>
+      <div class="timeline reveal">
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-meta"><b>纪元 I · 创世</b> · 2026-12-28 · v1.0.0</div>
+          <h3>把文明封进一枚哈希</h3>
+          <p><span class="hl">48 篇原创典籍、75 个概念节点、149 条带证据的联结。</span>BLAKE2b 内容寻址、Merkle 包含性证明、GF(2⁸) Cauchy RS、哈希锁链、中文 BM25 检索，以及第一版零外链离线星图。</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-meta"><b>纪元 II · 广纳与见证</b> · v2.0.0</div>
+          <h3>向物理世界与独立见证人延伸</h3>
+          <p>增量纪元子卷让历史可以继续生长而不改写创世；<span class="hl">纯 Python RFC 8032 Ed25519</span> 与 2/3 阈值见证声明；从零实现 ISO/IEC 18004 QR 编码器并排出 48 页 A4 纸质档案册；C99 自举验证器。</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-meta"><b>纪元 III · 多语与自举</b> · v3.0.0</div>
+          <h3>不只属于一种语言，也不只属于一种语言实现</h3>
+          <p>48 篇典籍英文全译并以 CID 互锚，独立语料封印；ECHO · 回声 6 篇元典挂接为第二纪元；<span class="hl">零 crates 的 Rust 自举器</span>与 C 版逐字节一致；ARK-ETCH/1 金属／胶片蚀刻蓝图与纯几何回读闭环。</p>
+        </div>
+        <div class="tl-item current">
+          <span class="tl-dot"></span>
+          <div class="tl-meta"><b>纪元 IV · 见证与扩散</b> · v4.0.0 <span class="now-badge">当前 · 进行中</span></div>
+          <h3>回答时间与分歧</h3>
+          <p><span class="hl">ARK-ANCHOR/1</span>：RFC 6962 透明日志、Bitcoin 风格区块、Ed25519 外部声明三类时间锚定回执，全部离线可验。<span class="hl">ARK-CONVERGENCE/1</span>：两条都合法的历史冲突时，最长链优先、同高首个分歧哈希决胜，败方历史保留为 <code class="mono">orphans</code> 证据。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">06 / 路线图 · Where the ark sails next</span>
+        <h2>路线图只增不减：每一次进化，都要种下更远的问题</h2>
+        <p>已完成两项，就再写下三条新的创想。以下是正在航向的方向节选。</p>
+      </div>
+      <div class="road-grid reveal">
+        <div class="road"><div class="idx">01</div><div><b>更长的见证：哈希基签名<span class="tag gold">创想</span></b><span>Ed25519 之外，从零实现 Lamport / Winternitz 一次性签名——只依赖哈希函数，不惧量子计算机，也不惧曲线参数被遗忘。</span></div></div>
+        <div class="road"><div class="idx">02</div><div><b>DNA 存储编解码<span class="tag gold">创想</span></b><span>把分片映射为 A/C/G/T 碱基序列，加入替换纠错与 GC 平衡约束，让方舟的字节有朝一日能写进生命本身。</span></div></div>
+        <div class="road"><div class="idx">03</div><div><b>联邦式方舟星系<span class="tag gold">创想</span></b><span>多座独立方舟互相锚定、交叉见证，并支持跨方舟引用与合并，形成不依赖单点的知识星座。</span></div></div>
+        <div class="road"><div class="idx">04</div><div><b>JavaScript 与 Forth 最小自举器<span class="tag gold">创想</span></b><span>让浏览器和一台只有 Forth 解释器的旧机器，同样能重建并校验创世档案，完成四方交叉验证。</span></div></div>
+        <div class="road"><div class="idx">05</div><div><b>文明仪表盘<span class="tag gold">创想</span></b><span>追踪知识覆盖盲区、典籍引用衰减与语种不平衡，把「我们还缺什么」变成可以持续回答的问题。</span></div></div>
+        <div class="road"><div class="idx">06</div><div><b>跨纪元统一知识图谱<span class="tag gold">创想</span></b><span>把 ECHO 与后续纪元的节点并入同一张星图与 PageRank，并支持基于证据链的可解释多跳问答与矛盾检测。</span></div></div>
+      </div>
+      <div class="road-cta reveal">
+        <a class="btn" href="https://github.com/8mc/ark/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener">阅读完整路线图</a>
+        <span>以及：星际信标广播编码 · 铅笔与纸可验校验和 · 声学档案 · 方舟自述的千字铭文……</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERMINAL -->
+  <section id="terminal">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">07 / 五分钟 · Verify it yourself</span>
+        <h2>不要相信这页文字——运行它</h2>
+        <p>克隆仓库，不需要安装任何东西，用 Python 3.10+ 即可完成一次独立验证。</p>
+      </div>
+      <div class="terminal reveal">
+        <div class="term-bar"><i></i><i></i><i></i><span>ark — verification session</span></div>
+        <pre><span class="c"># 1. 校验整座创世方舟：CAS、Merkle、时间链、封印、分片恢复、子纪元、语料</span>
+<span class="k">python3</span> -m ark verify genesis
+
+<span class="c"># 2. 从任意 10 枚分片重建并验证 69,536 字节载荷</span>
+<span class="k">python3</span> -m ark restore genesis --keep 0,2,4,6,8,10,12,14,15,1
+
+<span class="c"># 3. 校验英文平行语料与阈值见证声明</span>
+<span class="k">python3</span> -m ark corpus verify genesis
+<span class="k">python3</span> -m ark witness verify witness/genesis-attestation.json
+
+<span class="c"># 4. 生成外部时间锚定启事，并用零依赖 C 自举器重建创世摘要</span>
+<span class="k">python3</span> -m ark anchor request genesis --text
+<span class="k">gcc</span> -O2 -std=c99 -o /tmp/ark_bootstrap bootstrap/ark_bootstrap.c
+<span class="g">./ark_bootstrap … → SEAL VERIFIED</span>
+
+<span class="c"># 5. 重新铸造一枚完全相同的创世方舟（封印应逐字节一致）</span>
+<span class="k">python3</span> -m ark seal /tmp/my-ark --genesis</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <a class="brand" href="#top">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="14.5" fill="none" stroke="#e8b84b" stroke-opacity=".35"/>
+            <path d="M16 5.5 25.5 25h-4.1l-1.9-4.3h-7L10.6 25H6.5L16 5.5Zm0 7.1-2.4 5.5h4.8L16 12.6Z" fill="#e8b84b"/>
+          </svg>
+          ARK · 人类知识永续方舟
+        </a>
+        <p>我们无法保证服务器永在，但可以让真相在被重新读出时，自己证明自己。</p>
+      </div>
+      <div class="foot-links">
+        <a href="reader.html">离线星图</a>
+        <a href="https://github.com/8mc/ark" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://github.com/8mc/ark/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener">路线图</a>
+        <a href="https://github.com/8mc/ark/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">架构文档</a>
+        <a href="https://github.com/8mc/ark/releases" target="_blank" rel="noopener">发布版本</a>
+        <a href="https://github.com/8mc/ark/issues" target="_blank" rel="noopener">议题</a>
+      </div>
+    </div>
+    <div class="foot-meta">
+      <span>MIT LICENSE · 自由复制 · 自由保存 · 自由重建</span>
+      <span>8MC · ARK/PROMETHEUS · 2026-12-28</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- hero constellation ---------- */
+  var canvas = document.getElementById("constellation");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (canvas && canvas.getContext) {
+    var ctx = canvas.getContext("2d");
+    var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+    var nodes = [], raf = null, visible = true, seed = 20261228;
+    function rand() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+    function resize() {
+      var box = canvas.parentElement.getBoundingClientRect();
+      W = box.width; H = box.height;
+      canvas.width = Math.floor(W * DPR); canvas.height = Math.floor(H * DPR);
+      canvas.style.width = W + "px"; canvas.style.height = H + "px";
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      var target = Math.max(34, Math.min(80, Math.floor(W * H / 17000)));
+      nodes = [];
+      seed = 20261228;
+      for (var i = 0; i < target; i++) {
+        nodes.push({
+          x: rand() * W, y: rand() * H,
+          vx: (rand() - 0.5) * 0.16, vy: (rand() - 0.5) * 0.16,
+          r: 0.7 + rand() * 1.5, a: 0.25 + rand() * 0.5, gold: rand() < 0.3
+        });
+      }
+    }
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      var i, j, a, b, dx, dy, d, lim = Math.min(170, Math.max(110, W / 9));
+      for (i = 0; i < nodes.length; i++) {
+        a = nodes[i];
+        if (!reduced) {
+          a.x += a.vx; a.y += a.vy;
+          if (a.x < -10) a.x = W + 10; if (a.x > W + 10) a.x = -10;
+          if (a.y < -10) a.y = H + 10; if (a.y > H + 10) a.y = -10;
+        }
+        for (j = i + 1; j < nodes.length; j++) {
+          b = nodes[j]; dx = a.x - b.x; dy = a.y - b.y; d = Math.sqrt(dx * dx + dy * dy);
+          if (d < lim) {
+            ctx.strokeStyle = "rgba(232,184,75," + (0.12 * (1 - d / lim)).toFixed(3) + ")";
+            ctx.lineWidth = 0.6;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+      }
+      for (i = 0; i < nodes.length; i++) {
+        a = nodes[i];
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = a.gold ? "rgba(255,220,138," + a.a + ")" : "rgba(180,200,230," + (a.a * 0.65) + ")";
+        ctx.fill();
+      }
+      if (!reduced && visible) raf = window.requestAnimationFrame(draw);
+    }
+    resize(); draw();
+    var rt = null;
+    window.addEventListener("resize", function () {
+      window.clearTimeout(rt);
+      rt = window.setTimeout(function () { resize(); if (reduced) draw(); }, 150);
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible && !reduced) { if (raf) cancelAnimationFrame(raf); draw(); }
+      }, { threshold: 0.02 }).observe(canvas);
+    }
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduced) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------- copy seal ---------- */
+  var copyBtn = document.getElementById("copy-seal");
+  if (copyBtn && navigator.clipboard) {
+    copyBtn.addEventListener("click", function () {
+      var text = document.getElementById("seal-text").textContent.trim();
+      navigator.clipboard.writeText(text).then(function () {
+        var old = copyBtn.textContent;
+        copyBtn.textContent = "已复制";
+        window.setTimeout(function () { copyBtn.textContent = old; }, 1600);
+      }).catch(function () {});
+    });
+  }
+
+  /* ---------- shard destruction demo ---------- */
+  var grid = document.getElementById("shard-grid");
+  var verdict = document.getElementById("verdict");
+  var verdictText = document.getElementById("verdict-text");
+  var lost = new Set();
+  var TOTAL = 16, NEED = 10;
+
+  function render() {
+    if (!grid) return;
+    grid.innerHTML = "";
+    for (var i = 0; i < TOTAL; i++) {
+      var el = document.createElement("button");
+      el.type = "button";
+      el.className = "shard" + (lost.has(i) ? " lost" : "");
+      el.setAttribute("aria-label", "分片 " + i + (lost.has(i) ? " 已损毁，点击恢复" : " 完好，点击损毁"));
+      el.setAttribute("aria-pressed", lost.has(i) ? "true" : "false");
+      var s = document.createElement("span");
+      s.textContent = String(i).padStart(2, "0");
+      el.appendChild(s);
+      (function (idx) {
+        el.addEventListener("click", function () {
+          if (lost.has(idx)) lost.delete(idx); else lost.add(idx);
+          render();
+        });
+      })(i);
+      grid.appendChild(el);
+    }
+    var alive = TOTAL - lost.size;
+    if (alive >= NEED) {
+      verdict.classList.remove("bad");
+      verdictText.textContent = alive + " / 16 枚存活 · 仍可完整重建（需 " + NEED + " 枚）";
+    } else {
+      verdict.classList.add("bad");
+      verdictText.textContent = alive + " / 16 枚存活 · 低于 MDS 阈值，信息论上不可复原";
+    }
+  }
+  function loseRandom(n) {
+    var aliveIdx = [];
+    for (var i = 0; i < TOTAL; i++) if (!lost.has(i)) aliveIdx.push(i);
+    for (var k = 0; k < n && aliveIdx.length; k++) {
+      var j = Math.floor(Math.random() * aliveIdx.length);
+      lost.add(aliveIdx.splice(j, 1)[0]);
+    }
+    render();
+  }
+  var rb = document.getElementById("break-random");
+  var rm = document.getElementById("break-more");
+  var ra = document.getElementById("restore-all");
+  if (rb) rb.addEventListener("click", function () { lost.clear(); loseRandom(6); });
+  if (rm) rm.addEventListener("click", function () {
+    var aliveIdx = [];
+    for (var i = 0; i < TOTAL; i++) if (!lost.has(i)) aliveIdx.push(i);
+    if (aliveIdx.length) { lost.add(aliveIdx[Math.floor(Math.random() * aliveIdx.length)]); render(); }
+  });
+  if (ra) ra.addEventListener("click", function () { lost.clear(); render(); });
+  render();
+})();
+</script>
+</body>
+</html>
