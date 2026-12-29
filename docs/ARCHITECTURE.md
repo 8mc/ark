@@ -25,6 +25,8 @@
 | 物理层 | `ark/core/qr.py`, `ark/print.py`, `ark/etch.py` | ISO/IEC 18004 QR 编码器、纸质档案册与金属/胶片蚀刻蓝图 |
 | 多语层 | `ark/core/multilingual.py`, `ark/knowledge/multilingual.py` | 平行语料、CID 互锚、语料封印与跨语检索 |
 | 自举层 | `bootstrap/ark_bootstrap.c`, `bootstrap/ark_bootstrap.rs` | 纯 C99 与零 crates Rust 的 BLAKE2b-256 + RS 恢复器 |
+| 锚定层 | `ark/core/anchor.py` | 锚定原像、RFC 6962 / Bitcoin 风格包含性证明与 Ed25519 外部声明回执 |
+| 收敛层 | `ark/core/fork.py` | 分叉检测、确定性裁决 `ARK-CONVERGENCE/1` 与 dissent 证据保留 |
 
 ## 3. Merkle 树与包含性证明
 
@@ -121,6 +123,34 @@ genesis/
 
 `ark/web/export.py` 在单文件 HTML 中嵌入：创世卷文档与图谱、主分片与浏览器端解码器、全部追加纪元的文档、英文平行语料、语料摘要、见证声明及其校验结果。`reader.html` 内 `ALL_ZH`（54 篇 = 48 创世 + 6 ECHO）与 `TR`（48 篇英文）按当前语言切换；文档打开时校验 `byEntity` 是否存在以避免跨纪元文档破坏星图选择。整套界面仍是单文件、零 CDN、零外部请求。
 
-## 15. 为何不用现成依赖
+## 15. 外部时间锚定回执（ARK-ANCHOR/1）
+
+哈希链只能证明「内部自洽」，无法证明「这份历史不是昨天连同封印一起重新造出来的」。把封印摘要交给方舟之外的世界保管，才能给时间加上一把锁。ARK 不绑定任何具体服务，只定义唯一的锚定原像：
+
+```
+preimage = canonical_json({"ark": "ARK-ANCHOR/1", "seal": "ark1:..."})
+```
+
+外部载体只需记录 `preimage`（或其 SHA-256 / SHA-256d / BLAKE2b / RFC 6962 叶哈希），回执保存为 JSON，离线验证器分三类：
+
+- **`rfc6962`**：叶哈希 `SHA-256(0x00 || preimage)`，节点哈希 `SHA-256(0x01 || L || R)`，树根按 RFC 6962 §2.1 的「小于 n 的最大 2 的幂」递归拆分；包含性证明按 §2.1.1 审计路径算法逐层重算。
+- **`bitcoin`**：锚定交易 id 为 `SHA-256d(preimage)`；区块内 Merkle 树使用双 SHA-256、奇数层复制末节点；验证时校验索引、路径长度 `(tx_count-1).bit_length()` 与根一致。
+- **`attested`**：外部见证方对 `{seal, anchored_at, medium, reference}` 的规范 JSON 做 Ed25519 签名；`medium` 与 `reference`（公开可查证的期号、馆藏号、URL）必填，缺少任何一项即判无效。
+
+信任边界：回执中的 `root_hash` / `merkle_root` 是信任锚，理想情况下应与载体公开（最好已签名）的树头或区块头核对；`tree_size`、`tx_count` 描述树形而非独立签名值。`ark anchor request <ark> --text` 生成可直接刊登的锚定启事，`ark anchor verify <receipt> --path <ark>` 核对回执所锚定的正是该方舟的创世封印。
+
+## 16. 分叉协商协议（ARK-CONVERGENCE/1）
+
+两位诚实的档案员可能在同一高度各自追加了不同的纪元。两条分支都合法，网络中没有协调者，协议必须让每台机器独立得到同一个答案：
+
+1. 两条分支必须各自通过 `Chronicle.verify()`（序号、前驱哈希、摘要、根 CID）。
+2. 两者必须共享同一创世条目（`entries[0].hash` 相同），否则拒绝协商——那是两座无关方舟。
+3. 一方是另一方前缀时快进（`fast-forward`），无争议条目。
+4. 真正分歧于序号 `s` 时：**更长的链胜出**（`longest-chain`）；同高则比较 `entries[s].hash` 的字典序，**较小者胜出**（`first-divergent-hash`）。规则对交换输入对称，因此 `verdict_id = ark1:BLAKE2b(canonical_json(core))` 与参数顺序无关。
+5. 败方自 `s` 起的条目原样收录在裁决的 `orphans` 字段中，不删除、不改写——分歧被保留为可审计的异议证据。
+
+`ark fork compare <a> <b>` 读取 `chronicle.json` 或方舟目录，输出可转发、可复核的裁决；`verify_resolution()` 会独立重算并比对 `verdict_id`，`adopt()` 在采纳前再次校验裁决，拒绝被篡改的证书。
+
+## 17. 为何不用现成依赖
 
 所有组件均为数百行以内的清晰实现，目的不是重新发明轮子以炫技，而是让**整套文明档案在最极端条件下仍可被一个人在一台干净的机器上从零重建**。依赖越少，跨越世纪的可读性越高。

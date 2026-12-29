@@ -256,6 +256,90 @@ def cmd_witness_verify(args: argparse.Namespace) -> int:
     return 0 if report["ok"] else 1
 
 
+def cmd_anchor_request(args: argparse.Namespace) -> int:
+    from ark.core.anchor import anchor_notice, anchor_request
+
+    seal = args.seal
+    if seal is None:
+        if not args.path:
+            print("需要提供方舟目录，或使用 --seal 直接指定封印", file=sys.stderr)
+            return 1
+        manifest = json.loads(
+            (Path(args.path) / "manifest.json").read_text(encoding="utf-8")
+        )
+        seal = manifest["genesis_seal"]
+    if args.text:
+        print(anchor_notice(seal))
+        return 0
+    request = anchor_request(seal)
+    if args.out:
+        Path(args.out).write_text(
+            json.dumps(request, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+    _print_json(request)
+    return 0
+
+
+def cmd_anchor_verify(args: argparse.Namespace) -> int:
+    from ark.core.anchor import AnchorReceipt, anchor_summary
+
+    try:
+        receipt = AnchorReceipt.load(args.receipt)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        _print_json({"ok": False, "errors": [f"无法读取回执: {exc}"]})
+        return 1
+    seal = args.seal
+    if args.path:
+        manifest = json.loads(
+            (Path(args.path) / "manifest.json").read_text(encoding="utf-8")
+        )
+        seal = manifest["genesis_seal"]
+    report = receipt.verify(seal=seal)
+    report["summary"] = anchor_summary(receipt)
+    _print_json(report)
+    return 0 if report["ok"] else 1
+
+
+def cmd_anchor_attest(args: argparse.Namespace) -> int:
+    from datetime import datetime, timezone
+
+    from ark.core.anchor import attested_receipt
+    from ark.core.witness import Ed25519KeyPair
+
+    manifest = json.loads((Path(args.path) / "manifest.json").read_text(encoding="utf-8"))
+    seal = manifest["genesis_seal"]
+    keypair = Ed25519KeyPair(bytes.fromhex(args.seed))
+    receipt = attested_receipt(
+        seal, keypair,
+        anchored_at=args.anchored_at or datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        medium=args.medium, reference=args.reference, note=args.note or "",
+    )
+    out = Path(args.out)
+    receipt.save(out)
+    report = receipt.verify(seal=seal)
+    report["out"] = str(out.resolve())
+    _print_json(report)
+    return 0 if report["ok"] else 1
+
+
+def cmd_fork_compare(args: argparse.Namespace) -> int:
+    from ark.core.fork import ForkError, load_branch, resolve_fork
+
+    try:
+        a = load_branch(args.a)
+        b = load_branch(args.b)
+        resolution = resolve_fork(a, b)
+    except (ForkError, OSError, ValueError, KeyError) as exc:
+        _print_json({"ok": False, "error": str(exc)})
+        return 1
+    if args.out:
+        resolution.save(args.out)
+    data = {"ok": True}
+    data.update(resolution.to_dict())
+    _print_json(data)
+    return 0
+
+
 def cmd_print_book(args: argparse.Namespace) -> int:
     from ark.print import make_printable_book
 
@@ -398,6 +482,37 @@ def build_parser() -> argparse.ArgumentParser:
     p = wp.add_parser("verify", help="核验见证声明的阈值签名")
     p.add_argument("statement")
     p.set_defaults(func=cmd_witness_verify)
+
+    p = sub.add_parser("anchor", help="外部时间锚定：生成请求、验证回执与签署声明")
+    ap = p.add_subparsers(dest="anchor_cmd", required=True)
+    p = ap.add_parser("request", help="生成锚定请求（原像、SHA-256、SHA-256d 与 RFC 6962 叶哈希）")
+    p.add_argument("path", nargs="?", help="方舟目录（省略时需 --seal）")
+    p.add_argument("--seal", help="直接指定封印（ark1:...）")
+    p.add_argument("--text", action="store_true", help="输出人类可读的公开锚定启事")
+    p.add_argument("--out", help="将请求 JSON 写入文件")
+    p.set_defaults(func=cmd_anchor_request)
+    p = ap.add_parser("verify", help="离线验证外部锚定回执")
+    p.add_argument("receipt", help="回执 JSON 文件")
+    p.add_argument("--path", help="方舟目录（校验回执锚定的正是该方舟的创世封印）")
+    p.add_argument("--seal", help="直接指定期望的封印")
+    p.set_defaults(func=cmd_anchor_verify)
+    p = ap.add_parser("attest", help="以外部见证方 Ed25519 密钥签署锚定声明")
+    p.add_argument("path", help="方舟目录")
+    p.add_argument("--seed", required=True, help="见证方 32 字节种子（hex）")
+    p.add_argument("--medium", required=True, help="发布介质，如 newspaper / notary / library")
+    p.add_argument("--reference", required=True, help="公开可查证线索，如期号、URL、馆藏号")
+    p.add_argument("--anchored-at", help="声称的锚定时间（ISO 8601，默认当前 UTC）")
+    p.add_argument("--note", help="备注")
+    p.add_argument("--out", required=True, help="回执输出路径")
+    p.set_defaults(func=cmd_anchor_attest)
+
+    p = sub.add_parser("fork", help="分叉协商：比较两条合法时间链并给出确定性裁决")
+    fp = p.add_subparsers(dest="fork_cmd", required=True)
+    p = fp.add_parser("compare", help="比较两条时间链（chronicle.json 或方舟目录）")
+    p.add_argument("a", help="分支 A：chronicle.json 或方舟目录")
+    p.add_argument("b", help="分支 B：chronicle.json 或方舟目录")
+    p.add_argument("--out", help="将裁决 JSON 写入文件")
+    p.set_defaults(func=cmd_fork_compare)
 
     p = sub.add_parser("print", help="纸质方舟：生成可扫描二维码档案册")
     pp = p.add_subparsers(dest="print_cmd", required=True)

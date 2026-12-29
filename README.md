@@ -6,6 +6,7 @@
 **创世纪元** `2026-12-28` · **代号** `PROMETHEUS` · **零外部依赖** · **Python 3.10+**
 **并行语料封印** `ark1:0e6ee6ebf53bc23927d1020ec504382c16e4e934c981f37a5bbfd148d6c11b0f`（48 篇中英双语 CID 互锚）
 **第二纪元** `ECHO · 回声` 已挂接创世链（6 篇元典），创世封印未变
+**第四纪元 · 见证与扩散** 已开启（v4.0.0）：外部时间锚定回执 + 分叉收敛协议
 
 ---
 
@@ -39,6 +40,8 @@ ARK 是对这个问题的回答。它不是又一个知识库应用，而是一�
 | **多语并行典籍** | 48 篇中英全译，每篇译本以 CID 锚定原文 | 方舟不限于一种语言；改动任一字即破坏锚定 |
 | **金属 / 胶片蓝图** | ARK-ETCH/1 点阵编码，毫米级 SVG 蚀刻板 | 填实方块为 1、留白为 0，几何回读即可重建，无字体无油墨 |
 | **跨纪元星图** | 单 HTML 内呈现创世卷 + ECHO 纪元 + 见证声明 | 中英一键切换，离线、零外部请求 |
+| **外部时间锚定** | `ark anchor`：RFC 6962 透明日志、Bitcoin 风格区块、Ed25519 外部声明三类回执 | 把封印的「存在时刻」交给方舟之外的世界作证，且离线可验证 |
+| **分叉收敛** | `ark fork compare`：最长链优先 + 首个分歧哈希决胜，败方作为证据保留 | 两份都合法的历史冲突时，每台机器独立算出同一个答案 |
 
 全部算法从零手写，仅使用 Python 标准库、浏览器原生 API、C99 与 Rust 标准库（零 crates）。**零 pip 依赖，零 CDN，零遥测。**
 
@@ -70,6 +73,8 @@ python3 -m ark corpus verify genesis
 python3 -m ark search genesis entropy --lang en
 python3 -m ark etch plates genesis /tmp/ark-etch
 python3 -m ark etch verify /tmp/ark-etch
+python3 -m ark anchor request genesis --text
+python3 -m ark fork compare genesis/chronicle.json genesis/chronicle.json
 gcc -O2 -std=c99 -o /tmp/ark_bootstrap bootstrap/ark_bootstrap.c
 rustc -O -D warnings -o /tmp/ark_bootstrap_rs bootstrap/ark_bootstrap.rs
 python3 -c 'import json;m=json.load(open("genesis/manifest.json"));print(m["payload_digest"],m["shards"]["original_size"],*[f"genesis/shards/shard-{i:02d}.ark" for i in range(10)])' | xargs /tmp/ark_bootstrap
@@ -121,6 +126,17 @@ print(reader.search("相对论")[0].title)
 - **纯 Rust 自举器**：`bootstrap/ark_bootstrap.rs` 零 crates、零外部库，手写 BLAKE2b-256 与 GF(2⁸) 解码。与 C 版在四组分片组合（含「零数据分片、10 枚全校验分片」）下输出逐字节一致的 69,536 字节与摘要。
 - **金属 / 胶片蚀刻蓝图**：`ark/etch.py` 定义 `ARK-ETCH/1` 点阵物理编码——每格 1 bit、填实为 1、留白为 0，四角基准与十格刻度尺帮助光学对齐。`ark etch plates` 生成 16 枚分片 × 3 页 = **48 张 528×552 mm 矢量蚀刻板**；`ark etch verify` 仅凭 SVG 几何（不读隐藏数据）即可回读分片、重建并校验载荷。
 - **星图升级**：`reader.html` 现在包含 54 篇典籍（含 ECHO）、中英一键切换、语料封印、见证声明与纪元列表，仍为单文件零外部请求。
+
+## 纪元 IV · 见证与扩散（进行中 · v4.0.0）
+
+时间锚定与历史分叉，是「永续」最后需要回答的两个问题：我们如何证明这份档案在被重写之前就已经存在？两份都合法的历史发生冲突时，听谁的？
+
+- **外部时间锚定回执（`ark/core/anchor.py`）**：定义唯一的锚定原像 `ARK-ANCHOR/1: {"ark":..., "seal":...}`，并提供三类回执的离线验证器——
+  - `rfc6962`：面向透明日志（Certificate Transparency 风格）的包含性证明，验证算法遵循 RFC 6962 §2.1.1 审计路径；
+  - `bitcoin`：面向 Bitcoin 风格区块的包含性证明（双 SHA-256、末节点复制、交易索引与路径长度校验）；
+  - `attested`：外部见证方（公证处、报刊、图书馆）用 Ed25519 对 `{seal, anchored_at, medium, reference}` 的签名声明。
+  `ark anchor request genesis --text` 生成可直接刊登的公开锚定启事；`ark anchor verify <receipt.json> --path genesis` 离线验证回执确实锚定本方舟的创世封印，任何字段被改即失败。
+- **分叉收敛协议 `ARK-CONVERGENCE/1`（`ark/core/fork.py`）**：两条都通过哈希链校验、且共享同一创世条目的分支，按确定性规则收敛——一方为另一方前缀时快进；真正分歧时**更长的纪元链胜出**，同高则以**首个分歧条目的摘要字典序较小者**决胜，因此交换输入顺序仍得到同一 `verdict_id`。败方纪元不会消失，而是完整保留在裁决的 `orphans` 中作为 dissent 证据。`ark fork compare <a> <b>` 输出可转发的密封裁决。
 
 ## 架构
 
@@ -202,13 +218,13 @@ python3 -m ark verify /tmp/tampered
 python3 -m unittest discover -s tests -v
 ```
 
-47 个单元测试覆盖有限域运算、全部 k 分片子集恢复、Merkle 证明、CAS 垃圾回收、时间链篡改检测、图谱遍历、BM25 排序、增量纪元、RFC 8032 Ed25519 向量、阈值见证、QR 标准结构与纸质档案册扫码重组闭环、48 篇双语语料 CID 锚定与篡改检测、蚀刻板几何回读与多组重建，以及 Rust 自举器的四组交叉验证。CI 在 Python 3.10–3.13 上自动运行，复核创世封印可复现性，并分别用 `gcc -Werror` 与 `rustc -D warnings` 编译 C / Rust 自举器交叉验证创世摘要。
+83 个单元测试覆盖有限域运算、全部 k 分片子集恢复、Merkle 证明、CAS 垃圾回收、时间链篡改检测、图谱遍历、BM25 排序、增量纪元、RFC 8032 Ed25519 向量、阈值见证、QR 标准结构与纸质档案册扫码重组闭环、48 篇双语语料 CID 锚定与篡改检测、蚀刻板几何回读与多组重建、Rust 自举器的四组交叉验证，以及 RFC 6962 / Bitcoin 风格包含性证明、Ed25519 外部锚定回执与分叉裁决的对称性、确定性和篡改检测。CI 在 Python 3.10–3.13 上自动运行，复核创世封印可复现性，并分别用 `gcc -Werror` 与 `rustc -D warnings` 编译 C / Rust 自举器交叉验证创世摘要。
 
 ---
 
 ## 路线图与贡献
 
-ARK 的愿景不止于此：更多语种的并行译本、真实外部见证人、实体金属蚀刻与胶片打孔的实测、可验证的长期时间戳，以及让星图同时呈现所有纪元的图谱。详见 [`docs/ROADMAP.md`](docs/ROADMAP.md)。
+ARK 的愿景不止于此：更多语种的并行译本、真实外部见证人、实体金属蚀刻与胶片打孔的实测，以及让星图同时呈现所有纪元的图谱。详见 [`docs/ROADMAP.md`](docs/ROADMAP.md)。
 
 欢迎任何人向方舟添一块砖：见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 

@@ -28,6 +28,10 @@ jobs:
         run: |
           python -m ark etch plates genesis /tmp/ark-etch
           python -m ark etch verify /tmp/ark-etch
+      - name: Anchor request and fork convergence CLI smoke test
+        run: |
+          python -m ark anchor request genesis --text | grep -q "ARK-ANCHOR/1"
+          python -m ark fork compare genesis/chronicle.json genesis/chronicle.json | grep -q '"identical": true'
       - name: Verify the witness attestation
         run: python -m ark witness verify witness/genesis-attestation.json
       - name: Check reproducible Genesis Seal
