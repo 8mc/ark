@@ -24,14 +24,19 @@ def _load_epochs(reader: ArkReader) -> list[dict]:
     for entry in reader.manifest.get("epochs", []):
         sub = ArkReader(reader.root / entry["path"])
         payload = sub.restore_payload()
+        documents = [
+            dict(doc, _doc_key=f"epoch-{entry['seq']}:{doc['id']}")
+            for doc in payload["documents"]
+        ]
         epochs.append({
             "seq": entry["seq"],
             "name": entry["name"],
             "seal": entry["seal"],
             "path": entry["path"],
             "description": sub.manifest.get("description", ""),
-            "documents": payload["documents"],
-            "document_count": len(payload["documents"]),
+            "documents": documents,
+            "document_count": len(documents),
+            "graph": payload["graph"],
         })
     return epochs
 
@@ -91,16 +96,14 @@ def _load_attestation(reader: ArkReader) -> dict | None:
 
 def export_html(ark_root: Path | str, output: Path | str) -> Path:
     """Produce a single HTML file with knowledge, shards, corpus and verifier embedded."""
-    from ark.core.graph import KnowledgeGraph
+    from ark.core.unified import build_unified_graph
 
     reader = ArkReader(ark_root)
     shard_set = reader.load_shards()
     raw_payload = shard_set.restore()
     payload = json.loads(raw_payload.decode("utf-8"))
     verification = reader.verify()
-
-    kg = KnowledgeGraph.from_dict(payload["graph"])
-    pagerank = kg.pagerank()
+    unified = build_unified_graph(reader, verify=False)
 
     shard_records = []
     for shard in shard_set.shards.values():
@@ -114,14 +117,22 @@ def export_html(ark_root: Path | str, output: Path | str) -> Path:
         })
 
     translations, corpus = _load_translations(reader)
+    documents = [dict(doc, _doc_key=doc["id"]) for doc in payload["documents"]]
+    translations = [dict(doc, _doc_key=doc["id"]) for doc in translations]
     data = {
         "manifest": reader.manifest,
-        "documents": payload["documents"],
-        "graph": payload["graph"],
+        "documents": documents,
+        "graph": unified.graph.to_dict(),
         "chronicle": json.loads((reader.root / "chronicle.json").read_text(encoding="utf-8")),
         "shards": shard_records,
         "payload_sha256": hashlib.sha256(raw_payload).hexdigest(),
-        "pagerank": pagerank,
+        "pagerank": unified.pagerank,
+        "unified": {
+            "graph_cid": unified.graph_cid,
+            "sources": list(unified.sources),
+            "bridges": list(unified.bridges),
+            "stats": unified.stats(),
+        },
         "verification": verification,
         "epochs": _load_epochs(reader),
         "translations": translations,

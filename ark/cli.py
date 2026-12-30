@@ -135,8 +135,20 @@ def cmd_etch_verify(args: argparse.Namespace) -> int:
 
 def cmd_graph(args: argparse.Namespace) -> int:
     reader = ArkReader(args.path)
-    data = reader.restore_payload()
-    kg = KnowledgeGraph.from_dict(data["graph"])
+    unified_summary = None
+    if args.all:
+        from ark.core.unified import build_unified_graph
+
+        try:
+            projection = build_unified_graph(reader)
+        except ValueError as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        kg = projection.graph
+        unified_summary = projection.stats()
+    else:
+        data = reader.restore_payload()
+        kg = KnowledgeGraph.from_dict(data["graph"])
     if args.paths:
         start, end = args.paths
         routes = kg.paths(start, end, args.max_depth)
@@ -153,7 +165,15 @@ def cmd_graph(args: argparse.Namespace) -> int:
         ]
         _print_json({"entity": kg.entities[args.entity].to_dict(), "neighbors": neighbors})
         return 0
-    _print_json(kg.stats())
+    result = kg.stats()
+    if unified_summary is not None:
+        result.update({
+            "scope": "unified",
+            "epochs": unified_summary["epochs"],
+            "bridge_edges": unified_summary["bridge_edges"],
+            "graph_cid": unified_summary["graph_cid"],
+        })
+    _print_json(result)
     return 0
 
 
@@ -540,6 +560,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("graph", help="知识图谱统计、邻域与最短路径")
     p.add_argument("path")
+    p.add_argument("--all", action="store_true", help="合并创世与全部追加纪元，并计算全局 PageRank")
     p.add_argument("--entity", help="查看指定实体的关联")
     p.add_argument("--paths", nargs=2, metavar=("START", "END"), help="寻找两实体间最短路径")
     p.add_argument("--max-depth", type=int, default=4)
@@ -614,7 +635,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out")
     p.set_defaults(func=cmd_witness_sign)
     p = wp.add_parser("verify", help="核验见证声明的阈值签名")
-    p.add_argument("statement")
+    p.add_argument("statement", nargs="?", default=str(
+        Path(__file__).resolve().parents[1] / "witness" / "genesis-attestation.json"
+    ), help="见证声明 JSON（默认校验仓库内置创世见证）")
     p.set_defaults(func=cmd_witness_verify)
 
     p = sub.add_parser("anchor", help="外部时间锚定：生成请求、验证回执与签署声明")

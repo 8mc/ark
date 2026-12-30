@@ -151,6 +151,8 @@ h2{margin:0 0 8px;font-size:19px;line-height:1.4}
           <div><i style="background:#38bdf8"></i>文明典籍</div>
           <div><i style="background:#a78bfa"></i>关键人物</div>
           <div><i style="background:#34d399"></i>终极理念</div>
+          <div><i style="background:#a78bfa"></i>追加纪元</div>
+          <div><i style="background:#f5c451"></i>跨纪元证据桥</div>
         </div>
         <div class="stage-tools">
           <button class="btn" id="reheat">重新布局</button>
@@ -181,6 +183,7 @@ const DATA = window.__ARK_DATA__;
 const MAN = DATA.manifest;
 const DOCS = DATA.documents;
 const GRAPH = DATA.graph;
+const UNIFIED = DATA.unified || {sources: [], bridges: [], stats: {}};
 const SHARDS = DATA.shards;
 const EPOCHS = DATA.epochs || [];
 const TR = DATA.translations || [];
@@ -194,7 +197,7 @@ const I18N = {
     paneDocs: "典籍索引 · GENESIS CORPUS", paneGraph: "知识星图 · KNOWLEDGE CONSTELLATION",
     placeholder: "检索文明知识，如：熵、DNA、公理…",
     hint: "拖拽节点 · 滚轮缩放 · 拖动空白平移 · 点击节点查看关联",
-    legend: ["知识领域", "文明典籍", "关键人物", "终极理念"],
+    legend: ["知识领域", "文明典籍", "关键人物", "终极理念", "追加纪元", "跨纪元证据桥"],
     tabDoc: "典籍", tabNode: "节点", tabSeal: "封印与抗毁",
     reheat: "重新布局", fit: "重置视角", pause: "暂停物理", resume: "继续物理",
     sealLabel: "创世封印", copySeal: "点击复制创世封印", copied: "已复制创世封印",
@@ -210,6 +213,8 @@ const I18N = {
     sealKey: "创世封印", dagRoot: "DAG 根", merkleRoot: "Merkle 根", payloadSha: "载荷 SHA-256",
     chronicle: "时间胶囊链 · CHRONICLE",
     epochsHead: "追加纪元 · EPOCHS", docsUnit: "篇", noEpochs: "暂无追加纪元",
+    unifiedHead: "跨纪元统一图谱 · ARK-UNIFIED/1", graphCid: "投影图谱 CID",
+    graphSources: "来源纪元", graphBridges: "精确标签证据桥", graphScope: "全局 PageRank",
     corpusHead: "多语并行典籍 · PARALLEL CORPUS", corpusSeal: "语料封印",
     languages: "语言", aligned: "对齐典籍", corpusCheck: "锚定校验",
     attHead: "见证声明 · WITNESS ATTESTATION", attSubject: "主题", attThreshold: "阈值",
@@ -223,7 +228,7 @@ const I18N = {
     paneDocs: "ARCHIVE INDEX", paneGraph: "KNOWLEDGE CONSTELLATION",
     placeholder: "Search knowledge: entropy, DNA, axiom…",
     hint: "Drag nodes · scroll to zoom · drag background to pan · click a node for links",
-    legend: ["Domain", "Document", "Person", "Ideal"],
+    legend: ["Domain", "Document", "Person", "Ideal", "Attached epoch", "Cross-epoch evidence"],
     tabDoc: "Document", tabNode: "Node", tabSeal: "Seal & Resilience",
     reheat: "Re-layout", fit: "Reset view", pause: "Pause physics", resume: "Resume physics",
     sealLabel: "Genesis Seal", copySeal: "Click to copy Genesis Seal", copied: "Genesis Seal copied",
@@ -238,6 +243,8 @@ const I18N = {
     integrity: "INTEGRITY CERTIFICATE", pass: "✓ pass", fail: "✗ fail",
     sealKey: "Genesis Seal", dagRoot: "DAG root", merkleRoot: "Merkle root", payloadSha: "Payload SHA-256",
     chronicle: "CHRONICLE", epochsHead: "ATTACHED EPOCHS", docsUnit: "docs", noEpochs: "No attached epochs",
+    unifiedHead: "UNIFIED CROSS-EPOCH GRAPH · ARK-UNIFIED/1", graphCid: "Projection graph CID",
+    graphSources: "Source epochs", graphBridges: "Exact-tag evidence bridges", graphScope: "Global PageRank",
     corpusHead: "PARALLEL CORPUS", corpusSeal: "Corpus seal",
     languages: "Languages", aligned: "Aligned documents", corpusCheck: "Anchor check",
     attHead: "WITNESS ATTESTATION", attSubject: "Subject", attThreshold: "Threshold",
@@ -253,10 +260,10 @@ const t = k => (I18N[LANG] && I18N[LANG][k] != null) ? I18N[LANG][k] : I18N.zh[k
 /* ---------- utilities ---------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
-const ALL_ZH = DOCS.map(d => Object.assign({}, d, {_epoch: "GENESIS"}))
-  .concat(EPOCHS.flatMap(e => e.documents.map(d => Object.assign({}, d, {_epoch: e.name}))));
-const byDocZh = Object.fromEntries(ALL_ZH.map(d => [d.id, d]));
-const byDocEn = Object.fromEntries(TR.map(d => [d.id, d]));
+const ALL_ZH = DOCS.map(d => Object.assign({}, d, {_epoch: "GENESIS", _doc_key: d._doc_key || d.id}))
+  .concat(EPOCHS.flatMap(e => e.documents.map(d => Object.assign({}, d, {_epoch: e.name, _doc_key: d._doc_key || `epoch-${e.seq}:${d.id}`}))));
+const byDocZh = Object.fromEntries(ALL_ZH.map(d => [d._doc_key, d]));
+const byDocEn = Object.fromEntries(TR.map(d => [d._doc_key || d.id, d]));
 const byEntity = Object.fromEntries(GRAPH.entities.map(e => [e.id, e]));
 const currentDocs = () => (LANG === "en" && TR.length) ? TR : ALL_ZH;
 const docIndex = () => (LANG === "en" && TR.length) ? byDocEn : byDocZh;
@@ -271,19 +278,19 @@ $("sealBtn").addEventListener("click", () => {
 function renderMetrics(){
   const defs = [
     [currentDocs().length, t("mDocs")],
-    [MAN.stats.entities, t("mNodes")],
-    [MAN.stats.edges, t("mEdges")],
+    [GRAPH.entities.length, t("mNodes")],
+    [GRAPH.edges.length, t("mEdges")],
     [MAN.shards.total_shards, t("mShards")],
     [MAN.stats.cas.objects, t("mObjects")],
   ];
   if (EPOCHS.length) defs.push([EPOCHS.length, t("mEpochs")]);
   if (CORPUS) defs.push([CORPUS.languages.length, t("mLangs")], [CORPUS.aligned_documents, t("mLangDocs")]);
   $("metrics").innerHTML = defs.map(([v,l]) => `<div class="metric"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
-  $("graphStat").textContent = MAN.stats.entities + (LANG === "en" ? " nodes / " : " 节点 / ") + MAN.stats.edges + (LANG === "en" ? " links" : " 联结");
+  $("graphStat").textContent = GRAPH.entities.length + (LANG === "en" ? " nodes / " : " 节点 / ") + GRAPH.edges.length + (LANG === "en" ? " links" : " 联结");
 }
 
 /* ---------- document list & search ---------- */
-let activeCat = "", query = "", selectedDoc = DOCS[0] ? DOCS[0].id : null;
+let activeCat = "", query = "", selectedDoc = DOCS[0] ? (DOCS[0]._doc_key || DOCS[0].id) : null;
 function renderChips(){
   const docs = currentDocs();
   const all = t("all");
@@ -317,7 +324,7 @@ function renderDocs(){
   const hits = docs.map(d => [d, scoreDoc(d)]).filter(x => x[1] > 0).sort((a,b) => b[1]-a[1]);
   $("docCount").textContent = hits.length + " / " + docs.length;
   $("doclist").innerHTML = hits.map(([d]) => `
-    <div class="doccard ${d.id===selectedDoc?"sel":""}" data-id="${esc(d.id)}">
+    <div class="doccard ${d._doc_key===selectedDoc?"sel":""}" data-id="${esc(d._doc_key)}">
       <div class="t">${esc(d.title)}</div>
       <div class="m"><em>${esc(d.metadata.category)}</em><span>${esc(d.metadata.era)}</span>${d._epoch && d._epoch !== "GENESIS" ? `<span class="ep">${esc(d._epoch)}</span>` : ""}</div>
     </div>`).join("");
@@ -353,14 +360,16 @@ function openDoc(id){
     ${en && zh ? `<button class="btn primary" style="margin-top:14px" id="backZh">${esc(t("readZh"))}</button>` : ""}`;
   if (en && zh) $("backZh").addEventListener("click", () => { setLang("zh"); openDoc(id); });
   setTab("doc");
-  if (byEntity[id]) selectEntity(id, false);
+  const linkedEntity = byEntity[id] || Object.values(byEntity).find(e =>
+    (e.attributes._ark_doc_key || e.attributes.doc) === id);
+  if (linkedEntity) selectEntity(linkedEntity.id, false);
 }
 
 /* ---------- force-directed constellation ---------- */
 const canvas = $("graph"), ctx = canvas.getContext("2d");
 let W = 0, H = 0, DPR = Math.min(2, window.devicePixelRatio || 1);
 const nodes = GRAPH.entities.map((e, i) => ({
-  data: e, x: 0, y: 0, vx: 0, vy: 0, fx: null, fy: null,
+  data: e, epoch: e.attributes._ark_epoch || "", x: 0, y: 0, vx: 0, vy: 0, fx: null, fy: null,
   r: e.kind === "domain" ? 13 : e.kind === "ideal" ? 10 : e.kind === "person" ? 7 : 5.5,
   color: e.kind === "domain" ? "#f5c451" : e.kind === "ideal" ? "#34d399"
        : e.kind === "person" ? "#a78bfa" : "#38bdf8",
@@ -425,9 +434,12 @@ function draw(){
     ctx.beginPath();
     ctx.moveTo(l.source.x, l.source.y);
     ctx.lineTo(l.target.x, l.target.y);
-    ctx.strokeStyle = hi ? "rgba(245,196,81,.55)" : "rgba(148,163,184,.11)";
-    ctx.lineWidth = hi ? 1.3 : .7;
+    const bridge = l.data.relation === "跨纪元共享标签";
+    ctx.strokeStyle = bridge ? "rgba(245,196,81,.42)" : hi ? "rgba(245,196,81,.55)" : "rgba(148,163,184,.11)";
+    ctx.lineWidth = bridge ? 1.1 : hi ? 1.3 : .7;
+    ctx.setLineDash(bridge ? [4, 4] : []);
     ctx.stroke();
+    ctx.setLineDash([]);
   }
   for (const n of nodes){
     const isHi = n === hover || n === selected;
@@ -441,6 +453,10 @@ function draw(){
     ctx.lineWidth = isHi ? 2 : 1;
     ctx.strokeStyle = isHi ? "#fff" : "rgba(255,255,255,.28)";
     ctx.stroke();
+    if (n.epoch && n.epoch !== "GENESIS"){
+      ctx.beginPath(); ctx.arc(n.x, n.y, n.r + 3.5, 0, Math.PI*2);
+      ctx.strokeStyle = "rgba(167,139,250,.85)"; ctx.lineWidth = 1.2; ctx.stroke();
+    }
     if (n.data.kind === "domain" || isHi || (n.glow && n.glow < 1)){
       ctx.font = (isHi ? "600 " : "") + (n.data.kind === "domain" ? 12 : 10) + "px system-ui,sans-serif";
       ctx.fillStyle = isHi ? "#fff" : "rgba(230,237,247,.8)";
@@ -517,7 +533,7 @@ function selectEntity(id, switchTab = true){
     <div class="eyebrow">${esc(e.kind)} · ${esc(e.id)}</div>
     <h2>${esc(e.label)}</h2>
     <div class="prose" style="font-size:13px">${esc(e.summary || "—")}</div>
-    <div class="meta" style="margin-top:12px"><span class="tag">${esc(t("impact"))} ${rank.toFixed(4)}</span><span class="tag">${rels.length} ${esc(t("links"))}</span></div>
+    <div class="meta" style="margin-top:12px"><span class="tag">${esc(t("impact"))} ${rank.toFixed(4)}</span><span class="tag">${rels.length} ${esc(t("links"))}</span>${e.attributes._ark_epoch ? `<span class="tag">${esc(e.attributes._ark_epoch)}</span>` : ""}</div>
     ${e.attributes.doc ? `<button class="btn primary" id="jumpDoc">${esc(t("readDoc"))}</button>` : ""}
     <div style="margin-top:16px;font-size:11px;color:var(--muted);letter-spacing:.12em">${esc(t("rel"))}</div>
     ${rels.map(r => {
@@ -527,7 +543,7 @@ function selectEntity(id, switchTab = true){
         <span class="link" data-jump="${esc(other)}">${esc(oe ? oe.label : other)}</span>
         ${r.evidence ? `<span style="color:var(--muted);font-size:10px">${esc(r.evidence)}</span>` : ""}</div>`;
     }).join("")}`;
-  $("jumpDoc") && $("jumpDoc").addEventListener("click", () => openDoc(e.attributes.doc));
+  $("jumpDoc") && $("jumpDoc").addEventListener("click", () => openDoc(e.attributes._ark_doc_key || e.attributes.doc));
   $("tab-node").querySelectorAll("[data-jump]").forEach(el => el.addEventListener("click", () => selectEntity(el.dataset.jump)));
   if (switchTab) setTab("node");
 }
@@ -646,6 +662,12 @@ function renderSealTab(){
       <div class="eh"><span>${esc(e.name)} · ${e.document_count} ${esc(t("docsUnit"))}</span><span style="color:var(--muted);font-size:10px">${esc(e.path)}</span></div>
       <div class="ed">seal: ${esc(e.seal)}<br>${esc(e.description)}</div></div>`).join("")
     : `<div style="color:var(--muted);font-size:12px">${esc(t("noEpochs"))}</div>`;
+  const unifiedBlock = `
+    <div class="eyebrow" style="margin-top:20px">${esc(t("unifiedHead"))}</div>
+    <div class="kv"><span>${esc(t("graphCid"))}</span><b style="color:var(--gold)">${esc(UNIFIED.graph_cid || "—")}</b></div>
+    <div class="kv"><span>${esc(t("graphSources"))}</span><b>${esc(UNIFIED.sources.length)}</b></div>
+    <div class="kv"><span>${esc(t("graphBridges"))}</span><b>${esc(UNIFIED.bridges.length)}</b></div>
+    <div class="kv"><span>${esc(t("graphScope"))}</span><b>${GRAPH.entities.length} ${esc(t("mNodes"))} · ${GRAPH.edges.length} ${esc(t("mEdges"))}</b></div>`;
   const corpusBlock = CORPUS ? `
     <div class="eyebrow" style="margin-top:20px">${esc(t("corpusHead"))}</div>
     <div class="kv"><span>${esc(t("corpusSeal"))}</span><b style="color:var(--gold)">${esc(CORPUS.corpus_seal)}</b></div>
@@ -674,6 +696,7 @@ function renderSealTab(){
     ${attBlock}
     <div class="eyebrow" style="margin-top:20px">${esc(t("epochsHead"))}</div>
     ${epochRows}
+    ${unifiedBlock}
     <div class="eyebrow" style="margin-top:20px">${esc(t("chronicle"))}</div>
     ${DATA.chronicle.epochs.map(e => `<div class="epoch">
       <div class="eh"><span>#${e.seq} · ${esc(e.title)}</span><span style="color:var(--muted);font-size:10px">${esc(e.timestamp.slice(0,10))}</span></div>
@@ -736,7 +759,7 @@ function applyStatic(){
   $("search").placeholder = t("placeholder");
   $("hintText").textContent = t("hint");
   $("legendBox").innerHTML = t("legend").map((l, i) =>
-    `<div><i style="background:${["#f5c451","#38bdf8","#a78bfa","#34d399"][i]}"></i>${esc(l)}</div>`).join("");
+    `<div><i style="background:${["#f5c451","#38bdf8","#a78bfa","#34d399","#a78bfa","#f5c451"][i]}"></i>${esc(l)}</div>`).join("");
   $("reheat").textContent = t("reheat");
   $("fit").textContent = t("fit");
   $("toggleMotion").textContent = motion ? t("pause") : t("resume");
@@ -766,7 +789,7 @@ $("langBtn").addEventListener("click", () => setLang(LANG === "zh" ? "en" : "zh"
 /* ---------- boot ---------- */
 resize(); layoutInit(); renderMetrics(); renderChips(); renderDocs(); scoreGraph(); renderSealTab(); applyStatic();
 for (let i = 0; i < 220; i++) tick();
-if (DOCS.length) openDoc(DOCS[0].id);
+if (DOCS.length) openDoc(DOCS[0]._doc_key || DOCS[0].id);
 setTab("doc");
 window.addEventListener("resize", () => { resize(); });
 requestAnimationFrame(frame);

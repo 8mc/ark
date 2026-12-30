@@ -32,6 +32,16 @@ jobs:
         run: |
           python -m ark anchor request genesis --text | grep -q "ARK-ANCHOR/1"
           python -m ark fork compare genesis/chronicle.json genesis/chronicle.json | grep -q '"identical": true'
+      - name: Verify the unified cross-epoch knowledge graph
+        run: |
+          python -m ark graph genesis --all --paths echo-redundancy cs-errorcorrection --max-depth 1 > /tmp/unified-path.json
+          python - <<'PY'
+          import json
+          assert json.load(open("/tmp/unified-path.json", encoding="utf-8")) == [
+              ["echo-redundancy", "cs-errorcorrection"]
+          ]
+          print("ARK-UNIFIED/1 cross-epoch evidence path verified")
+          PY
       - name: Seed image, torrent and extraction round-trip
         run: |
           python -m ark seed image genesis /tmp/ark-genesis.img \
@@ -100,6 +110,8 @@ jobs:
           assert "/*__ARK_DATA__*/" not in html
           assert "cdn." not in html.lower()
           assert "https://" not in html.lower()
+          assert "ARK-UNIFIED/1" in html or "跨纪元统一图谱" in html
+          assert "跨纪元共享标签" in html
           print("Offline reader is self-contained:", len(html), "bytes")
           PY
 
