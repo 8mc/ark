@@ -42,6 +42,25 @@ jobs:
           ]
           print("ARK-UNIFIED/1 cross-epoch evidence path verified")
           PY
+      - name: Verify evidence reasoning reports and contradiction audit
+        run: |
+          python -m ark reason ask genesis "冗余如何帮助纠错？" --all --out /tmp/ark-reason.json > /tmp/ark-reason.stdout
+          python -m ark reason verify /tmp/ark-reason.json --path genesis > /tmp/ark-reason-verify.json
+          python -m ark reason contradictions genesis --all --out /tmp/ark-conflicts.json > /tmp/ark-conflicts.stdout
+          python - <<'PY'
+          import json
+          report = json.load(open("/tmp/ark-reason.json", encoding="utf-8"))
+          verification = json.load(open("/tmp/ark-reason-verify.json", encoding="utf-8"))
+          conflicts = json.load(open("/tmp/ark-conflicts.json", encoding="utf-8"))
+          assert report["format"] == "ARK-REASON/1"
+          assert report["result"]["status"] == "answered"
+          assert report["result"]["paths"][0]["nodes"] == ["echo-redundancy", "cs-errorcorrection"]
+          assert all(step["evidence"] for step in report["result"]["paths"][0]["steps"])
+          assert verification["ok"], verification["errors"]
+          assert conflicts["result"]["counts"]["contradictions"] == 0
+          assert conflicts["result"]["counts"]["tensions"] >= 1
+          print("ARK-REASON/1 verified:", report["report_id"])
+          PY
       - name: Seed image, torrent and extraction round-trip
         run: |
           python -m ark seed image genesis /tmp/ark-genesis.img \
@@ -112,6 +131,8 @@ jobs:
           assert "https://" not in html.lower()
           assert "ARK-UNIFIED/1" in html or "跨纪元统一图谱" in html
           assert "跨纪元共享标签" in html
+          assert "ARK-REASON/1" in html
+          assert 'data-tab="reason"' in html
           print("Offline reader is self-contained:", len(html), "bytes")
           PY
 

@@ -96,6 +96,7 @@ def _load_attestation(reader: ArkReader) -> dict | None:
 
 def export_html(ark_root: Path | str, output: Path | str) -> Path:
     """Produce a single HTML file with knowledge, shards, corpus and verifier embedded."""
+    from ark.core.reasoning import build_report, detect_contradictions
     from ark.core.unified import build_unified_graph
 
     reader = ArkReader(ark_root)
@@ -138,6 +139,16 @@ def export_html(ark_root: Path | str, output: Path | str) -> Path:
         "translations": translations,
         "corpus": corpus,
         "attestation": _load_attestation(reader),
+        "reasoning": {
+            "sample": build_report(
+                unified.graph,
+                mode="ask",
+                question="冗余如何帮助纠错？",
+                seal=reader.seal,
+                scope="unified",
+            ),
+            "contradictions": detect_contradictions(unified.graph),
+        },
     }
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = TEMPLATE.read_text(encoding="utf-8").replace(

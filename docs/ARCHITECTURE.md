@@ -18,6 +18,7 @@
 | 时间层 | `ark/core/chronicle.py` | 哈希锁链纪元账本、分叉与窜改检测 |
 | 语义层 | `ark/core/graph.py` | 实体/关系/证据图谱、多跳路径、加权 PageRank、DOT 导出 |
 | 统一图谱层 | `ark/core/unified.py` | 跨纪元投影、来源溯源、ID 冲突命名空间化、精确标签证据桥与全局 PageRank |
+| 推理层 | `ark/core/reasoning.py` | `ARK-REASON/1` 确定性证据路径、问题端点解析、显式矛盾/张力检测与可复算报告 |
 | 检索层 | `ark/core/index.py` | 中文单字+bigram / 英文词元切分、BM25 + TF-IDF 余弦混合排序 |
 | 封装层 | `ark/core/ark.py` | `ArkBuilder` / `ArkReader`：封印、验证、恢复、便携副本 |
 | 呈现层 | `ark/web/reader.html`, `export.py` | 单文件离线星图与真实浏览器端 RS 解码 |
@@ -203,6 +204,16 @@ CLI 提供 `ark optic capture`（生成退化 PNG 与诊断参考板）与 `ark 
 
 `ark graph <ark> --all` 输出统一图谱统计、邻域与最短路径；`ark/web/export.py` 把同一投影嵌入 `reader.html`，以紫色外环标识追加纪元节点、金色虚线标识证据桥。投影 CID 由规范化图谱字节计算，可离线重算验证；源 `genesis/`、ECHO 子卷与其封印保持字节不变。
 
-## 21. 为何不用现成依赖
+## 21. 证据链问答与矛盾检测（ARK-REASON/1）
+
+`ark/core/reasoning.py` 在已验证的 `KnowledgeGraph` 或 `ARK-UNIFIED/1` 投影上工作，不调用语言模型，也不把文本相似度当成结论。问题中的中文二元词与英文词元只用于匹配实体的**精确标签和别名**；同分时按词在问题中的首次出现位置与实体 ID 排序，因此「冗余如何帮助纠错？」会确定性地解析为 `echo-redundancy → cs-errorcorrection`，而不是受字典或哈希迭代顺序影响。
+
+路径搜索按广度优先层进行，只接受 `evidence` 非空的边（可用 `--allow-empty-evidence` 显式关闭）。每个节点最多保留 `max_paths` 条按证据权重排序的前缀，同分按实体 ID 元组决胜；该上界不会丢掉更优后缀，因为相同前缀的扩展边权重完全相同。输出逐步记录源/目标标签、关系、证据、权重与两端纪元/封印溯源，并明确声明「关联不自动等于因果」。找不到路径只表示给定深度与证据约束下无解，不表示命题为假。
+
+矛盾检测同样保持保守：关系名含「矛盾/冲突/互斥/反驳/否定/反对」才记为显式矛盾；「对抗/对照/争议/张力」单列为张力；实体可用 `attributes.claim` 与 `attributes.polarity` 编码同一主张的肯定/否定两侧。检测器不对正文做统计分类，因此「未发现矛盾」从不被表述为「全局一致」。
+
+每份报告绑定 `graph_cid`、可选创世封印、请求参数与完整结果，并计算 `report_id = ark1:BLAKE2b(canonical_json(report_core))`。`ark reason verify <report> --path <ark>` 会重新构建同一请求、逐字段重算结果与报告 ID；篡改证据、更换图谱或换一枚方舟都会失败。`reader.html` 内嵌同一协议生成的跨纪元样例与矛盾/张力统计，仍保持单文件、零外部请求。
+
+## 22. 为何不用现成依赖
 
 所有组件均为数百行以内的清晰实现，目的不是重新发明轮子以炫技，而是让**整套文明档案在最极端条件下仍可被一个人在一台干净的机器上从零重建**。依赖越少，跨越世纪的可读性越高。

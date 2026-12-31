@@ -177,6 +177,102 @@ def cmd_graph(args: argparse.Namespace) -> int:
     return 0
 
 
+def _reason_graph(path: str, unified: bool) -> tuple[KnowledgeGraph, str, str]:
+    from ark.core.unified import build_unified_graph
+
+    reader = ArkReader(path)
+    report = reader.verify()
+    if not report["ok"]:
+        raise ValueError("Cannot reason over an unverified Ark: " + "; ".join(report["errors"]))
+    if unified:
+        projection = build_unified_graph(reader, verify=False)
+        return projection.graph, reader.seal, "unified"
+    payload = reader.restore_payload()
+    return KnowledgeGraph.from_dict(payload["graph"]), reader.seal, "volume"
+
+
+def _emit_reason_report(report: dict, output: str | None = None) -> None:
+    if output:
+        Path(output).write_text(
+            json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+    _print_json(report)
+
+
+def cmd_reason_path(args: argparse.Namespace) -> int:
+    from ark.core.reasoning import build_report
+
+    try:
+        graph, seal, scope = _reason_graph(args.ark_path, args.all)
+        report = build_report(
+            graph,
+            mode="path",
+            seal=seal,
+            scope=scope,
+            start=args.start,
+            end=args.end,
+            max_depth=args.max_depth,
+            max_paths=args.max_paths,
+            require_evidence=not args.allow_empty_evidence,
+        )
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        _print_json({"ok": False, "format": "ARK-REASON/1", "error": str(exc)})
+        return 1
+    _emit_reason_report(report, args.out)
+    return 0 if report["result"]["status"] == "answered" else 1
+
+
+def cmd_reason_ask(args: argparse.Namespace) -> int:
+    from ark.core.reasoning import build_report
+
+    try:
+        graph, seal, scope = _reason_graph(args.ark_path, args.all)
+        report = build_report(
+            graph,
+            mode="ask",
+            seal=seal,
+            scope=scope,
+            question=" ".join(args.question),
+            start=args.start,
+            end=args.end,
+            max_depth=args.max_depth,
+            max_paths=args.max_paths,
+            require_evidence=not args.allow_empty_evidence,
+        )
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        _print_json({"ok": False, "format": "ARK-REASON/1", "error": str(exc)})
+        return 1
+    _emit_reason_report(report, args.out)
+    return 0 if report["result"]["status"] == "answered" else 1
+
+
+def cmd_reason_contradictions(args: argparse.Namespace) -> int:
+    from ark.core.reasoning import build_report
+
+    try:
+        graph, seal, scope = _reason_graph(args.ark_path, args.all)
+        report = build_report(graph, mode="contradictions", seal=seal, scope=scope)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        _print_json({"ok": False, "format": "ARK-REASON/1", "error": str(exc)})
+        return 1
+    _emit_reason_report(report, args.out)
+    return 0
+
+
+def cmd_reason_verify(args: argparse.Namespace) -> int:
+    from ark.core.reasoning import verify_report
+
+    try:
+        report = json.loads(Path(args.report).read_text(encoding="utf-8"))
+        graph, seal, _ = _reason_graph(args.path, report.get("scope") == "unified")
+        result = verify_report(report, graph, expected_seal=seal)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        _print_json({"ok": False, "format": "ARK-REASON/1", "error": str(exc)})
+        return 1
+    _print_json(result)
+    return 0 if result["ok"] else 1
+
+
 def cmd_split(args: argparse.Namespace) -> int:
     reader = ArkReader(args.path)
     keep = [int(x) for x in args.keep.split(",")] if args.keep else None
@@ -565,6 +661,45 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--paths", nargs=2, metavar=("START", "END"), help="寻找两实体间最短路径")
     p.add_argument("--max-depth", type=int, default=4)
     p.set_defaults(func=cmd_graph)
+
+    p = sub.add_parser("reason", help="ARK-REASON/1：证据路径问答、矛盾检测与报告复算")
+    rp = p.add_subparsers(dest="reason_cmd", required=True)
+
+    rp_path = rp.add_parser("path", help="输出两实体之间带完整证据的最短路径")
+    rp_path.add_argument("ark_path", help="方舟目录")
+    rp_path.add_argument("start", help="起点实体 ID")
+    rp_path.add_argument("end", help="终点实体 ID")
+    rp_path.add_argument("--all", action="store_true", help="在跨纪元统一图谱上推理")
+    rp_path.add_argument("--max-depth", type=int, default=4)
+    rp_path.add_argument("--max-paths", type=int, default=3)
+    rp_path.add_argument("--allow-empty-evidence", action="store_true",
+                         help="允许把没有 evidence 字段的结构边纳入路径（默认拒绝）")
+    rp_path.add_argument("--out", help="将可复算报告写入 JSON")
+    rp_path.set_defaults(func=cmd_reason_path)
+
+    rp_ask = rp.add_parser("ask", help="从问题关键词解析端点并返回证据链，不生成无依据结论")
+    rp_ask.add_argument("ark_path", help="方舟目录")
+    rp_ask.add_argument("question", nargs="+", help="自然语言问题")
+    rp_ask.add_argument("--from", dest="start", help="显式指定起点实体 ID")
+    rp_ask.add_argument("--to", dest="end", help="显式指定终点实体 ID")
+    rp_ask.add_argument("--all", action="store_true", help="在跨纪元统一图谱上推理")
+    rp_ask.add_argument("--max-depth", type=int, default=4)
+    rp_ask.add_argument("--max-paths", type=int, default=3)
+    rp_ask.add_argument("--allow-empty-evidence", action="store_true",
+                        help="允许把没有 evidence 字段的结构边纳入路径（默认拒绝）")
+    rp_ask.add_argument("--out", help="将可复算报告写入 JSON")
+    rp_ask.set_defaults(func=cmd_reason_ask)
+
+    rp_conflicts = rp.add_parser("contradictions", help="检测显式矛盾关系、相反 claim polarity 与单列张力")
+    rp_conflicts.add_argument("ark_path", help="方舟目录")
+    rp_conflicts.add_argument("--all", action="store_true", help="在跨纪元统一图谱上检测")
+    rp_conflicts.add_argument("--out", help="将可复算报告写入 JSON")
+    rp_conflicts.set_defaults(func=cmd_reason_contradictions)
+
+    rp_verify = rp.add_parser("verify", help="用方舟图谱独立重放并核验 ARK-REASON/1 报告")
+    rp_verify.add_argument("report", help="待验证的推理报告 JSON")
+    rp_verify.add_argument("--path", required=True, help="方舟目录")
+    rp_verify.set_defaults(func=cmd_reason_verify)
 
     p = sub.add_parser("split", help="导出仅含指定分片的便携副本")
     p.add_argument("path")

@@ -101,6 +101,15 @@ h2{margin:0 0 8px;font-size:19px;line-height:1.4}
 .relation-row .rel{font-size:10px;color:var(--gold);border:1px solid rgba(245,196,81,.3);border-radius:4px;padding:1px 5px;flex-shrink:0}
 .relation-row .link{color:var(--cyan);cursor:pointer}
 .relation-row .link:hover{text-decoration:underline}
+.reason-question{font-size:15px;color:var(--text);margin:8px 0 14px;font-weight:600}
+.reason-path{border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0;background:rgba(255,255,255,.018)}
+.reason-path-head{display:flex;justify-content:space-between;gap:8px;color:var(--gold);font-size:11px;margin-bottom:8px}
+.reason-step{display:flex;gap:9px;padding:8px 0;border-top:1px solid rgba(148,163,184,.1)}
+.reason-index{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(56,189,248,.12);color:var(--cyan);font-family:var(--mono);font-size:10px}
+.reason-step b{font-size:12px;font-weight:600;color:var(--text)}
+.reason-evidence{font-size:12px;color:#cfd9e8;margin-top:3px;line-height:1.75}
+.reason-meta{font-size:10px;color:var(--muted);margin-top:4px;word-break:break-all}
+.reason-note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:12px}
 .manifesto{padding:14px;border:1px solid rgba(245,196,81,.25);border-radius:10px;
   background:linear-gradient(135deg,rgba(245,196,81,.08),transparent);font-size:13px;line-height:1.8;margin-bottom:16px}
 ::-webkit-scrollbar{width:6px;height:6px}
@@ -166,10 +175,12 @@ h2{margin:0 0 8px;font-size:19px;line-height:1.4}
       <div class="tabs">
         <div class="tab on" data-tab="doc">典籍</div>
         <div class="tab" data-tab="node">节点</div>
+        <div class="tab" data-tab="reason">证据推理</div>
         <div class="tab" data-tab="seal">封印与抗毁</div>
       </div>
       <div class="tabbody" id="tab-doc"></div>
       <div class="tabbody" id="tab-node" hidden></div>
+      <div class="tabbody" id="tab-reason" hidden></div>
       <div class="tabbody" id="tab-seal" hidden></div>
     </section>
   </main>
@@ -189,6 +200,7 @@ const EPOCHS = DATA.epochs || [];
 const TR = DATA.translations || [];
 const CORPUS = DATA.corpus || null;
 const ATTEST = DATA.attestation || null;
+const REASON = DATA.reasoning || {};
 
 /* ---------- i18n ---------- */
 const I18N = {
@@ -198,7 +210,13 @@ const I18N = {
     placeholder: "检索文明知识，如：熵、DNA、公理…",
     hint: "拖拽节点 · 滚轮缩放 · 拖动空白平移 · 点击节点查看关联",
     legend: ["知识领域", "文明典籍", "关键人物", "终极理念", "追加纪元", "跨纪元证据桥"],
-    tabDoc: "典籍", tabNode: "节点", tabSeal: "封印与抗毁",
+    tabDoc: "典籍", tabNode: "节点", tabReason: "证据推理", tabSeal: "封印与抗毁",
+    reasonHead: "证据链问答 · ARK-REASON/1", reasonQuestion: "样例问题",
+    reasonStatus: "推理状态", reasonAnswered: "已找到完整证据链", reasonNoPath: "未找到满足约束的证据路径",
+    reasonPath: "可解释路径", reasonHops: "跳", reasonScore: "证据权重和",
+    reasonEvidence: "证据", reasonEpoch: "来源纪元", reasonReport: "报告 ID", reasonGraph: "图谱 CID",
+    reasonConflicts: "矛盾与张力审计", reasonContradictions: "显式矛盾", reasonTensions: "张力（不自动判为矛盾）",
+    reasonBoundary: "推理边界", reasonCli: "命令行复算",
     reheat: "重新布局", fit: "重置视角", pause: "暂停物理", resume: "继续物理",
     sealLabel: "创世封印", copySeal: "点击复制创世封印", copied: "已复制创世封印",
     all: "全部", mDocs: "篇文明典籍", mNodes: "个知识节点", mEdges: "条有据联结",
@@ -229,7 +247,13 @@ const I18N = {
     placeholder: "Search knowledge: entropy, DNA, axiom…",
     hint: "Drag nodes · scroll to zoom · drag background to pan · click a node for links",
     legend: ["Domain", "Document", "Person", "Ideal", "Attached epoch", "Cross-epoch evidence"],
-    tabDoc: "Document", tabNode: "Node", tabSeal: "Seal & Resilience",
+    tabDoc: "Document", tabNode: "Node", tabReason: "Evidence", tabSeal: "Seal & Resilience",
+    reasonHead: "EVIDENCE PATH QA · ARK-REASON/1", reasonQuestion: "Sample question",
+    reasonStatus: "Status", reasonAnswered: "Complete evidence path found", reasonNoPath: "No path meets the evidence constraints",
+    reasonPath: "Explainable path", reasonHops: "hops", reasonScore: "evidence weight sum",
+    reasonEvidence: "Evidence", reasonEpoch: "Source epoch", reasonReport: "Report ID", reasonGraph: "Graph CID",
+    reasonConflicts: "Contradiction & tension audit", reasonContradictions: "Explicit contradictions", reasonTensions: "Tensions (not automatic contradictions)",
+    reasonBoundary: "Reasoning boundary", reasonCli: "Replay from CLI",
     reheat: "Re-layout", fit: "Reset view", pause: "Pause physics", resume: "Resume physics",
     sealLabel: "Genesis Seal", copySeal: "Click to copy Genesis Seal", copied: "Genesis Seal copied",
     all: "All", mDocs: "documents", mNodes: "knowledge nodes", mEdges: "evidence links",
@@ -337,7 +361,7 @@ $("doclist").addEventListener("click", e => {
 /* ---------- tabs ---------- */
 function setTab(name){
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === name));
-  ["doc","node","seal"].forEach(t => { $("tab-"+t).hidden = (t !== name); });
+  ["doc","node","reason","seal"].forEach(t => { $("tab-"+t).hidden = (t !== name); });
 }
 document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => setTab(t.dataset.tab)));
 
@@ -653,6 +677,45 @@ const parsedShards = SHARDS.map(s => ({
   payload: b64ToBytes(s.payload_b64)
 }));
 
+function renderReasonTab(){
+  const sample = REASON.sample;
+  if (!sample) {
+    $("tab-reason").innerHTML = `<div class="reason-note">${esc(t("reasonNoPath"))}</div>`;
+    return;
+  }
+  const result = sample.result || {};
+  const paths = result.paths || [];
+  const conflicts = REASON.contradictions || {counts: {contradictions: 0, tensions: 0}};
+  const statusText = result.status === "answered" ? t("reasonAnswered") : t("reasonNoPath");
+  const pathCards = paths.map((path, pathIndex) => `
+    <div class="reason-path">
+      <div class="reason-path-head"><span>${esc(t("reasonPath"))} ${pathIndex + 1}</span><span>${esc(path.hops)} ${esc(t("reasonHops"))} · ${esc(t("reasonScore"))} ${esc(path.score)}</span></div>
+      ${path.steps.map((step, stepIndex) => `
+        <div class="reason-step">
+          <span class="reason-index">${stepIndex + 1}</span>
+          <div>
+            <b>${esc(step.source_label)} —[${esc(step.relation)}]→ ${esc(step.target_label)}</b>
+            <div class="reason-evidence"><span style="color:var(--gold)">${esc(t("reasonEvidence"))}：</span>${esc(step.evidence)}</div>
+            <div class="reason-meta">${esc(t("reasonEpoch"))}: ${esc(step.source_provenance.epoch)} → ${esc(step.target_provenance.epoch)}</div>
+          </div>
+        </div>`).join("")}
+    </div>`).join("");
+  $("tab-reason").innerHTML = `
+    <div class="eyebrow">${esc(t("reasonHead"))}</div>
+    <div class="reason-question">${esc(result.question || "—")}</div>
+    <div class="kv"><span>${esc(t("reasonStatus"))}</span><b class="${result.status === "answered" ? "ok" : "bad"}">${esc(statusText)}</b></div>
+    <div class="kv"><span>${esc(t("reasonReport"))}</span><b style="color:var(--gold)">${esc(sample.report_id || "—")}</b></div>
+    <div class="kv"><span>${esc(t("reasonGraph"))}</span><b>${esc(sample.graph_cid || "—")}</b></div>
+    <div class="eyebrow" style="margin-top:20px">${esc(t("reasonPath"))}</div>
+    ${pathCards || `<div class="reason-note">${esc(result.note || t("reasonNoPath"))}</div>`}
+    <div class="eyebrow" style="margin-top:20px">${esc(t("reasonConflicts"))}</div>
+    <div class="kv"><span>${esc(t("reasonContradictions"))}</span><b>${esc(conflicts.counts.contradictions)}</b></div>
+    <div class="kv"><span>${esc(t("reasonTensions"))}</span><b>${esc(conflicts.counts.tensions)}</b></div>
+    <div class="reason-note"><b>${esc(t("reasonBoundary"))}：</b>${esc(result.note || conflicts.note || "")}</div>
+    <div class="eyebrow" style="margin-top:20px">${esc(t("reasonCli"))}</div>
+    <div class="log">python3 -m ark reason ask genesis "冗余如何帮助纠错？" --all --out /tmp/reason.json\npython3 -m ark reason verify /tmp/reason.json --path genesis</div>`;
+}
+
 function renderSealTab(){
   const checks = DATA.verification.checks;
   const okTxt = t("pass"), badTxt = t("fail");
@@ -765,7 +828,8 @@ function applyStatic(){
   $("toggleMotion").textContent = motion ? t("pause") : t("resume");
   $("sealLabel").textContent = t("sealLabel");
   document.querySelectorAll(".tab").forEach(el => {
-    el.textContent = t(el.dataset.tab === "doc" ? "tabDoc" : el.dataset.tab === "node" ? "tabNode" : "tabSeal");
+    const key = {doc: "tabDoc", node: "tabNode", reason: "tabReason", seal: "tabSeal"}[el.dataset.tab];
+    el.textContent = t(key);
   });
   const lb = $("langBtn");
   lb.style.display = TR.length ? "" : "none";
@@ -780,6 +844,7 @@ function setLang(next){
   renderMetrics();
   renderChips();
   renderDocs();
+  renderReasonTab();
   renderSealTab();
   const docs = currentDocs();
   if (docs.length) openDoc(docs.some(d => d.id === selectedDoc) ? selectedDoc : docs[0].id);
@@ -787,7 +852,7 @@ function setLang(next){
 $("langBtn").addEventListener("click", () => setLang(LANG === "zh" ? "en" : "zh"));
 
 /* ---------- boot ---------- */
-resize(); layoutInit(); renderMetrics(); renderChips(); renderDocs(); scoreGraph(); renderSealTab(); applyStatic();
+resize(); layoutInit(); renderMetrics(); renderChips(); renderDocs(); scoreGraph(); renderReasonTab(); renderSealTab(); applyStatic();
 for (let i = 0; i < 220; i++) tick();
 if (DOCS.length) openDoc(DOCS[0]._doc_key || DOCS[0].id);
 setTab("doc");
