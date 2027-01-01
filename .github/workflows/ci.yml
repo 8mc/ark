@@ -61,6 +61,22 @@ jobs:
           assert conflicts["result"]["counts"]["tensions"] >= 1
           print("ARK-REASON/1 verified:", report["report_id"])
           PY
+      - name: Verify civilization dashboard report and replay
+        run: |
+          python -m ark dashboard report genesis --out /tmp/ark-dashboard.json > /dev/null
+          python -m ark dashboard verify /tmp/ark-dashboard.json \
+            --path genesis --as-of 2026-12-28 --half-life 100 > /tmp/ark-dashboard-verify.json
+          python - <<'PY'
+          import json
+          report = json.load(open("/tmp/ark-dashboard.json", encoding="utf-8"))
+          verification = json.load(open("/tmp/ark-dashboard-verify.json", encoding="utf-8"))
+          assert report["format"] == "ARK-DASHBOARD/1"
+          assert verification["ok"], verification["errors"]
+          assert report["metrics"]["headline"]["documents"] == 54
+          assert report["metrics"]["coverage"]["categories"]
+          assert report["metrics"]["language_balance"]["untranslated_count"] == 6
+          print("ARK-DASHBOARD/1 verified:", report["report_id"])
+          PY
       - name: Seed image, torrent and extraction round-trip
         run: |
           python -m ark seed image genesis /tmp/ark-genesis.img \

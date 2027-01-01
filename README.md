@@ -8,7 +8,7 @@
 **并行语料封印** `ark1:0e6ee6ebf53bc23927d1020ec504382c16e4e934c981f37a5bbfd148d6c11b0f`（48 篇中英双语 CID 互锚）
 **第二纪元** `ECHO · 回声` 已挂接创世链（6 篇元典），创世封印未变
 **第四纪元 · 见证与扩散** 开放外部贡献（v4.2.0）：外部时间锚定回执 + 分叉收敛协议 + `ARK-SEED/1` 磁盘镜像与种子分发 + `ARK-OPTIC/1` 离线光学回读与介质退化仿真
-**第五纪元 · 重生** 已开启（v5.2.0）：`ARK-BOOT/JS` 独立 JavaScript 自举解码器实现四方交叉验证；`ARK-UNIFIED/1` 将 ECHO 与创世卷并入统一图谱、全局 PageRank 与可复核的跨纪元证据桥；`ARK-REASON/1` 在封印图谱上提供可解释证据链问答、显式矛盾/张力检测与可复算报告
+**第五纪元 · 重生** 已完成（v5.3.0）：`ARK-BOOT/JS` 独立 JavaScript 自举解码器实现四方交叉验证；`ARK-UNIFIED/1` 将 ECHO 与创世卷并入统一图谱、全局 PageRank 与可复核的跨纪元证据桥；`ARK-REASON/1` 在封印图谱上提供可解释证据链问答、显式矛盾/张力检测与可复算报告；`ARK-DASHBOARD/1` 追踪覆盖盲区、典籍引用衰减与语种不平衡，并输出可逐项拆解、可离线复算的文明仪表盘
 
 ---
 
@@ -49,6 +49,7 @@ ARK 是对这个问题的回答。它不是又一个知识库应用，而是一�
 | **四方自举与格式化石防护** | `ARK-BOOT/JS` 独立零依赖 JavaScript BigInt BLAKE2b-256 + GF(2⁸) RS 解码器 | Python / C99 / Rust / JavaScript 四套独立实现逐字节一致；穷举 8008 组 10/16 分片 MDS 可逆性 |
 | **跨纪元统一图谱** | `ARK-UNIFIED/1` 合并创世与全部追加纪元，保留来源封印并计算全局 PageRank | ECHO 与创世知识在同一星图中可达；ID 冲突确定性命名空间化，精确共享标签生成可复核证据桥 |
 | **证据链推理** | `ARK-REASON/1` 确定性多跳证据路径、问题端点解析、显式矛盾/张力检测与报告复算 | 每个结论都能逐跳追溯证据与来源纪元；不把相关性写成因果，也不把「未发现矛盾」写成「全局一致」 |
+| **文明仪表盘** | `ARK-DASHBOARD/1` 领域证据密度与盲区清单、显式半衰期引用留存、语种槽位覆盖与未译清单 | 把「我们还缺什么」拆回封印文档 ID、实体 ID 与标签；报告绑定封印与图谱 CID 并可离线复算 |
 
 全部算法从零手写，仅使用 Python 标准库、浏览器原生 API、C99 与 Rust 标准库（零 crates）。**零 pip 依赖，零 CDN，零遥测。**
 
@@ -68,6 +69,7 @@ ARK 是对这个问题的回答。它不是又一个知识库应用，而是一�
 - 右上角 **EN / 中文** 一键切换：48 篇英文全译与汉语原文 CID 互锚，可随时跳回原典
 - 81 个跨纪元概念节点、158 条带证据的知识联结组成的交互式力导向星图（含 2 条精确标签证据桥，可拖拽、缩放、寻路）
 - 「证据推理」页签：内置 `ARK-REASON/1` 跨纪元样例，逐跳展示关系、证据与来源纪元，并单列显式矛盾与张力数量
+- 「文明仪表盘」页签：内置 `ARK-DASHBOARD/1` 覆盖率、引用衰减指数与语种健康评分，按领域/年代队列/语种槽位展开盲区明细
 - 「封印与抗毁」页签：完整性证书、并行语料封印、2/3 阈值见证声明、追加纪元；**拖动滑块销毁分片，点击重建**，浏览器将真实执行 GF(2⁸) 高斯-约当消元并校验 SHA-256
 
 ### 2. 用命令行验证这枚方舟
@@ -81,6 +83,9 @@ python3 -m ark graph genesis --all --paths echo-redundancy cs-errorcorrection --
 python3 -m ark reason ask genesis '冗余如何帮助纠错？' --all --out /tmp/ark-reason.json
 python3 -m ark reason verify /tmp/ark-reason.json --path genesis
 python3 -m ark reason contradictions genesis --all
+python3 -m ark dashboard report genesis --text
+python3 -m ark dashboard report genesis --out /tmp/ark-dashboard.json
+python3 -m ark dashboard verify /tmp/ark-dashboard.json --path genesis --as-of 2026-12-28
 python3 -m ark restore genesis --keep 0,2,4,6,8,10,12,14,15,1
 python3 -m ark serve genesis --port 8000
 python3 -m ark witness verify witness/genesis-attestation.json
@@ -163,7 +168,7 @@ print(reader.search("相对论")[0].title)
 - **磁盘镜像与种子分发 `ARK-SEED/1`（`ark/core/seed.py`）**：`ark seed image` 把整座方舟（含 CAS、分片、平行语料、追加纪元，可附 `reader.html`）按确定性布局打包为自描述镜像，同时生成逐块 SHA-256 证书、无 tracker 的 BEP 3 `.torrent` 与携带 `x.ark` 封印扩展的磁力链接。`ark seed verify` 能精确定位损坏块、逐文件核对 BLAKE2b CID，并在 `--extract` 时解包执行完整 `ark verify`；`ark seed notice` 输出可直接交给图书馆的印刷编目声明。
 - **离线光学回读 `ARK-OPTIC/1`（`ark/core/optic.py`）**：把「刻进金属／胶片」与「重新读出来」闭合为一条离线可复现的实测链路。`ark optic capture` 仅从 `ARK-ETCH/1` SVG 的几何矩形栅格化为 PNG，并按 `none / light / heavy / corroded` 四档确定性施加颗粒、模糊、光照梯度、噪点、划痕与扫描位移；`ark optic verify` 用纯标准库 PNG 解码器（灰度/RGB、全部 5 种扫描线滤波、CRC 校验）、四角基准点定位与 Otsu 阈值**仅凭像素**采样比特，再按 `shard-NN-plate-PP.png` 拼回分片并经 Cauchy RS 与 `payload_digest` 校验。页 0 内嵌的 44 字节分片头与文件标签独立互证；参考 SVG 只用于统计误码，绝不参与解码；严重腐蚀时返回结构化 `ok: false` 诊断而非静默通过。本轮新创想已写入路线图：`ARK-SPECTRA/1` 多光谱回读、缺角自愈对齐、`ARK-ETCH/2` 自述盲刻与介质寿命加速老化证书。
 
-## 纪元 V · 重生（进行中 · v5.2.0）
+## 纪元 V · 重生（已完成 · v5.3.0）
 
 纪元 IV 余下的「多语种全译」与「真实外部见证人」依赖真实外部参与者，离线沙箱不会伪造人工翻译或第三方背书；两枚接口与验证器均已就位，等待外部贡献者接入。纪元 V 先从最纯粹的「格式化石防护」启程：如果 Python、C 与 Rust 编译器都不复存在，仅剩一个 JavaScript 引擎，方舟能否依然自证？
 
@@ -173,6 +178,7 @@ print(reader.search("相对论")[0].title)
 - **离线自证与四方交叉验证**：`node bootstrap/ark_bootstrap.js --self-test` 校验 3 组 BLAKE2b-256 权威向量、255 个元素的逆元与交换律，并**穷举 `C(16,10)=8008` 组 10/16 分片**验证 `A · A⁻¹ = I`；篡改、重复分片索引、不足 10 枚与错误期望摘要均被拒绝。Python / C99 / Rust / JavaScript 四套独立实现对同一组分片输出逐字节一致的 `BLAKE2b-256: 5183f3c38c77fcb34222b6e908123f87dc312ae17e43bc66f3960b2fd394dc87`。
 - **跨纪元统一知识图谱 `ARK-UNIFIED/1`（`ark/core/unified.py`）**：先验证整座方舟，再把创世卷与所有独立封印子卷投影为一张有向图；每个节点携带来源纪元、封印与原始 ID，后续 ID 冲突按 `epoch-N:<id>` 确定性命名空间化。不同纪元文档节点仅在**精确共享标签**时生成 `跨纪元共享标签` 证据桥，本轮形成 81 节点、158 条联结（156 条原生边 + 2 条证据桥），并在同一张图上重算 PageRank。`ark graph genesis --all` 可查询跨纪元路径，`reader.html` 已用该投影绘制星图；创世产物与 ECHO 子卷字节均未改动。
 - **证据链问答与矛盾检测 `ARK-REASON/1`（`ark/core/reasoning.py`）**：问题词元只匹配封印实体的精确标签/别名，按广度优先返回每一跳都有 `evidence` 的最短路径，并逐步保留关系、证据、权重与来源纪元/封印。矛盾只从显式关系或相反 `claim polarity` 产生；「对抗/对照」等张力单列，未发现矛盾不等于全局一致。报告绑定 `graph_cid`、创世封印与可复算 `report_id`，`ark reason verify` 会重建请求并逐字段复核；`reader.html` 新增「证据推理」页签，内嵌「冗余如何帮助纠错？」的 ECHO → 创世证据桥样例。
+- **文明仪表盘 `ARK-DASHBOARD/1`（`ark/core/dashboard.py`）**：在统一图谱与平行语料之上计算三类可拆解的体检指标——① **覆盖盲区**：按 9 个领域统计带证据联结密度、跨领域证据桥、孤立典籍、文献依据不足与孤儿标签，所有分值都能回溯到原始 doc/entity ID；② **典籍引用衰减**：以确定性中文年代解析器提取 50 篇典籍的年代起点（4 篇非数值年代单列而非臆造年份），按显式半衰期（默认 100 年）对内部带证据入边与精确共享标签引用加权，输出五大年代队列的留存率与衰减指数；③ **语种不平衡**：核算中英双语槽位分布的归一化香农熵与最低译本覆盖率，精确列出 6 篇尚未英译的 ECHO 典籍。报告绑定创世封印、图谱 CID、语料封印与 `report_id`，`as_of` 默认取创世时间链首条时间戳而非墙上时钟；`ark dashboard verify` 逐字段重放并支持锁定评估基准与半衰期，`reader.html` 同步新增「文明仪表盘」页签。
 
 ## 架构
 
@@ -254,13 +260,13 @@ python3 -m ark verify /tmp/tampered
 python3 -m unittest discover -s tests -v
 ```
 
-149 个单元测试覆盖有限域运算、全部 k 分片子集恢复、Merkle 证明、CAS 垃圾回收、时间链篡改检测、图谱遍历、BM25 排序、增量纪元、RFC 8032 Ed25519 向量、阈值见证、QR 标准结构与纸质档案册扫码重组闭环、48 篇双语语料 CID 锚定与篡改检测、蚀刻板几何回读与多组重建、Rust 自举器的四组交叉验证，以及 RFC 6962 / Bitcoin 风格包含性证明、Ed25519 外部锚定回执、分叉裁决的对称性/确定性/篡改检测，`ARK-SEED/1` 镜像可复现性、逐块损坏定位、BEP 3 种子编码与解包后方舟自验，`ARK-OPTIC/1` 的 PNG 五种滤波与 CRC、纯几何栅格化、基准点位移跟踪、四档退化容差、创世 10/16 分片光学重建、采集字节级可复现、篡改与错标拒绝、CLI 闭环，`ARK-BOOT/JS` 的语法/BLAKE2b 标准向量/8008 组 MDS 穷举、跨块边界摘要比对、混合与纯校验分片恢复、多组子集一致性、篡改与重复索引拒绝、Python/C99/Rust/JavaScript 四方交叉验证，以及 `ARK-UNIFIED/1` 的跨纪元合并、ID 冲突命名空间化、来源溯源、精确标签证据桥、全局 PageRank、篡改拒绝、CLI 跨纪元路径与阅读器内嵌投影，`ARK-REASON/1` 的逐跳证据约束、确定性端点解析与同分排序、显式矛盾/张力分流、报告可复现性与篡改拒绝、跨纪元样例、CLI 写入/复算与阅读器证据推理页。CI 在 Python 3.10–3.13 上自动运行，复核创世封印可复现性，并分别用 `gcc -Werror`、`rustc -D warnings` 与 `node --check` 验证 C / Rust / JavaScript 三套自举器交叉验证创世摘要。
+163 个单元测试覆盖有限域运算、全部 k 分片子集恢复、Merkle 证明、CAS 垃圾回收、时间链篡改检测、图谱遍历、BM25 排序、增量纪元、RFC 8032 Ed25519 向量、阈值见证、QR 标准结构与纸质档案册扫码重组闭环、48 篇双语语料 CID 锚定与篡改检测、蚀刻板几何回读与多组重建、Rust 自举器的四组交叉验证，以及 RFC 6962 / Bitcoin 风格包含性证明、Ed25519 外部锚定回执、分叉裁决的对称性/确定性/篡改检测，`ARK-SEED/1` 镜像可复现性、逐块损坏定位、BEP 3 种子编码与解包后方舟自验，`ARK-OPTIC/1` 的 PNG 五种滤波与 CRC、纯几何栅格化、基准点位移跟踪、四档退化容差、创世 10/16 分片光学重建、采集字节级可复现、篡改与错标拒绝、CLI 闭环，`ARK-BOOT/JS` 的语法/BLAKE2b 标准向量/8008 组 MDS 穷举、跨块边界摘要比对、混合与纯校验分片恢复、多组子集一致性、篡改与重复索引拒绝、Python/C99/Rust/JavaScript 四方交叉验证，以及 `ARK-UNIFIED/1` 的跨纪元合并、ID 冲突命名空间化、来源溯源、精确标签证据桥、全局 PageRank、篡改拒绝、CLI 跨纪元路径与阅读器内嵌投影，`ARK-REASON/1` 的逐跳证据约束、确定性端点解析与同分排序、显式矛盾/张力分流、报告可复现性与篡改拒绝、跨纪元样例、CLI 写入/复算与阅读器证据推理页，以及 `ARK-DASHBOARD/1` 的中文年代区间解析、覆盖盲区原始 ID 可拆解性、半衰期单调性、语种槽位与未译清单、报告摘要绑定、篡改/异参/异方舟拒绝、CLI 复算与阅读器仪表盘页。CI 在 Python 3.10–3.13 上自动运行，复核创世封印可复现性，并分别用 `gcc -Werror`、`rustc -D warnings` 与 `node --check` 验证 C / Rust / JavaScript 三套自举器交叉验证创世摘要。
 
 ---
 
 ## 路线图与贡献
 
-ARK 的愿景不止于此：更多语种的并行译本、真实外部见证人、可解释图谱推理、文明仪表盘，以及纪元 VI「星海远航」中的创想储备（哈希基签名、DNA 存储、联邦方舟星系、星际信标、声学方舟……）。完成统一图谱时播下的 `ARK-CAUSAL/1` 证据类型因果 DAG、`ARK-DRIFT/1` 语义漂移观测站、`ARK-MEMORY-PALACE/1` 离线空间记忆宫殿、`ARK-QUESTION-SEED/1` 问题种子协议与 `ARK-CONFLICT-ATLAS/1` 矛盾图谱集仍全部保留。本轮完成 `ARK-REASON/1` 后又播下四条新创想：`ARK-PROOF-GARDEN/1` 证明花园、`ARK-DEBATE/1` 离线辩论裁判、`ARK-EPISTEMIC-WEATHER/1` 知识气候图与 `ARK-COUNTERFACTUAL/1` 反事实知识实验。此前的 Forth 解码器、纸笔 BLAKE2b、见证轮换账本、语种包、封印年表与 ASCII 石刻引导页也仍全部保留。路线图只增不减：**每次进化至少播下三条新创想**。详见 [`docs/ROADMAP.md`](docs/ROADMAP.md)。
+ARK 的愿景不止于此：更多语种的并行译本、真实外部见证人，以及纪元 VI「星海远航」中的创想储备（哈希基签名、DNA 存储、联邦方舟星系、星际信标、声学方舟……）。完成统一图谱时播下的 `ARK-CAUSAL/1` 证据类型因果 DAG、`ARK-DRIFT/1` 语义漂移观测站、`ARK-MEMORY-PALACE/1` 离线空间记忆宫殿、`ARK-QUESTION-SEED/1` 问题种子协议与 `ARK-CONFLICT-ATLAS/1` 矛盾图谱集仍全部保留；上一轮播下的 `ARK-PROOF-GARDEN/1` 证明花园、`ARK-DEBATE/1` 离线辩论裁判、`ARK-EPISTEMIC-WEATHER/1` 知识气候图与 `ARK-COUNTERFACTUAL/1` 反事实知识实验也全部保留。本轮完成 `ARK-DASHBOARD/1` 并开启**纪元 VII · 自省与修复**，播下五条新创想：`ARK-ORACLE/1` 离线三值证据预言机、`ARK-TIDE/1` 纪元潮汐模型、`ARK-GLOSSARY/1` 跨纪元术语锚定词典、`ARK-TASK-SHEET/1` 盲区修复任务书与 `ARK-FOSSIL/1` 跨介质等价证书。此前的 Forth 解码器、纸笔 BLAKE2b、见证轮换账本、语种包、封印年表与 ASCII 石刻引导页亦仍全部保留。路线图只增不减：**每次进化至少播下三条新创想**。详见 [`docs/ROADMAP.md`](docs/ROADMAP.md)。
 
 欢迎任何人向方舟添一块砖：见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 

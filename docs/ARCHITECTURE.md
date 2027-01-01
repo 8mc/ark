@@ -19,6 +19,7 @@
 | 语义层 | `ark/core/graph.py` | 实体/关系/证据图谱、多跳路径、加权 PageRank、DOT 导出 |
 | 统一图谱层 | `ark/core/unified.py` | 跨纪元投影、来源溯源、ID 冲突命名空间化、精确标签证据桥与全局 PageRank |
 | 推理层 | `ark/core/reasoning.py` | `ARK-REASON/1` 确定性证据路径、问题端点解析、显式矛盾/张力检测与可复算报告 |
+| 仪表盘层 | `ark/core/dashboard.py` | `ARK-DASHBOARD/1` 覆盖盲区、年代引用衰减与语种不平衡的可拆解指标及可复算报告 |
 | 检索层 | `ark/core/index.py` | 中文单字+bigram / 英文词元切分、BM25 + TF-IDF 余弦混合排序 |
 | 封装层 | `ark/core/ark.py` | `ArkBuilder` / `ArkReader`：封印、验证、恢复、便携副本 |
 | 呈现层 | `ark/web/reader.html`, `export.py` | 单文件离线星图与真实浏览器端 RS 解码 |
@@ -214,6 +215,16 @@ CLI 提供 `ark optic capture`（生成退化 PNG 与诊断参考板）与 `ark 
 
 每份报告绑定 `graph_cid`、可选创世封印、请求参数与完整结果，并计算 `report_id = ark1:BLAKE2b(canonical_json(report_core))`。`ark reason verify <report> --path <ark>` 会重新构建同一请求、逐字段重算结果与报告 ID；篡改证据、更换图谱或换一枚方舟都会失败。`reader.html` 内嵌同一协议生成的跨纪元样例与矛盾/张力统计，仍保持单文件、零外部请求。
 
-## 22. 为何不用现成依赖
+## 22. 文明仪表盘与可拆解盲区（ARK-DASHBOARD/1）
+
+方舟不仅要能自证完整，还要能诚实回答「还有什么没被封好」。`ark/core/dashboard.py` 只在已验证的统一图谱与平行语料上计算派生指标，不写入任何源卷，并把每一项分值拆回可核对的原始封印对象：
+
+- **覆盖盲区**：领域证据密度 `evidenced_edges / incident_edges`（阈值 0.5）、跨领域带证据联结数、无带证据入/出边的孤立典籍、文献依据少于 2 条的典籍，以及全文文档频率恰为 1 的孤儿标签；每条盲区都列出对应 doc ID / 标签，`coverage_score` 由「有证据典籍比例、存在跨域联结的领域比例、共享标签比例」按 `0.4 / 0.3 / 0.3` 加权构成。
+- **典籍年代与引用衰减**：确定性中文年代解析器把「约公元前300年」「17—20世纪」「20世纪下半叶」「约30亿年前至今」「公元前2世纪—15世纪」等描述解析为数值区间起点；「春秋战国」「自古至今」等无名年代返回空列表并单列为 `非数值年代`，绝不臆造年份。对每篇典籍统计统一图谱中的带证据入边与精确共享标签引用数之和 `reference_reach`，再按 `2^(-age / half_life_years)` 加权（默认半衰期 100 年，`as_of` 取创世时间链首条时间戳而非墙上时钟），得到五大年代队列留存率与全局 `decay_index`。它衡量的是封闭档案内部的互证分布，**不代表外部真实引用次数**。
+- **语种不平衡**：包含原文槽位与所有译本槽位，计算归一化香农熵 `balance_index = H / ln(L)`，再乘以最低译本覆盖率得到 `language_health`；`untranslated` 精确列出缺少译本的封印文档键。
+
+报告核心的规范 JSON 摘要构成 `report_id = ark1:BLAKE2b(...)`，同时绑定 `genesis_seal`、`root_cid`、`chronicle_tip`、`graph_cid` 与 `corpus_seal`。`ark dashboard verify` 会从方舟重放全部指标，校验自摘要与重算摘要，并可通过 `--as-of` / `--half-life` 锁定评估参数；评分只描述封印档案内部结构，绝不把「未检出盲区」表述为「人类知识完备」。
+
+## 23. 为何不用现成依赖
 
 所有组件均为数百行以内的清晰实现，目的不是重新发明轮子以炫技，而是让**整套文明档案在最极端条件下仍可被一个人在一台干净的机器上从零重建**。依赖越少，跨越世纪的可读性越高。

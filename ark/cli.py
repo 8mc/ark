@@ -273,6 +273,83 @@ def cmd_reason_verify(args: argparse.Namespace) -> int:
     return 0 if result["ok"] else 1
 
 
+def _dashboard_text(report: dict) -> str:
+    metrics = report["metrics"]
+    head = metrics["headline"]
+    coverage = metrics["coverage"]
+    decay = metrics["citation_decay"]
+    balance = metrics["language_balance"]
+    lines = [
+        "ARK-DASHBOARD/1 · 文明仪表盘",
+        f"报告 ID   : {report['report_id']}",
+        f"创世封印  : {report['bindings']['genesis_seal']}",
+        f"评估基准  : as_of={report['parameters']['as_of']} · 半衰期={report['parameters']['half_life_years']} 年",
+        f"档案规模  : {head['documents']} 篇典籍 / {head['categories']} 个领域 / "
+        f"{head['entities']} 节点 / {head['edges']} 联结（带证据 {head['evidenced_edge_ratio']:.2%}）",
+        f"覆盖评分  : {head['coverage_score']} / 100（盲区 {head['blind_spot_count']} 项）",
+        f"引用衰减  : {head['decay_index']:.2%}（{decay['parsed_years']} 篇可数值化年代 / "
+        f"{decay['undated_documents']} 篇非数值年代）",
+        f"语种健康  : {head['language_health']} / 100（未译 {head['untranslated_count']} 篇）",
+        "",
+        "覆盖盲区：",
+    ]
+    for spot in coverage["blind_spots"]:
+        lines.append(f"  - [{spot['severity']}] {spot['code']} · {spot['scope']} = {spot['value']} · {spot['note']}")
+    lines.append("")
+    lines.append("年代队列（按半衰期加权留存）：")
+    for row in decay["cohorts"]:
+        if row["documents"]:
+            retention = "—" if row["retention_ratio"] is None else f"{row['retention_ratio']:.2%}"
+            lines.append(f"  - {row['cohort']}: {row['documents']} 篇 · 平均引用 {row['mean_reference_reach']} · 留存 {retention}")
+    lines.append("")
+    lines.append("语种槽位：")
+    for row in balance["languages"]:
+        lines.append(f"  - {row['lang']} ({row['origin']}): {row['documents']} 篇 · 覆盖 {row['coverage_ratio']:.2%} · 占比 {row['share']:.2%}")
+    lines.append("")
+    lines.append(report["note"])
+    return "\n".join(lines)
+
+
+def cmd_dashboard_report(args: argparse.Namespace) -> int:
+    from ark.core.dashboard import build_dashboard
+
+    try:
+        report = build_dashboard(
+            ArkReader(args.path),
+            as_of=args.as_of,
+            half_life_years=args.half_life,
+        )
+        if args.out:
+            out = Path(args.out)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        _print_json({"ok": False, "format": "ARK-DASHBOARD/1", "error": str(exc)})
+        return 1
+    if args.text:
+        print(_dashboard_text(report))
+    else:
+        _print_json(report)
+    return 0
+
+
+def cmd_dashboard_verify(args: argparse.Namespace) -> int:
+    from ark.core.dashboard import verify_dashboard_report
+
+    try:
+        report = json.loads(Path(args.report).read_text(encoding="utf-8"))
+        result = verify_dashboard_report(
+            report, ArkReader(args.path),
+            expected_as_of=args.as_of,
+            expected_half_life_years=args.half_life,
+        )
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        _print_json({"ok": False, "format": "ARK-DASHBOARD/1", "error": str(exc)})
+        return 1
+    _print_json(result)
+    return 0 if result["ok"] else 1
+
+
 def cmd_split(args: argparse.Namespace) -> int:
     reader = ArkReader(args.path)
     keep = [int(x) for x in args.keep.split(",")] if args.keep else None
@@ -700,6 +777,25 @@ def build_parser() -> argparse.ArgumentParser:
     rp_verify.add_argument("report", help="待验证的推理报告 JSON")
     rp_verify.add_argument("--path", required=True, help="方舟目录")
     rp_verify.set_defaults(func=cmd_reason_verify)
+
+    p = sub.add_parser("dashboard", help="ARK-DASHBOARD/1：覆盖盲区、典籍引用衰减与语种不平衡")
+    dp = p.add_subparsers(dest="dashboard_cmd", required=True)
+
+    dp_report = dp.add_parser("report", help="生成可复算的文明仪表盘报告")
+    dp_report.add_argument("path", help="方舟目录")
+    dp_report.add_argument("--as-of", help="评估基准日期 YYYY-MM-DD（默认取创世时间链首条时间戳）")
+    dp_report.add_argument("--half-life", type=float, default=100.0,
+                           help="引用衰减半衰期（年，默认 100）")
+    dp_report.add_argument("--out", help="将报告写入 JSON")
+    dp_report.add_argument("--text", action="store_true", help="输出人类可读摘要")
+    dp_report.set_defaults(func=cmd_dashboard_report)
+
+    dp_verify = dp.add_parser("verify", help="用已封印方舟独立重放并核验仪表盘报告")
+    dp_verify.add_argument("report", help="待验证的仪表盘报告 JSON")
+    dp_verify.add_argument("--path", required=True, help="方舟目录")
+    dp_verify.add_argument("--as-of", help="要求报告使用该评估基准日期 YYYY-MM-DD")
+    dp_verify.add_argument("--half-life", type=float, help="要求报告使用该衰减半衰期（年）")
+    dp_verify.set_defaults(func=cmd_dashboard_verify)
 
     p = sub.add_parser("split", help="导出仅含指定分片的便携副本")
     p.add_argument("path")

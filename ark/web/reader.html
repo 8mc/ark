@@ -110,6 +110,16 @@ h2{margin:0 0 8px;font-size:19px;line-height:1.4}
 .reason-evidence{font-size:12px;color:#cfd9e8;margin-top:3px;line-height:1.75}
 .reason-meta{font-size:10px;color:var(--muted);margin-top:4px;word-break:break-all}
 .reason-note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:12px}
+.dash-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.dash-tile{border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:rgba(255,255,255,.018)}
+.dash-tile b{display:block;font-family:var(--mono);font-size:17px;color:var(--gold);font-weight:600}
+.dash-tile span{font-size:10px;color:var(--muted)}
+.dash-bar{height:7px;border-radius:4px;background:rgba(148,163,184,.14);margin:5px 0;overflow:hidden}
+.dash-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--cyan),var(--gold))}
+.dash-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:11px}
+.dash-row span{color:var(--muted)}
+.dash-row b{font-family:var(--mono);font-weight:400;color:var(--text);text-align:right;word-break:break-all}
+.dash-badge{font-family:var(--mono);font-size:10px;padding:1px 6px;border-radius:4px;border:1px solid rgba(245,196,81,.35);color:var(--gold)}
 .manifesto{padding:14px;border:1px solid rgba(245,196,81,.25);border-radius:10px;
   background:linear-gradient(135deg,rgba(245,196,81,.08),transparent);font-size:13px;line-height:1.8;margin-bottom:16px}
 ::-webkit-scrollbar{width:6px;height:6px}
@@ -176,11 +186,13 @@ h2{margin:0 0 8px;font-size:19px;line-height:1.4}
         <div class="tab on" data-tab="doc">典籍</div>
         <div class="tab" data-tab="node">节点</div>
         <div class="tab" data-tab="reason">证据推理</div>
+        <div class="tab" data-tab="dash">文明仪表盘</div>
         <div class="tab" data-tab="seal">封印与抗毁</div>
       </div>
       <div class="tabbody" id="tab-doc"></div>
       <div class="tabbody" id="tab-node" hidden></div>
       <div class="tabbody" id="tab-reason" hidden></div>
+      <div class="tabbody" id="tab-dash" hidden></div>
       <div class="tabbody" id="tab-seal" hidden></div>
     </section>
   </main>
@@ -201,6 +213,7 @@ const TR = DATA.translations || [];
 const CORPUS = DATA.corpus || null;
 const ATTEST = DATA.attestation || null;
 const REASON = DATA.reasoning || {};
+const DASH = DATA.dashboard || null;
 
 /* ---------- i18n ---------- */
 const I18N = {
@@ -210,7 +223,13 @@ const I18N = {
     placeholder: "检索文明知识，如：熵、DNA、公理…",
     hint: "拖拽节点 · 滚轮缩放 · 拖动空白平移 · 点击节点查看关联",
     legend: ["知识领域", "文明典籍", "关键人物", "终极理念", "追加纪元", "跨纪元证据桥"],
-    tabDoc: "典籍", tabNode: "节点", tabReason: "证据推理", tabSeal: "封印与抗毁",
+    tabDoc: "典籍", tabNode: "节点", tabReason: "证据推理", tabDash: "文明仪表盘", tabSeal: "封印与抗毁",
+    dashHead: "文明仪表盘 · ARK-DASHBOARD/1", dashReport: "报告 ID",
+    dashCoverage: "知识覆盖盲区", dashDecay: "典籍引用衰减", dashLangs: "语种不平衡",
+    dashBlind: "盲区清单", dashCategories: "按领域证据密度", dashCohorts: "年代队列加权留存",
+    dashSlots: "语种槽位", dashMissing: "未译文典籍", dashNote: "度量边界", dashCli: "命令行复算",
+    dashEvidence: "带证据联结", dashScore: "覆盖评分", dashDecayIdx: "引用衰减指数",
+    dashHealth: "语种健康", dashSpots: "盲区项",
     reasonHead: "证据链问答 · ARK-REASON/1", reasonQuestion: "样例问题",
     reasonStatus: "推理状态", reasonAnswered: "已找到完整证据链", reasonNoPath: "未找到满足约束的证据路径",
     reasonPath: "可解释路径", reasonHops: "跳", reasonScore: "证据权重和",
@@ -247,7 +266,13 @@ const I18N = {
     placeholder: "Search knowledge: entropy, DNA, axiom…",
     hint: "Drag nodes · scroll to zoom · drag background to pan · click a node for links",
     legend: ["Domain", "Document", "Person", "Ideal", "Attached epoch", "Cross-epoch evidence"],
-    tabDoc: "Document", tabNode: "Node", tabReason: "Evidence", tabSeal: "Seal & Resilience",
+    tabDoc: "Document", tabNode: "Node", tabReason: "Evidence", tabDash: "Dashboard", tabSeal: "Seal & Resilience",
+    dashHead: "CIVILIZATION DASHBOARD · ARK-DASHBOARD/1", dashReport: "Report ID",
+    dashCoverage: "Knowledge coverage blind spots", dashDecay: "Citation decay by era", dashLangs: "Language imbalance",
+    dashBlind: "Blind spot ledger", dashCategories: "Evidence density by domain", dashCohorts: "Age-cohort weighted retention",
+    dashSlots: "Language slots", dashMissing: "Untranslated documents", dashNote: "Measurement boundary", dashCli: "Replay from CLI",
+    dashEvidence: "Evidenced links", dashScore: "Coverage score", dashDecayIdx: "Decay index",
+    dashHealth: "Language health", dashSpots: "Blind spots",
     reasonHead: "EVIDENCE PATH QA · ARK-REASON/1", reasonQuestion: "Sample question",
     reasonStatus: "Status", reasonAnswered: "Complete evidence path found", reasonNoPath: "No path meets the evidence constraints",
     reasonPath: "Explainable path", reasonHops: "hops", reasonScore: "evidence weight sum",
@@ -361,7 +386,7 @@ $("doclist").addEventListener("click", e => {
 /* ---------- tabs ---------- */
 function setTab(name){
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === name));
-  ["doc","node","reason","seal"].forEach(t => { $("tab-"+t).hidden = (t !== name); });
+  ["doc","node","reason","dash","seal"].forEach(t => { $("tab-"+t).hidden = (t !== name); });
 }
 document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => setTab(t.dataset.tab)));
 
@@ -716,6 +741,55 @@ function renderReasonTab(){
     <div class="log">python3 -m ark reason ask genesis "冗余如何帮助纠错？" --all --out /tmp/reason.json\npython3 -m ark reason verify /tmp/reason.json --path genesis</div>`;
 }
 
+function renderDashTab(){
+  if (!DASH || !DASH.metrics) {
+    $("tab-dash").innerHTML = `<div class="reason-note">ARK-DASHBOARD/1</div>`;
+    return;
+  }
+  const m = DASH.metrics, h = m.headline, cov = m.coverage, dec = m.citation_decay, bal = m.language_balance;
+  const pct = x => (100 * Number(x || 0)).toFixed(2) + "%";
+  const tiles = [
+    [h.coverage_score, t("dashScore")],
+    [pct(h.decay_index), t("dashDecayIdx")],
+    [h.language_health, t("dashHealth")],
+    [h.blind_spot_count, t("dashSpots")],
+  ].map(([v, l]) => `<div class="dash-tile"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+  const catRows = cov.categories.map(c => `
+    <div class="dash-row"><span>${esc(c.category)} · ${c.documents} ${esc(t("docsUnit"))}</span>
+      <b>${pct(c.evidence_ratio)} · ${esc(c.cross_category_evidenced_edges)} ${esc(LANG === "en" ? "cross" : "跨域")}</b></div>
+    <div class="dash-bar"><i style="width:${Math.max(0, Math.min(100, c.evidence_ratio * 100)).toFixed(1)}%"></i></div>`).join("");
+  const blindRows = cov.blind_spots.map(b => `
+    <div class="dash-row"><span><span class="dash-badge">${esc(b.code)}</span> ${esc(b.scope)}</span>
+      <b>${esc(b.value)} · ${esc(b.severity)}</b></div>`).join("");
+  const cohortRows = dec.cohorts.filter(c => c.documents).map(c => `
+    <div class="dash-row"><span>${esc(c.cohort)} · ${c.documents} ${esc(t("docsUnit"))}</span>
+      <b>${esc(c.mean_reference_reach)} → ${c.retention_ratio == null ? "—" : pct(c.retention_ratio)}</b></div>`).join("");
+  const langRows = bal.languages.map(l => `
+    <div class="dash-row"><span>${esc(l.lang)} · ${esc(l.origin)}</span>
+      <b>${l.documents} · ${pct(l.coverage_ratio)}</b></div>`).join("");
+  const missing = bal.untranslated.map(d => esc(d.doc)).join(" · ") || "—";
+  $("tab-dash").innerHTML = `
+    <div class="eyebrow">${esc(t("dashHead"))}</div>
+    <div class="kv"><span>${esc(t("dashReport"))}</span><b style="color:var(--gold)">${esc(DASH.report_id)}</b></div>
+    <div class="kv"><span>${esc(t("dashEvidence"))}</span><b>${pct(h.evidenced_edge_ratio)} · ${esc(h.edges)} ${esc(t("mEdges"))}</b></div>
+    <div class="kv"><span>${esc(t("dashCoverage"))}</span><b>${esc(h.documents)} ${esc(t("docsUnit"))} · ${esc(h.categories)} ${esc(LANG === "en" ? "domains" : "领域")}</b></div>
+    <div class="dash-grid">${tiles}</div>
+    <div class="eyebrow" style="margin-top:18px">${esc(t("dashBlind"))}</div>
+    ${blindRows}
+    <div class="eyebrow" style="margin-top:18px">${esc(t("dashCategories"))}</div>
+    ${catRows}
+    <div class="eyebrow" style="margin-top:18px">${esc(t("dashDecay"))} · ${esc(t("dashCohorts"))}</div>
+    <div class="dash-row"><span>${esc(t("dashNote"))}</span><b>as_of=${esc(DASH.parameters.as_of)} · t½=${esc(DASH.parameters.half_life_years)}y</b></div>
+    ${cohortRows}
+    <div class="eyebrow" style="margin-top:18px">${esc(t("dashLangs"))} · ${esc(t("dashSlots"))}</div>
+    ${langRows}
+    <div class="dash-row"><span>${esc(t("dashMissing"))}</span><b>${esc(bal.untranslated_count)}</b></div>
+    <div class="reason-note">${esc(missing)}</div>
+    <div class="reason-note"><b>${esc(t("dashNote"))}：</b>${esc(DASH.note)}</div>
+    <div class="eyebrow" style="margin-top:18px">${esc(t("dashCli"))}</div>
+    <div class="log">python3 -m ark dashboard report genesis --out /tmp/dashboard.json\npython3 -m ark dashboard verify /tmp/dashboard.json --path genesis</div>`;
+}
+
 function renderSealTab(){
   const checks = DATA.verification.checks;
   const okTxt = t("pass"), badTxt = t("fail");
@@ -828,7 +902,7 @@ function applyStatic(){
   $("toggleMotion").textContent = motion ? t("pause") : t("resume");
   $("sealLabel").textContent = t("sealLabel");
   document.querySelectorAll(".tab").forEach(el => {
-    const key = {doc: "tabDoc", node: "tabNode", reason: "tabReason", seal: "tabSeal"}[el.dataset.tab];
+    const key = {doc: "tabDoc", node: "tabNode", reason: "tabReason", dash: "tabDash", seal: "tabSeal"}[el.dataset.tab];
     el.textContent = t(key);
   });
   const lb = $("langBtn");
@@ -845,6 +919,7 @@ function setLang(next){
   renderChips();
   renderDocs();
   renderReasonTab();
+  renderDashTab();
   renderSealTab();
   const docs = currentDocs();
   if (docs.length) openDoc(docs.some(d => d.id === selectedDoc) ? selectedDoc : docs[0].id);
@@ -852,7 +927,7 @@ function setLang(next){
 $("langBtn").addEventListener("click", () => setLang(LANG === "zh" ? "en" : "zh"));
 
 /* ---------- boot ---------- */
-resize(); layoutInit(); renderMetrics(); renderChips(); renderDocs(); scoreGraph(); renderReasonTab(); renderSealTab(); applyStatic();
+resize(); layoutInit(); renderMetrics(); renderChips(); renderDocs(); scoreGraph(); renderReasonTab(); renderDashTab(); renderSealTab(); applyStatic();
 for (let i = 0; i < 220; i++) tick();
 if (DOCS.length) openDoc(DOCS[0]._doc_key || DOCS[0].id);
 setTab("doc");
